@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { useState } from "react"
 import { navItems } from "@/lib/site"
+import { wordmarkClassName } from "@/lib/wordmark-font"
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
@@ -12,10 +13,10 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between px-4 md:px-8 lg:h-20 lg:px-12 xl:px-16">
         <Link
           href="/"
-          className="flex min-h-11 items-center gap-2 font-mono text-sm font-bold tracking-[0.2em] text-foreground"
+          className={`${wordmarkClassName} flex min-h-11 items-center gap-3 whitespace-nowrap text-foreground`}
           onClick={() => setOpen(false)}
         >
-          <span aria-hidden="true" className="header-logo-dot size-2 rounded-full" />
+          <span aria-hidden="true" className="header-logo-dot size-2 shrink-0 rounded-full" />
           UNITED STUDIO INC
         </Link>
 
