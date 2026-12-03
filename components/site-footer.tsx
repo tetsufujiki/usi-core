@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ExternalLink } from "@/components/external-link"
 import { externalLinks, SITE_TAGLINE } from "@/lib/site"
+import { wordmarkClassName } from "@/lib/wordmark-font"
 
 const serviceLinks = [
   { label: "Utattemita", href: externalLinks.utattemita },
@@ -18,7 +19,7 @@ export function SiteFooter() {
       <div className="mx-auto flex w-full max-w-[1440px] flex-col px-4 py-12 md:px-8 lg:px-12 lg:py-16 xl:px-16">
         <div className="grid gap-8 lg:grid-cols-[minmax(280px,1fr)_minmax(440px,1.25fr)] lg:items-start lg:gap-16">
           <div className="flex flex-col gap-3">
-            <p className="font-mono text-sm font-bold tracking-[0.2em]">UNITED STUDIO INC</p>
+            <p className={wordmarkClassName}>UNITED STUDIO INC</p>
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">{SITE_TAGLINE}</p>
           </div>
 
