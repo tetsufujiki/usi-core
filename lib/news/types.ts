@@ -9,6 +9,14 @@ export type NewsCategory =
   | "release"
   | "event"
 
+export type NewsR2Image = {
+  key: string
+  width: number
+  height: number
+  /** Only include verified, already uploaded, uncropped derivatives. */
+  variants?: { key: string; width: number }[]
+}
+
 export type NewsItem = {
   id: string
   title: string
@@ -28,13 +36,15 @@ export type NewsItem = {
   excerpt?: string
   /** WordPress modification timestamp used by metadata and sitemap. */
   modifiedAt?: string
-  /** Featured media stays on the dedicated CMS host during this migration. */
+  /** src remains the legacy fallback and the stable Open Graph URL. */
   featuredImage?: {
     src: string
     alt: string
     width?: number
     height?: number
+    r2?: NewsR2Image
   }
+  bodyImages?: { src: string; alt: string; r2: NewsR2Image }[]
   wpId?: number
   wpSlug?: string
   originalPath?: string

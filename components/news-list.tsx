@@ -65,6 +65,7 @@ export function NewsList({ items, variant = "default" }: NewsListProps) {
               >
                 <NewsThumbnail
                   src={item.featuredImage?.src}
+                  r2={item.featuredImage?.r2}
                   alt={item.featuredImage?.alt}
                   title={item.title}
                   variant={variant}
@@ -77,6 +78,7 @@ export function NewsList({ items, variant = "default" }: NewsListProps) {
               >
                 <NewsThumbnail
                   src={item.featuredImage?.src}
+                  r2={item.featuredImage?.r2}
                   alt={item.featuredImage?.alt}
                   title={item.title}
                   variant={variant}

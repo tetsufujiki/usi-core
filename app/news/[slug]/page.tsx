@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { NewsDetailHero } from "@/components/news-detail-hero"
+import { NewsR2Image } from "@/components/news-r2-image"
 import { getNewsItemBySlug, getNewsList } from "@/lib/news"
 import { SITE_NAME_JA } from "@/lib/site"
 
@@ -60,6 +61,7 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
       <NewsDetailHero
         key={item.slug}
         src={item.featuredImage?.src}
+        r2={item.featuredImage?.r2}
         alt={item.featuredImage?.alt}
         date={item.date}
         title={item.title}
@@ -76,6 +78,20 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
               {item.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
           )}
+          {item.bodyImages?.length ? (
+            <div className="news-content">
+              {item.bodyImages.map(({ src, alt, r2 }) => (
+                <figure key={src}>
+                  <NewsR2Image
+                    asset={r2}
+                    alt={alt}
+                    sizes="(min-width: 816px) 768px, (min-width: 768px) calc(100vw - 48px), calc(100vw - 32px)"
+                    fallback={<img src={src} alt={alt} width={r2.width} height={r2.height} loading="lazy" decoding="async" />}
+                  />
+                </figure>
+              ))}
+            </div>
+          ) : null}
           {newerItem || olderItem ? (
             <nav
               aria-label="前後のNews記事"
