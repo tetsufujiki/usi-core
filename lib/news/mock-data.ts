@@ -16,12 +16,24 @@ export const newsItems: NewsItem[] = [
       alt: "よさこい國士舞双『暁』と吟詠家・林 煌彩の共演ビジュアル",
       width: 1280,
       height: 720,
-      r2: { key: "kokushimusou-akatsuki.jpg", width: 1280, height: 720 },
+      r2: {
+        key: "kokushimusou-akatsuki.jpg", width: 1280, height: 720,
+        variants: [
+          { key: "kokushimusou-akatsuki-v1-240.jpg", width: 240 },
+          { key: "kokushimusou-akatsuki-v1-768.jpg", width: 768 },
+        ],
+      },
     },
     bodyImages: [{
       src: "/news-media/ginken-shibu-plus-2026.jpg",
       alt: "第56回 全国吟剣詩舞道大会 第2部「吟剣詩舞プラス」の告知チラシ",
-      r2: { key: "ginken-shibu-plus-2026.jpg", width: 1420, height: 1939 },
+      r2: {
+        key: "ginken-shibu-plus-2026.jpg", width: 1420, height: 1939,
+        variants: [
+          { key: "ginken-shibu-plus-2026-v1-480.jpg", width: 480 },
+          { key: "ginken-shibu-plus-2026-v1-768.jpg", width: 768 },
+        ],
+      },
     }],
     contentHtml: `
       <p>第56回 全国吟剣詩舞道大会 第2部「吟剣詩舞プラス」にて、よさこい國士舞双の2025年度作品『暁』と吟詠家・林 煌彩の共演が、日本武道館で実現します。</p>
