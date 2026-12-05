@@ -2,21 +2,23 @@
 
 import Image from "next/image"
 import { useState } from "react"
+import { NewsR2Image } from "@/components/news-r2-image"
+import type { NewsR2Image as R2Asset } from "@/lib/news/types"
 
 const FALLBACK_IMAGE = "/og-image.jpg"
 
 type NewsDetailHeroProps = {
   src?: string
+  r2?: R2Asset
   alt?: string
   date: string
   title: string
 }
 
-export function NewsDetailHero({ src, alt, date, title }: NewsDetailHeroProps) {
+export function NewsDetailHero({ src, r2, alt, date, title }: NewsDetailHeroProps) {
   const [imageSrc, setImageSrc] = useState(src || FALLBACK_IMAGE)
 
-  return (
-    <section className="relative min-h-[22rem] overflow-hidden border-b border-border md:min-h-[32rem]">
+  const legacyImage = (
       <Image
         src={imageSrc}
         alt={alt || title}
@@ -28,6 +30,13 @@ export function NewsDetailHero({ src, alt, date, title }: NewsDetailHeroProps) {
           if (imageSrc !== FALLBACK_IMAGE) setImageSrc(FALLBACK_IMAGE)
         }}
       />
+  )
+
+  return (
+    <section className="relative min-h-[22rem] overflow-hidden border-b border-border md:min-h-[32rem]">
+      {r2 ? (
+        <NewsR2Image asset={r2} sizes="100vw" priority alt={alt || title} className="absolute inset-0 size-full object-cover" fallback={legacyImage} />
+      ) : legacyImage}
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/20"

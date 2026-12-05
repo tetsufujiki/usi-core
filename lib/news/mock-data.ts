@@ -16,7 +16,25 @@ export const newsItems: NewsItem[] = [
       alt: "よさこい國士舞双『暁』と吟詠家・林 煌彩の共演ビジュアル",
       width: 1280,
       height: 720,
+      r2: {
+        key: "kokushimusou-akatsuki.jpg", width: 1280, height: 720,
+        variants: [
+          { key: "kokushimusou-akatsuki-v1-240.jpg", width: 240 },
+          { key: "kokushimusou-akatsuki-v1-768.jpg", width: 768 },
+        ],
+      },
     },
+    bodyImages: [{
+      src: "/news-media/ginken-shibu-plus-2026.jpg",
+      alt: "第56回 全国吟剣詩舞道大会 第2部「吟剣詩舞プラス」の告知チラシ",
+      r2: {
+        key: "ginken-shibu-plus-2026.jpg", width: 1420, height: 1939,
+        variants: [
+          { key: "ginken-shibu-plus-2026-v1-480.jpg", width: 480 },
+          { key: "ginken-shibu-plus-2026-v1-768.jpg", width: 768 },
+        ],
+      },
+    }],
     contentHtml: `
       <p>第56回 全国吟剣詩舞道大会 第2部「吟剣詩舞プラス」にて、よさこい國士舞双の2025年度作品『暁』と吟詠家・林 煌彩の共演が、日本武道館で実現します。</p>
       <ul>
@@ -26,9 +44,6 @@ export const newsItems: NewsItem[] = [
         <li><strong>当日券：</strong>1,000円（自由席・当日、会場チケット売り場にて販売）</li>
       </ul>
       <h2><a href="https://kosai-official.com/">林 煌彩 オフィシャルサイト <span aria-hidden="true">↗</span></a></h2>
-      <figure>
-        <img src="/news-media/ginken-shibu-plus-2026.jpg" alt="第56回 全国吟剣詩舞道大会 第2部「吟剣詩舞プラス」の告知チラシ" width="1420" height="1939" loading="lazy" decoding="async" />
-      </figure>
     `,
     source: "static",
   },
