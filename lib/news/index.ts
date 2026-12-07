@@ -102,6 +102,13 @@ const manualNewsByOriginalPath = new Map(
   newsItems.map((item) => [pathFromOriginalUrl(item.originalUrl), item]),
 )
 
+// The CMS phone-change notice contains invisible direction marks in its tel URI.
+function normalizePhoneChangeNotice(value: string) {
+  return value
+    .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "")
+    .replaceAll('href="tel:0366824537"', 'href="tel:+81366824537"')
+}
+
 const generatedNewsItems: NewsItem[] = (generatedPosts as ImportedNewsItem[]).map((post) => ({
   id: `wp-${post.wpId}`,
   wpId: post.wpId,
@@ -114,9 +121,11 @@ const generatedNewsItems: NewsItem[] = (generatedPosts as ImportedNewsItem[]).ma
   href: `/news/${post.newSlug}`,
   body: [],
   contentHtml: removeUnavailableLegacyUsiImages(
-    removeUnavailableContentImages(post.contentHtml),
+    removeUnavailableContentImages(
+      post.wpId === 120764 ? normalizePhoneChangeNotice(post.contentHtml) : post.contentHtml,
+    ),
   ),
-  excerpt: post.excerpt,
+  excerpt: post.wpId === 120764 ? normalizePhoneChangeNotice(post.excerpt) : post.excerpt,
   featuredImage: post.featuredImage,
   originalUrl: post.originalUrl,
   originalPath: post.originalPath,
