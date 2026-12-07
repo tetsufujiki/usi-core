@@ -8,6 +8,8 @@
     "start": "next start",
     "cms:update": "pnpm news:sync",
     "news:sync": "node scripts/news/sync-wordpress.mjs",
+    "news:media": "node scripts/news/prepare-authored-media.mjs",
+    "news:media:test": "node --test scripts/news/prepare-authored-media.test.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit"
   },
@@ -21,7 +23,9 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "aws4fetch": "1.0.20",
     "sanitize-html": "2.17.5",
+    "sharp": "0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

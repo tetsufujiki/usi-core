@@ -24,6 +24,7 @@ export function NewsDetailHero({ src, r2, alt, date, title }: NewsDetailHeroProp
         alt={alt || title}
         fill
         preload
+        unoptimized={r2?.staticFallback}
         sizes="100vw"
         className="object-cover"
         onError={() => {

@@ -41,6 +41,7 @@ export function NewsThumbnail({
         src={imageSrc}
         alt={alt || title}
         fill
+        unoptimized={r2?.staticFallback}
         sizes={imageSizes[variant]}
         className="object-cover"
         onError={() => {

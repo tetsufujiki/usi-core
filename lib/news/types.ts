@@ -13,6 +13,8 @@ export type NewsR2Image = {
   key: string
   width: number
   height: number
+  /** The generated local fallback is already optimized. */
+  staticFallback?: boolean
   /** Only include verified, already uploaded, uncropped derivatives. */
   variants?: { key: string; width: number }[]
 }

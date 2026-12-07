@@ -1,4 +1,5 @@
 import { authoredNews } from "./authored"
+import authoredMedia from "./authored-media.json"
 import generatedRedirects from "./generated/redirects.json"
 import generatedPosts from "./generated/posts.json"
 import { newsItems } from "./mock-data"
@@ -160,6 +161,11 @@ const reservedSlugs = new Set([
   ...EXCLUDED_NEWS_SLUGS,
 ])
 const redirectedPaths = new Set(generatedRedirects.map((redirect) => redirect.source))
+type AuthoredImage = NonNullable<NewsItem["bodyImages"]>[number] & {
+  width: number
+  height: number
+}
+const authoredMediaBySlug: Record<string, Record<string, AuthoredImage>> = authoredMedia
 const authoredNewsItems: NewsItem[] = authoredNews.map((article) => {
   const { slug } = article
   const href = `/news/${slug}`
@@ -170,7 +176,15 @@ const authoredNewsItems: NewsItem[] = authoredNews.map((article) => {
     throw new Error(`Git-authored News URL is already in use: ${href}`)
   }
   reservedSlugs.add(slug)
-  return { ...article, id: `authored:${slug}`, href, source: "static" }
+  const images = Object.hasOwn(authoredMediaBySlug, slug) ? authoredMediaBySlug[slug] : {}
+  const { cover, ...body } = images
+  return {
+    ...article, id: `authored:${slug}`, href, source: "static",
+    featuredImage: cover,
+    bodyImages: Object.keys(body)
+      .sort((a, b) => Number(a.slice(5)) - Number(b.slice(5)))
+      .map((slot) => body[slot]),
+  }
 })
 const allNewsItems = [...legacyNewsItems, ...authoredNewsItems]
 
