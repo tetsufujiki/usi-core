@@ -85,7 +85,7 @@ test("signs a create-only PUT and suppresses remote error bodies", async (t) => 
     assert.equal(request.headers.get("if-none-match"), "*")
     assert.equal(request.headers.get("cache-control"), "public, max-age=31536000, immutable")
     assert.equal(request.redirect, "error")
-    assert.deepEqual(Buffer.from(await request.arrayBuffer()), data)
+    assert.deepEqual(Buffer.from(await request.arrayBuffer()), object.data)
     // The rejected response may contain private details. It must not be logged.
     return new Response("private error details", { status })
   })
@@ -93,7 +93,12 @@ test("signs a create-only PUT and suppresses remote error bodies", async (t) => 
   const upload = makeR2Uploader({
     R2_ACCOUNT_ID: "1".repeat(32), R2_ACCESS_KEY_ID: "fake", R2_SECRET_ACCESS_KEY: "fake",
   })
-  const object = { key: "news/new-news/cover-fixture.webp", data }
+  const { objects: [object] } = await prepareMedia(config)
+  for (const key of ["image.webp", "cms-pilot/photo.webp", object.key.replace("new-news", "cms"), object.key.replace("news/", "works/")]) {
+    await assert.rejects(upload({ ...object, key }), /Invalid authored/)
+  }
+  await assert.rejects(upload({ ...object, data }), /Invalid authored/)
+  await assert.rejects(prepareMedia({ ...config, slug: "cms" }), /News slug/)
   await upload(object)
   status = 403
   await assert.rejects(upload(object), (error) => /HTTP 403/.test(error.message) && !error.message.includes("private error"))

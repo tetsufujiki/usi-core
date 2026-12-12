@@ -2,7 +2,18 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 import sharp from "sharp"
 import { displayImages, displayWidths, inspectImage, originalKey } from "./cms-media-file.mjs"
-import { authenticatedFetch, conditionalCreate, immutableCache, verifyBucketAccess, verifyPublic } from "./cms-r2-transport.mjs"
+import { assertObjectKey, authenticatedFetch, conditionalCreate, immutableCache, verifyBucketAccess, verifyPublic } from "./cms-r2-transport.mjs"
+
+test("legacy NEWS mirrors cannot write to root, pilot, unrelated roles or other buckets", () => {
+  const sha256 = "a".repeat(64)
+  const key = `news/kokushimusou-akatsuki-budokan/cover-${sha256}-240.jpg`
+  const object = { legacyRoot: "kokushimusou-akatsuki-v1-240.jpg", width: 240, mime: "image/jpeg", sha256, key }
+  assertObjectKey(object)
+  for (const bad of [object.legacyRoot, "cms-pilot/" + key, key.replace("cover", "body-1"), key.replace("news/", "works/"), key.replace("-240.", "-480.")]) {
+    assert.throws(() => assertObjectKey({ ...object, key: bad }), /Invalid permanent/)
+  }
+  assert.throws(() => assertObjectKey({ ...object, legacyRoot: "other.jpg" }), /Invalid permanent/)
+})
 
 async function fixture() {
   const data=await sharp({create:{width:900,height:600,channels:4,background:{r:90,g:0,b:110,alpha:0.5}}}).png().toBuffer()

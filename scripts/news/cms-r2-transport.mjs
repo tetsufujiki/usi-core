@@ -40,6 +40,17 @@ export function assertObjectKey(object) {
   const { key, sha256: digest, mime, width } = object
   const ext = ({ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" })[mime]
   if (!/^[a-f0-9]{64}$/.test(digest) || !ext) throw Error("Invalid object digest or MIME")
+  // Only these six legacy keys can be mirrored, never a user-supplied prefix.
+  const slot = {
+    "kokushimusou-akatsuki.jpg": ["cover", 1280],
+    "kokushimusou-akatsuki-v1-240.jpg": ["cover", 240],
+    "kokushimusou-akatsuki-v1-768.jpg": ["cover", 768],
+    "ginken-shibu-plus-2026.jpg": ["body-1", 1420],
+    "ginken-shibu-plus-2026-v1-480.jpg": ["body-1", 480],
+    "ginken-shibu-plus-2026-v1-768.jpg": ["body-1", 768],
+  }[object.legacyRoot]
+  if (Array.isArray(slot) && slot[1] === width && ext === "jpg" &&
+      key === `news/kokushimusou-akatsuki-budokan/${slot[0]}-${digest}-${width}.jpg`) return
   const original = `news/cms/v1/original/${digest.slice(0, 2)}/${digest}.${ext}`
   const display = `news/cms/v1/display/${digest.slice(0, 2)}/${digest}-w${width}.webp`
   if (key !== original && !(mime === "image/webp" && Number.isSafeInteger(width) && width > 0 && key === display)) throw Error("Invalid permanent R2 key")
