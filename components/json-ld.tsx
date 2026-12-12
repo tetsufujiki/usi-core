@@ -70,6 +70,7 @@ export function NewsArticleJsonLd({ item }: { item: NewsItem }) {
     "@id": pageUrl + "#article",
     url: pageUrl,
     headline: item.title,
+    ...(item.featuredImage?.publishedSrc ? { image: [item.featuredImage.publishedSrc] } : {}),
     datePublished: item.date,
     ...(item.modifiedAt ? { dateModified: item.modifiedAt.slice(0, 10) } : {}),
     publisher: { "@id": organizationId },

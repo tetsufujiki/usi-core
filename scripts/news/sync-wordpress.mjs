@@ -2,6 +2,7 @@ import { readFile, writeFile } from "node:fs/promises"
 import { dirname, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import sanitizeHtml from "sanitize-html"
+import { stripKnownShortcodes, wordpressPlainText, wordpressPlainExcerpt } from "./wordpress-text.mjs"
 
 const CMS_ORIGIN = "https://cms.united-studio.com"
 const SITE_ORIGIN = "https://united-studio.com"
@@ -32,13 +33,6 @@ function rewriteMediaHost(value = "") {
     .replaceAll("http://www.united-studio.com/wp-content", `${CMS_ORIGIN}/wp-content`)
     .replaceAll("https://www.united-studio.com/wp-content", `${CMS_ORIGIN}/wp-content`)
     .replaceAll("http://cms.united-studio.com/wp-content", `${CMS_ORIGIN}/wp-content`)
-}
-
-function stripKnownShortcodes(value = "") {
-  return value.replace(
-    /\[\/?vc_(?:row|column|column_text)(?:\s[^\]]*)?\]/gi,
-    "",
-  )
 }
 
 function isExternalHttpUrl(value) {
@@ -202,15 +196,6 @@ function sanitizeContent(value = "", mediaById = new Map()) {
   }).trim()
 }
 
-function plainText(value = "") {
-  return sanitizeHtml(stripKnownShortcodes(value), {
-    allowedTags: [],
-    allowedAttributes: {},
-  })
-    .replace(/\s+/g, " ")
-    .trim()
-}
-
 function decodeWordPressValue(value = "") {
   try {
     return decodeURIComponent(value)
@@ -249,7 +234,7 @@ function featuredImageFor(post) {
 
   return {
     src: src || FALLBACK_IMAGE,
-    alt: plainText(media?.alt_text) || plainText(post.title?.rendered) || "News article image",
+    alt: wordpressPlainText(media?.alt_text) || wordpressPlainText(post.title?.rendered) || "News article image",
     ...(media?.media_details?.width ? { width: media.media_details.width } : {}),
     ...(media?.media_details?.height ? { height: media.media_details.height } : {}),
   }
@@ -385,10 +370,10 @@ async function main() {
     return {
       wpId: post.id,
       wpSlug: post.slug,
-      title: plainText(post.title?.rendered),
+      title: wordpressPlainText(post.title?.rendered),
       publishedAt: post.date,
       modifiedAt: post.modified,
-      excerpt: plainText(post.excerpt?.rendered),
+      excerpt: wordpressPlainExcerpt(post.excerpt?.rendered),
       contentHtml: sanitizeContent(post.content?.rendered, contentMediaById),
       category: selectCategory(post.categories || []),
       wpCategoryIds: post.categories || [],
