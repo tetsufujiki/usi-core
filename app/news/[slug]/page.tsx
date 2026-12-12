@@ -3,8 +3,10 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { NewsDetailHero } from "@/components/news-detail-hero"
 import { NewsR2Image } from "@/components/news-r2-image"
+import { CmsNewsBody } from "@/components/cms-news-body"
 import { BreadcrumbJsonLd, NewsArticleJsonLd } from "@/components/json-ld"
 import { getNewsItemBySlug, getNewsList } from "@/lib/news"
+import { migrateCmsBody } from "@/lib/news/cms-media"
 import { SITE_NAME_JA } from "@/lib/site"
 
 type NewsDetailPageProps = {
@@ -34,7 +36,7 @@ export async function generateMetadata({ params }: NewsDetailPageProps): Promise
         ? {
             images: [
               {
-                url: item.featuredImage.src,
+                url: item.featuredImage.publishedSrc ?? item.featuredImage.src,
                 alt: item.featuredImage.alt,
                 ...(item.featuredImage.width ? { width: item.featuredImage.width } : {}),
                 ...(item.featuredImage.height ? { height: item.featuredImage.height } : {}),
@@ -56,6 +58,8 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
   const currentIndex = news.findIndex((newsItem) => newsItem.id === item.id)
   const newerItem = currentIndex > 0 ? news[currentIndex - 1] : undefined
   const olderItem = currentIndex >= 0 ? news[currentIndex + 1] : undefined
+  const body = item.contentHtml && migrateCmsBody(item.contentHtml)
+  const bodyClass = "news-content text-sm leading-relaxed text-foreground md:text-base"
 
   return (
     <div>
@@ -74,11 +78,10 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
       />
       <div className="mx-auto max-w-4xl px-4 py-12 md:px-6 md:py-16">
         <article className="flex max-w-3xl flex-col gap-8">
-          {item.contentHtml ? (
-            <div
-              className="news-content text-sm leading-relaxed text-foreground md:text-base"
-              dangerouslySetInnerHTML={{ __html: item.contentHtml }}
-            />
+          {body ? (
+            body.hasMigratedImages
+              ? <CmsNewsBody className={bodyClass} html={body.html} />
+              : <div className={bodyClass} dangerouslySetInnerHTML={{ __html: body.html }} />
           ) : (
             <div className="flex flex-col gap-5 text-sm leading-relaxed text-foreground md:text-base">
               {item.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

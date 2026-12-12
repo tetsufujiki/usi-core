@@ -1,4 +1,5 @@
 import { authoredNews } from "./authored"
+import { migrateCmsFeaturedImage } from "./cms-media"
 import authoredMedia from "./authored-media.json"
 import generatedRedirects from "./generated/redirects.json"
 import generatedPosts from "./generated/posts.json"
@@ -127,7 +128,7 @@ const generatedNewsItems: NewsItem[] = (generatedPosts as ImportedNewsItem[]).ma
     ),
   ),
   excerpt: post.wpId === 120764 ? normalizePhoneChangeNotice(post.excerpt) : post.excerpt,
-  featuredImage: post.featuredImage,
+  featuredImage: migrateCmsFeaturedImage(post.featuredImage),
   originalUrl: post.originalUrl,
   originalPath: post.originalPath,
   source: "wordpress",
