@@ -3,6 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { NewsDetailHero } from "@/components/news-detail-hero"
 import { NewsR2Image } from "@/components/news-r2-image"
+import { BreadcrumbJsonLd, NewsArticleJsonLd } from "@/components/json-ld"
 import { getNewsItemBySlug, getNewsList } from "@/lib/news"
 import { SITE_NAME_JA } from "@/lib/site"
 
@@ -58,6 +59,11 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
 
   return (
     <div>
+      <NewsArticleJsonLd item={item} />
+      <BreadcrumbJsonLd items={[
+        { name: "NEWS", path: "/news" },
+        { name: item.title, path: "/news/" + encodeURIComponent(item.slug) },
+      ]} />
       <NewsDetailHero
         key={item.slug}
         src={item.featuredImage?.src}

@@ -1,4 +1,17 @@
-import { SITE_DESCRIPTION, SITE_NAME, SITE_NAME_JA, SITE_TITLE, SITE_URL, externalLinks } from "@/lib/site"
+import { SITE_DESCRIPTION, SITE_NAME, SITE_NAME_JA, SITE_TITLE, SITE_URL } from "@/lib/site"
+import type { NewsItem } from "@/lib/news/types"
+
+const organizationId = SITE_URL + "/#organization"
+const websiteId = SITE_URL + "/#website"
+
+function JsonLd({ data }: { data: object }) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  )
+}
 
 const siteSchema = {
   "@context": "https://schema.org",
@@ -21,13 +34,6 @@ const siteSchema = {
       },
       foundingDate: "2006-02",
       founder: { "@type": "Person", name: "藤木 哲" },
-      sameAs: [
-        externalLinks.utattemita,
-        externalLinks.studio,
-        externalLinks.rec,
-        externalLinks.reserve,
-        externalLinks.yosakoi,
-      ],
     },
     {
       "@type": "WebSite",
@@ -53,12 +59,24 @@ const siteSchema = {
 }
 
 export function SiteJsonLd() {
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }}
-    />
-  )
+  return <JsonLd data={siteSchema} />
+}
+
+export function NewsArticleJsonLd({ item }: { item: NewsItem }) {
+  const pageUrl = new URL("/news/" + encodeURIComponent(item.slug), SITE_URL).href
+  return <JsonLd data={{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": pageUrl + "#article",
+    url: pageUrl,
+    headline: item.title,
+    datePublished: item.date,
+    ...(item.modifiedAt ? { dateModified: item.modifiedAt.slice(0, 10) } : {}),
+    publisher: { "@id": organizationId },
+    isPartOf: { "@id": websiteId },
+    mainEntityOfPage: pageUrl,
+    inLanguage: "ja",
+  }} />
 }
 
 type BreadcrumbItem = {
@@ -81,10 +99,5 @@ export function BreadcrumbJsonLd({ items }: { items: BreadcrumbItem[] }) {
     ],
   }
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  )
+  return <JsonLd data={schema} />
 }
