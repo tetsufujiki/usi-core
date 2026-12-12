@@ -14,7 +14,7 @@ const pngOrPhoto = new Set(["jpeg", "png", "webp"])
 const hash = (buffer) => createHash("sha256").update(buffer).digest("hex")
 
 export async function prepareMedia({ slug, slot, input, alt }) {
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 100) {
+  if (slug === "cms" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 100) {
     throw new Error("Use a News slug of up to 100 lowercase letters, digits and hyphens.")
   }
   if (!/^(?:cover|body-[1-9][0-9]?)$/.test(slot)) {
@@ -75,6 +75,12 @@ export function makeR2Uploader(env = process.env) {
     service: "s3", region: "auto", retries: 1,
   })
   return async (object) => {
+    const match = /^news\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(?:cover|body-[1-9][0-9]?)-([a-f0-9]{24})-([1-9][0-9]*)\.webp$/.exec(object.key)
+    if (!match || match[1] === "cms" || match[1].length > 100 ||
+        !Buffer.isBuffer(object.data) || hash(object.data).slice(0, 24) !== match[2] ||
+        Number(match[3]) !== object.width) {
+      throw new Error("Invalid authored NEWS key or content hash")
+    }
     let response
     try {
       response = await client.fetch("https://" + R2_ACCOUNT_ID + ".r2.cloudflarestorage.com/" + bucket + "/" + object.key, {

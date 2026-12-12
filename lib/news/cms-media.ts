@@ -12,6 +12,7 @@ type ManifestAsset = {
   status: string
   original: StoredAsset
   display: StoredAsset[]
+  includeFullSize?: boolean
 }
 
 const assets: Record<string, ManifestAsset> = manifest.assets
@@ -47,6 +48,11 @@ function lookup(src?: string): ManifestAsset | undefined {
 
 function bestDisplay(record: ManifestAsset) {
   const entries = [...new Map(record.display.map(asset => [asset.width, asset])).values()].sort((a, b) => a.width - b.width)
+  // When a full-size WebP was larger than the source, keep the original as
+  // the largest candidate instead of stretching a thumbnail on larger screens.
+  if (record.includeFullSize && (entries.at(-1)?.width ?? 0) < record.original.width) {
+    entries.push(record.original)
+  }
   return { primary: entries.at(-1) ?? record.original, variants: entries.slice(0, -1) }
 }
 

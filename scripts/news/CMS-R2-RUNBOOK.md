@@ -1,6 +1,28 @@
 # CMS public image cutover (Core only)
 
-The server-rendered CMS media registry is `lib/news/cms-media-manifest.json`. It starts empty. `cms-pilot` keys, unverified objects, and non-CMS origins never enter the renderer. The original WordPress URL is preserved as the last image fallback. Open Graph and image sitemap use the verified immutable original; BlogPosting's image is emitted only for a registered cover. Existing authored News and unmigrated posts use their current paths.
+The server-rendered CMS media registry is `lib/news/cms-media-manifest.json`. Preserve existing entries. `cms-pilot` keys, unverified objects, and non-CMS origins never enter the renderer. The original WordPress URL is preserved as the last image fallback. Open Graph and image sitemap use the verified immutable original; BlogPosting's image is emitted only for a registered cover. Existing authored News and unmigrated posts use their current paths.
+
+## 公開画像の配置規則（Codex・手作業共通）
+
+対象は公開許可済みの `usi-core-media` と `https://media.united-studio.com/` のみ。ルート直下、試験用接頭辞、私的な素材、契約前の音源、未確認の添付は不可。FILE EXCHANGEの非公開バケット・認証・キャッシュ・ライフサイクルは共用しない。
+
+| 用途 | キーの例・規則 |
+| --- | --- |
+| WordPress由来の公開ファイル | `news/cms/v1/original/<sha先頭2桁>/<sha256>.<ext>` |
+| 同じ画像の表示用WebP | `news/cms/v1/display/<sha先頭2桁>/<sha256>-w<幅>.webp` |
+| 新しい自社NEWS | `news/<slug>/<cover または body-N>-<sha256先頭24桁>-<幅>.webp`。slug の cms は予約語。 |
+| 『暁』告知の旧JPEGの互換コピーのみ | `news/kokushimusou-akatsuki-budokan/<cover または body-1>-<sha256>-<幅>.jpg` |
+| 作品カタログ専用（将来） | `works/<作品の固定ID>/<cover または gallery-N>-<sha256>-<幅>.<ext>`。専用の検証・登録経路を用意するまでNEWSコマンドを流用しない。 |
+
+イベント告知は被写体にかかわらずNEWS。作品ページを主な掲載先とするジャケット等は作品用。同一素材を別ページでも使う場合、公開許諾範囲とハッシュを確認し、同一用途・仕様なら既存キーを参照する。原稿追加はREADMEの `pnpm news:media` を使用し、静的OG画像・障害時のローカル画像も維持する。作品専用の原本は非公開で保管し、公開用には確認したファイルだけを使用する。
+
+### 公開と整理の手順
+
+1. CMS・Git・公開HTMLの src、srcset、リンク、OGP、JSON-LD、サイトマップを調べ、使用記事、旧URL、公開許可、照合したSHA-256、MIME、寸法、容量、メタデータ判定、移行先を台帳に記録する。公開配信バイトがRESTの記録と違う場合、元のアップロード原本の保存完了とはみなさない。配信版と保全用原本は別に管理する。
+2. 対象専用の短期キーで、ハッシュ付き新規キーにのみ条件付き作成。412は既存内容を読み戻し、一致する場合だけ再利用。不一致は中止する。既存オブジェクト、DNS、バケット設定は変更しない。
+3. HTTPSで2回読み出し、HTTP 200、ハッシュ、Content-Type、寸法、デコード、Cache-Controlとキャッシュ挙動を照合。検証済みのパスだけを登録する。最大のWebPが小さい場合は `includeFullSize: true` で原本を大画面用候補に含める。未確認の画像は従来経路を残す。
+4. 全記事・TOP・一覧をローカルで比較してから公開承認を得る。問題があれば参照先差分だけを戻す。旧URLは互換配信用に残す。SNS・外部リンクはリポジトリ検索だけでは判断できない。
+5. ルート直下と `cms-pilot/` の整理は本移行後。参照元・アクセス記録・旧URLごとの代替配信を確認し、外部リンクの維持と切り戻しが可能な場合のみ削除を別途申請する。古い画像を一括転送・自動削除しない。
 
 ## Prepare and stage
 

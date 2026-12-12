@@ -17,10 +17,10 @@ export const newsItems: NewsItem[] = [
       width: 1280,
       height: 720,
       r2: {
-        key: "kokushimusou-akatsuki.jpg", width: 1280, height: 720,
+        key: "news/kokushimusou-akatsuki-budokan/cover-3a5f1ce61112f6c8ad34e199ec882552463872e92b988ba7fb81027ef0aece60-1280.jpg", width: 1280, height: 720,
         variants: [
-          { key: "kokushimusou-akatsuki-v1-240.jpg", width: 240 },
-          { key: "kokushimusou-akatsuki-v1-768.jpg", width: 768 },
+          { key: "news/kokushimusou-akatsuki-budokan/cover-571099e670c0e6d1c1ded2178a80c71a9ba4f9f03222d7c5a8adac1a8fd15ad7-240.jpg", width: 240 },
+          { key: "news/kokushimusou-akatsuki-budokan/cover-b31b3dca15fbab61247adc17e652b2f3d58a493eebf03f6dc9ff8adadec88009-768.jpg", width: 768 },
         ],
       },
     },
@@ -28,10 +28,10 @@ export const newsItems: NewsItem[] = [
       src: "/news-media/ginken-shibu-plus-2026.jpg",
       alt: "第56回 全国吟剣詩舞道大会 第2部「吟剣詩舞プラス」の告知チラシ",
       r2: {
-        key: "ginken-shibu-plus-2026.jpg", width: 1420, height: 1939,
+        key: "news/kokushimusou-akatsuki-budokan/body-1-a8fb3633befebc6c875a247ca027ef3cabe3aca4c15b3e30032f8f0512cdf4b8-1420.jpg", width: 1420, height: 1939,
         variants: [
-          { key: "ginken-shibu-plus-2026-v1-480.jpg", width: 480 },
-          { key: "ginken-shibu-plus-2026-v1-768.jpg", width: 768 },
+          { key: "news/kokushimusou-akatsuki-budokan/body-1-136a78dead7d9bdc9785d5b487f8e985e687ebf8c9066a41df7ae34a981476ce-480.jpg", width: 480 },
+          { key: "news/kokushimusou-akatsuki-budokan/body-1-3cb51cf8877452ae3d0e12aa5e14f6639a3db5d2867e6c2480c93830d13757b2-768.jpg", width: 768 },
         ],
       },
     }],

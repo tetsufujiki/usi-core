@@ -46,6 +46,8 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ### 新規記事の画像をR2へ登録する
 
+先に[公開画像の配置規則](scripts/news/CMS-R2-RUNBOOK.md)を確認してください。R2直下に画像を置かず、新規NEWSは `news/<slug>/`、CMS由来は `news/cms/v1/`、作品紹介専用は `works/` に分離します。
+
 初回のみ、[Cloudflare R2の認証設定](https://developers.cloudflare.com/r2/api/tokens/)から、`usi-core-media` バケットに限定した **Object Read & Write** の認証情報を用意します。作業用シェルの環境変数 `R2_ACCOUNT_ID`・`R2_ACCESS_KEY_ID`・`R2_SECRET_ACCESS_KEY` を安全な保管先から設定してください。認証情報はチャット、Git、ブラウザー、Vercelの設定に入れる必要はありません。
 
 ```bash
