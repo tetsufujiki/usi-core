@@ -409,7 +409,6 @@ async function main() {
   console.log(`Preserved ${preservedManualSlugs} matching manually curated slugs.`)
 }
 
-main().catch((error) => {
-  console.error(error)
-  process.exitCode = 1
-})
+// Retain the importer for historical review only. No opt-in or environment bypass.
+console.error("WordPress sync retired. Edit NEWS in Git: docs/news-git.md")
+process.exitCode = 1

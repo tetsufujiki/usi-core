@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: sync-wordpress-news
@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   sync:
-    if: github.repository == 'tetsufujiki/usi-core'
+    if: ${{ false }} # Git is authoritative, even if accidentally enabled.
     runs-on: ubuntu-latest
     steps:
       - name: Checkout main
