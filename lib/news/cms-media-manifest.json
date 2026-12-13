@@ -8102,6 +8102,549 @@
         }
       ],
       "includeFullSize": true
+    },
+    "/wp-content/uploads/2011/01/image-2.jpeg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/6a/6a584c26344f4f4392b0fbfe5a11beeae43b8ef01719bd98ad75d76b2e55da71.jpg",
+        "sha256": "6a584c26344f4f4392b0fbfe5a11beeae43b8ef01719bd98ad75d76b2e55da71",
+        "width": 2500,
+        "height": 1666
+      },
+      "display": [
+        {
+          "key": "news/cms/v1/display/ca/ca811357c96ead12c5d76002b23c3cefdf93b4a6145edfa6abdf411be887c237-w480.webp",
+          "sha256": "ca811357c96ead12c5d76002b23c3cefdf93b4a6145edfa6abdf411be887c237",
+          "width": 480,
+          "height": 319
+        },
+        {
+          "key": "news/cms/v1/display/8b/8bd57e0b2e4600d19b02b210230a5a582adbdfcaf096add872e81baa6d5fcadc-w768.webp",
+          "sha256": "8bd57e0b2e4600d19b02b210230a5a582adbdfcaf096add872e81baa6d5fcadc",
+          "width": 768,
+          "height": 512
+        },
+        {
+          "key": "news/cms/v1/display/b5/b5872297bea4e895525ea0142090e300c8b4a42109da973ad42d1b6204b523af-w1536.webp",
+          "sha256": "b5872297bea4e895525ea0142090e300c8b4a42109da973ad42d1b6204b523af",
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "includeFullSize": false,
+      "sourceKind": "public-source"
+    },
+    "/wp-content/uploads/2012/03/image.jpeg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/a3/a34cc5062edfae75af557ca122d6aea650891e4ebc4cf99e0bfe61c4a4e6fff1.jpg",
+        "sha256": "a34cc5062edfae75af557ca122d6aea650891e4ebc4cf99e0bfe61c4a4e6fff1",
+        "width": 2500,
+        "height": 1666
+      },
+      "display": [
+        {
+          "key": "news/cms/v1/display/78/78a2ca758843b62900bcd8d54244c33beeacff8cba97b76c66018426db25786c-w480.webp",
+          "sha256": "78a2ca758843b62900bcd8d54244c33beeacff8cba97b76c66018426db25786c",
+          "width": 480,
+          "height": 319
+        },
+        {
+          "key": "news/cms/v1/display/dc/dca840e8216c882517e126f6f55fe3ecb17f7c6038d8d39f39b23c6c674620ae-w768.webp",
+          "sha256": "dca840e8216c882517e126f6f55fe3ecb17f7c6038d8d39f39b23c6c674620ae",
+          "width": 768,
+          "height": 512
+        },
+        {
+          "key": "news/cms/v1/display/5d/5ddde7d6a18ce0bab43ca849b225e96f8ed70345e0a21b82cc426932489f715a-w1536.webp",
+          "sha256": "5ddde7d6a18ce0bab43ca849b225e96f8ed70345e0a21b82cc426932489f715a",
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "includeFullSize": false,
+      "sourceKind": "public-source"
+    },
+    "/wp-content/uploads/2016/08/2016h.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/ce/cef53201fc1bb1160f1a9032420b946194377100518dc4c8528e1ba9dc0f12f7.jpg",
+        "sha256": "cef53201fc1bb1160f1a9032420b946194377100518dc4c8528e1ba9dc0f12f7",
+        "width": 350,
+        "height": 263
+      },
+      "display": [],
+      "includeFullSize": false,
+      "sourceKind": "recovered-size"
+    },
+    "/wp-content/uploads/2016/08/2016ho.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/1f/1f941713498dd979590e0439b6587e15fa37bcf5e6290544aa5bf17355015377.jpg",
+        "sha256": "1f941713498dd979590e0439b6587e15fa37bcf5e6290544aa5bf17355015377",
+        "width": 350,
+        "height": 263
+      },
+      "display": [],
+      "includeFullSize": false,
+      "sourceKind": "recovered-size"
+    },
+    "/wp-content/uploads/2016/08/2016t.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/1e/1e08c9f5ddd697ce5bfd068c87e6f14b9486c858229fa79d6a2585583def7df9.jpg",
+        "sha256": "1e08c9f5ddd697ce5bfd068c87e6f14b9486c858229fa79d6a2585583def7df9",
+        "width": 350,
+        "height": 263
+      },
+      "display": [],
+      "includeFullSize": false,
+      "sourceKind": "recovered-size"
+    },
+    "/wp-content/uploads/2017/08/2017h.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/e6/e62024b71d6f3e00c59d499dac8bcad676a3f7e31535613ab58f707a1638154d.jpg",
+        "sha256": "e62024b71d6f3e00c59d499dac8bcad676a3f7e31535613ab58f707a1638154d",
+        "width": 350,
+        "height": 263
+      },
+      "display": [],
+      "includeFullSize": false,
+      "sourceKind": "recovered-size"
+    },
+    "/wp-content/uploads/2017/08/2017k.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/31/31dd455bb3df778717c606a2143b2d609ca69bd00ca85d4ee61503d1f7ec953d.jpg",
+        "sha256": "31dd455bb3df778717c606a2143b2d609ca69bd00ca85d4ee61503d1f7ec953d",
+        "width": 350,
+        "height": 263
+      },
+      "display": [],
+      "includeFullSize": false,
+      "sourceKind": "recovered-size"
+    },
+    "/wp-content/uploads/2018/07/IMG_9972.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/48/485ef0c664ea235510e28c18054b44bbaaf1adde66558bfe948b12a745af46fc.jpg",
+        "sha256": "485ef0c664ea235510e28c18054b44bbaaf1adde66558bfe948b12a745af46fc",
+        "width": 350,
+        "height": 263
+      },
+      "display": [],
+      "includeFullSize": false,
+      "sourceKind": "recovered-size"
+    },
+    "/wp-content/uploads/2018/07/ryoma_sm.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/b1/b1abde1798482c64333ebae97883a28817f7e3f4edcca2f2079b39af232874b8.jpg",
+        "sha256": "b1abde1798482c64333ebae97883a28817f7e3f4edcca2f2079b39af232874b8",
+        "width": 350,
+        "height": 446
+      },
+      "display": [],
+      "includeFullSize": false,
+      "sourceKind": "recovered-size"
+    },
+    "/wp-content/uploads/2018/08/DkmwJD_UUAAF2x9.jpg-large.jpeg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/18/1858d16d0c63493e581040a4ef3d4c10e8d3774f74c108966b342d0191f2772f.jpg",
+        "sha256": "1858d16d0c63493e581040a4ef3d4c10e8d3774f74c108966b342d0191f2772f",
+        "width": 1536,
+        "height": 1023
+      },
+      "display": [
+        {
+          "key": "news/cms/v1/display/c5/c5ab1456e63060b329dda2c1e40268a00ae479e0a7f7c1f58b87a5bb5789b235-w480.webp",
+          "sha256": "c5ab1456e63060b329dda2c1e40268a00ae479e0a7f7c1f58b87a5bb5789b235",
+          "width": 480,
+          "height": 319
+        },
+        {
+          "key": "news/cms/v1/display/43/43e5900f890f7efef80c472cb93dc0363f8ef0fc678c075ec67f7598f6c26d7b-w768.webp",
+          "sha256": "43e5900f890f7efef80c472cb93dc0363f8ef0fc678c075ec67f7598f6c26d7b",
+          "width": 768,
+          "height": 512
+        }
+      ],
+      "includeFullSize": true,
+      "sourceKind": "recovered-size"
+    },
+    "/wp-content/uploads/2018/08/IMG_1186.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/b0/b05279f52241bfcf7770c6c287fda60c34dc7de42d53b6955ab07533d44bff36.jpg",
+        "sha256": "b05279f52241bfcf7770c6c287fda60c34dc7de42d53b6955ab07533d44bff36",
+        "width": 350,
+        "height": 234
+      },
+      "display": [],
+      "includeFullSize": false,
+      "sourceKind": "recovered-size"
+    },
+    "/wp-content/uploads/2018/08/S__20922382.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/a5/a5c890444779ad0482ec1ec0fb06c27835597a5b192dddae3891d86e703acc8a.jpg",
+        "sha256": "a5c890444779ad0482ec1ec0fb06c27835597a5b192dddae3891d86e703acc8a",
+        "width": 1536,
+        "height": 1023
+      },
+      "display": [
+        {
+          "key": "news/cms/v1/display/b7/b7395392ae3c25f2e0f6eec61f2ffb99def0a849b8d460d5c6c7a5097fed93f1-w480.webp",
+          "sha256": "b7395392ae3c25f2e0f6eec61f2ffb99def0a849b8d460d5c6c7a5097fed93f1",
+          "width": 480,
+          "height": 319
+        },
+        {
+          "key": "news/cms/v1/display/4b/4bed552807d49d69429e77a85d4c9aa14da63d2a32daa71c383e8ffa3e6f0602-w768.webp",
+          "sha256": "4bed552807d49d69429e77a85d4c9aa14da63d2a32daa71c383e8ffa3e6f0602",
+          "width": 768,
+          "height": 512
+        }
+      ],
+      "includeFullSize": true,
+      "sourceKind": "recovered-size"
+    },
+    "/wp-content/uploads/2018/08/S__7708717.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/ca/ca0a0c6a54dcd1b6ba3dc1e154a731a6f4ac45c18171ebba5458c9a402064a85.jpg",
+        "sha256": "ca0a0c6a54dcd1b6ba3dc1e154a731a6f4ac45c18171ebba5458c9a402064a85",
+        "width": 1536,
+        "height": 1023
+      },
+      "display": [
+        {
+          "key": "news/cms/v1/display/e4/e4f3e76bda8a86676d08305970a23de77a20e28122835a2bef4eac7401b2a822-w480.webp",
+          "sha256": "e4f3e76bda8a86676d08305970a23de77a20e28122835a2bef4eac7401b2a822",
+          "width": 480,
+          "height": 319
+        },
+        {
+          "key": "news/cms/v1/display/f8/f886c73d9c932e28663994174fd3b603bd53761e24d2baa32f50f5f016238181-w768.webp",
+          "sha256": "f886c73d9c932e28663994174fd3b603bd53761e24d2baa32f50f5f016238181",
+          "width": 768,
+          "height": 512
+        },
+        {
+          "key": "news/cms/v1/display/55/55a653c61d7a1155a2250ba96aa224390a13057756e124ac734fbc03f115cd30-w1536.webp",
+          "sha256": "55a653c61d7a1155a2250ba96aa224390a13057756e124ac734fbc03f115cd30",
+          "width": 1536,
+          "height": 1023
+        }
+      ],
+      "includeFullSize": false,
+      "sourceKind": "recovered-size"
+    },
+    "/wp-content/uploads/2018/12/lupin-vs-pat_1.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/c4/c4adcc9a4bf1cfdfa5083d7e2579f9bf34c536e692808899fe92483ad7c74f48.jpg",
+        "sha256": "c4adcc9a4bf1cfdfa5083d7e2579f9bf34c536e692808899fe92483ad7c74f48",
+        "width": 350,
+        "height": 225
+      },
+      "display": [],
+      "includeFullSize": false,
+      "sourceKind": "recovered-size"
+    },
+    "/wp-content/uploads/2019/06/thb1.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/18/18b17f98e563e3af96e2ea723aa5ca68fceff5e54f97ffb958f14d4c1837ebf5.jpg",
+        "sha256": "18b17f98e563e3af96e2ea723aa5ca68fceff5e54f97ffb958f14d4c1837ebf5",
+        "width": 350,
+        "height": 225
+      },
+      "display": [],
+      "includeFullSize": false,
+      "sourceKind": "recovered-size"
+    },
+    "/wp-content/uploads/2019/06/thb2.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/5d/5dbe306ff749adacff9466d138c0c2ca40521ee645bf81cfe6685fee44a8197b.jpg",
+        "sha256": "5dbe306ff749adacff9466d138c0c2ca40521ee645bf81cfe6685fee44a8197b",
+        "width": 350,
+        "height": 233
+      },
+      "display": [],
+      "includeFullSize": false,
+      "sourceKind": "recovered-size"
+    },
+    "/wp-content/uploads/2022/02/LIO-8mkIV_3.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/e8/e8f4fd0a16a61d14515aa796e54335009a911fb6ec3b57f4c4422d7e9b179030.jpg",
+        "sha256": "e8f4fd0a16a61d14515aa796e54335009a911fb6ec3b57f4c4422d7e9b179030",
+        "width": 350,
+        "height": 175
+      },
+      "display": [
+        {
+          "key": "news/cms/v1/display/0a/0a49e545009803bd14b237b0458b2b905b53ab575bfae46676b3a86ad415ed1c-w350.webp",
+          "sha256": "0a49e545009803bd14b237b0458b2b905b53ab575bfae46676b3a86ad415ed1c",
+          "width": 350,
+          "height": 175
+        }
+      ],
+      "includeFullSize": false,
+      "sourceKind": "recovered-size"
+    },
+    "/wp-content/uploads/2023/08/DSCF1051-scaled.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/b5/b5cea078847bf7c0d7546a6a9e9bf187c1974a1bd721517e229d9eeb5d907e1a.jpg",
+        "sha256": "b5cea078847bf7c0d7546a6a9e9bf187c1974a1bd721517e229d9eeb5d907e1a",
+        "width": 2560,
+        "height": 1439
+      },
+      "display": [
+        {
+          "key": "news/cms/v1/display/fa/faa2dac5550b23d3a9f1c448b1011d4fa345252d10b5ac566c77104dac65c704-w480.webp",
+          "sha256": "faa2dac5550b23d3a9f1c448b1011d4fa345252d10b5ac566c77104dac65c704",
+          "width": 480,
+          "height": 269
+        },
+        {
+          "key": "news/cms/v1/display/f7/f7ee9b61a1f947d5857810bf911765d69abf35a026abfc4cbc0790a0ebf63af6-w768.webp",
+          "sha256": "f7ee9b61a1f947d5857810bf911765d69abf35a026abfc4cbc0790a0ebf63af6",
+          "width": 768,
+          "height": 431
+        },
+        {
+          "key": "news/cms/v1/display/79/79f5184cdf14796d2d2e75560296a07b3198bfdb4b447d0c71310632db758bb0-w1536.webp",
+          "sha256": "79f5184cdf14796d2d2e75560296a07b3198bfdb4b447d0c71310632db758bb0",
+          "width": 1536,
+          "height": 863
+        }
+      ],
+      "includeFullSize": false,
+      "sourceKind": "public-source"
+    },
+    "/wp-content/uploads/2023/08/DSCF1067-scaled.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/66/66892ee6990a3528de8c256ac8776bbbdf733ee31caf119b53e21ca01458505f.jpg",
+        "sha256": "66892ee6990a3528de8c256ac8776bbbdf733ee31caf119b53e21ca01458505f",
+        "width": 2560,
+        "height": 1439
+      },
+      "display": [
+        {
+          "key": "news/cms/v1/display/10/106b21e235f96786c80279caad989c930def7c0ca1821d390c88b7f11dd1a6b7-w480.webp",
+          "sha256": "106b21e235f96786c80279caad989c930def7c0ca1821d390c88b7f11dd1a6b7",
+          "width": 480,
+          "height": 269
+        },
+        {
+          "key": "news/cms/v1/display/e0/e03bc3a4ece257eec2577301c4ab7e48a9f9e456cceac001dcdeea4e97fee5f7-w768.webp",
+          "sha256": "e03bc3a4ece257eec2577301c4ab7e48a9f9e456cceac001dcdeea4e97fee5f7",
+          "width": 768,
+          "height": 431
+        },
+        {
+          "key": "news/cms/v1/display/75/75654b366a109bfb61cad398bccb9d6b76556b1881f7385f8c7f557f13a5cf87-w1536.webp",
+          "sha256": "75654b366a109bfb61cad398bccb9d6b76556b1881f7385f8c7f557f13a5cf87",
+          "width": 1536,
+          "height": 863
+        }
+      ],
+      "includeFullSize": false,
+      "sourceKind": "public-source"
+    },
+    "/wp-content/uploads/2023/08/DSCF1088-scaled.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/5d/5d72d0e4863ae136f148f7472d0ffb58c6c915207a490037e5e02a978167c882.jpg",
+        "sha256": "5d72d0e4863ae136f148f7472d0ffb58c6c915207a490037e5e02a978167c882",
+        "width": 2560,
+        "height": 1439
+      },
+      "display": [
+        {
+          "key": "news/cms/v1/display/42/42a5ba161d0a563d08cb9c3127b098db089b03441cebf3bae38018514adb698e-w480.webp",
+          "sha256": "42a5ba161d0a563d08cb9c3127b098db089b03441cebf3bae38018514adb698e",
+          "width": 480,
+          "height": 269
+        },
+        {
+          "key": "news/cms/v1/display/7b/7bb310b1bb0d7b52c4764b08a45568fec73cf69d61236daf68347b60156bdcd0-w768.webp",
+          "sha256": "7bb310b1bb0d7b52c4764b08a45568fec73cf69d61236daf68347b60156bdcd0",
+          "width": 768,
+          "height": 431
+        },
+        {
+          "key": "news/cms/v1/display/8f/8f9a1c0f9e3269ffc31610ad1c402cfb3ad5e9662df2b237cec2673a5356517c-w1536.webp",
+          "sha256": "8f9a1c0f9e3269ffc31610ad1c402cfb3ad5e9662df2b237cec2673a5356517c",
+          "width": 1536,
+          "height": 863
+        }
+      ],
+      "includeFullSize": false,
+      "sourceKind": "public-source"
+    },
+    "/wp-content/uploads/2023/09/2023yh1.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/df/df4c5bbc19021f4018df2e050d8aff9626cced556b2d71e5e2aba6f0852f4a6d.jpg",
+        "sha256": "df4c5bbc19021f4018df2e050d8aff9626cced556b2d71e5e2aba6f0852f4a6d",
+        "width": 960,
+        "height": 640
+      },
+      "display": [
+        {
+          "key": "news/cms/v1/display/26/26c79d9e1749fc4ad3cd3d5e63b6cb36d475cf0545483f8a61cc4f84a594d3de-w480.webp",
+          "sha256": "26c79d9e1749fc4ad3cd3d5e63b6cb36d475cf0545483f8a61cc4f84a594d3de",
+          "width": 480,
+          "height": 320
+        }
+      ],
+      "includeFullSize": true,
+      "sourceKind": "public-source"
+    },
+    "/wp-content/uploads/2023/09/2023yh2.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/0a/0ab633a0deac97dac71183af413fe5bda02f661b54378dfa3ad09e99c437ffd4.jpg",
+        "sha256": "0ab633a0deac97dac71183af413fe5bda02f661b54378dfa3ad09e99c437ffd4",
+        "width": 960,
+        "height": 640
+      },
+      "display": [
+        {
+          "key": "news/cms/v1/display/b6/b6ccb0faf1dd9495f1a7af19e8f10e6ec9cd5b006844d923d82b8a57915141e0-w480.webp",
+          "sha256": "b6ccb0faf1dd9495f1a7af19e8f10e6ec9cd5b006844d923d82b8a57915141e0",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "key": "news/cms/v1/display/22/22cc99ea997274c01d08197fe2b07220b34f66f4cdf46cce152973733c2c64ab-w768.webp",
+          "sha256": "22cc99ea997274c01d08197fe2b07220b34f66f4cdf46cce152973733c2c64ab",
+          "width": 768,
+          "height": 512
+        }
+      ],
+      "includeFullSize": true,
+      "sourceKind": "public-source"
+    },
+    "/wp-content/uploads/2025/05/niihama2.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/4b/4bec704f50c70e220e16c28f7f93a6db7ebdce509b0bd3a696a1e3373ffa1a7e.jpg",
+        "sha256": "4bec704f50c70e220e16c28f7f93a6db7ebdce509b0bd3a696a1e3373ffa1a7e",
+        "width": 960,
+        "height": 720
+      },
+      "display": [
+        {
+          "key": "news/cms/v1/display/4f/4fa64cd362303b6846fd13b4fb29fee52bc751350eb14a316254487540158bcd-w480.webp",
+          "sha256": "4fa64cd362303b6846fd13b4fb29fee52bc751350eb14a316254487540158bcd",
+          "width": 480,
+          "height": 360
+        }
+      ],
+      "includeFullSize": true,
+      "sourceKind": "public-source"
+    },
+    "/wp-content/uploads/2026/05/DSCF3000.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/fd/fd80ed7966db06f811f1ac28ba39b004d5276ba8f1e5cacfb3f46d06ee90362d.jpg",
+        "sha256": "fd80ed7966db06f811f1ac28ba39b004d5276ba8f1e5cacfb3f46d06ee90362d",
+        "width": 2560,
+        "height": 1707
+      },
+      "display": [
+        {
+          "key": "news/cms/v1/display/f1/f16f7644ad0feafd51c141f185efb8731cbe3602079cdae795a499593820a5a4-w480.webp",
+          "sha256": "f16f7644ad0feafd51c141f185efb8731cbe3602079cdae795a499593820a5a4",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "key": "news/cms/v1/display/39/3971ff01ab24aa27dcc9c968d21c0bab4b4b2d02da16545ab4db5ffc0f8868f1-w768.webp",
+          "sha256": "3971ff01ab24aa27dcc9c968d21c0bab4b4b2d02da16545ab4db5ffc0f8868f1",
+          "width": 768,
+          "height": 512
+        },
+        {
+          "key": "news/cms/v1/display/62/6290a2311a6e45791d9b76bdabd19ebc56d9746044d6be3ee10c5a6cbc02acd4-w1536.webp",
+          "sha256": "6290a2311a6e45791d9b76bdabd19ebc56d9746044d6be3ee10c5a6cbc02acd4",
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "includeFullSize": false,
+      "sourceKind": "public-source"
+    },
+    "/wp-content/uploads/2026/05/DSCF3016.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/d8/d84a7562723fa024ccb03bbc94039cf8e89810b74e21aa1e89f19d4b7dfc147c.jpg",
+        "sha256": "d84a7562723fa024ccb03bbc94039cf8e89810b74e21aa1e89f19d4b7dfc147c",
+        "width": 2560,
+        "height": 1707
+      },
+      "display": [
+        {
+          "key": "news/cms/v1/display/30/30c710fc1ecf459e74e314c3d83851f5683df369050cf8f9ae1e752d967663cf-w480.webp",
+          "sha256": "30c710fc1ecf459e74e314c3d83851f5683df369050cf8f9ae1e752d967663cf",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "key": "news/cms/v1/display/6c/6cd99e9259178e5d4fa0876e005002c4e99b12e1651482726635fec64d21bf93-w768.webp",
+          "sha256": "6cd99e9259178e5d4fa0876e005002c4e99b12e1651482726635fec64d21bf93",
+          "width": 768,
+          "height": 512
+        },
+        {
+          "key": "news/cms/v1/display/fe/fe9d283c80a1f716d915911c27e8c704d1701fa03bc012faa382727ca3c5e899-w1536.webp",
+          "sha256": "fe9d283c80a1f716d915911c27e8c704d1701fa03bc012faa382727ca3c5e899",
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "includeFullSize": false,
+      "sourceKind": "public-source"
+    },
+    "/wp-content/uploads/2026/05/DSCF3029.jpg": {
+      "status": "verified-public",
+      "original": {
+        "key": "news/cms/v1/original/68/682749ffea77424a0f64f087ca0105d284724130663795546b79efe6f0712344.jpg",
+        "sha256": "682749ffea77424a0f64f087ca0105d284724130663795546b79efe6f0712344",
+        "width": 2560,
+        "height": 1707
+      },
+      "display": [
+        {
+          "key": "news/cms/v1/display/e2/e21a1a49e0710b228ca2c7add1988c67f0512ec4b76a0977aa7d2d5ffcbe7098-w480.webp",
+          "sha256": "e21a1a49e0710b228ca2c7add1988c67f0512ec4b76a0977aa7d2d5ffcbe7098",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "key": "news/cms/v1/display/d3/d3a916a9999e7e266a186a937c2ab72586f434b4e948c2bff3387489f9823b21-w768.webp",
+          "sha256": "d3a916a9999e7e266a186a937c2ab72586f434b4e948c2bff3387489f9823b21",
+          "width": 768,
+          "height": 512
+        },
+        {
+          "key": "news/cms/v1/display/62/6211bc8aff21236b9c0f48b731febdb6d6e1e2faf2dec2a803461301880fc0d0-w1536.webp",
+          "sha256": "6211bc8aff21236b9c0f48b731febdb6d6e1e2faf2dec2a803461301880fc0d0",
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "includeFullSize": false,
+      "sourceKind": "public-source"
     }
   }
 }

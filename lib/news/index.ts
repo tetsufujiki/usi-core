@@ -1,4 +1,5 @@
 import { authoredNews } from "./authored"
+import { replaceSumireStoreIcons } from "./retirement-content"
 import { migrateCmsFeaturedImage } from "./cms-media"
 import authoredMedia from "./authored-media.json"
 import generatedRedirects from "./generated/redirects.json"
@@ -124,7 +125,9 @@ const generatedNewsItems: NewsItem[] = (generatedPosts as ImportedNewsItem[]).ma
   body: [],
   contentHtml: removeUnavailableLegacyUsiImages(
     removeUnavailableContentImages(
-      post.wpId === 120764 ? normalizePhoneChangeNotice(post.contentHtml) : post.contentHtml,
+      post.wpId === 120764 ? normalizePhoneChangeNotice(post.contentHtml)
+        : post.wpId === 12751 ? replaceSumireStoreIcons(post.contentHtml)
+        : post.contentHtml,
     ),
   ),
   excerpt: post.wpId === 120764 ? normalizePhoneChangeNotice(post.excerpt) : post.excerpt,

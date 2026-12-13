@@ -13,6 +13,7 @@ type ManifestAsset = {
   original: StoredAsset
   display: StoredAsset[]
   includeFullSize?: boolean
+  sourceKind?: string
 }
 
 const assets: Record<string, ManifestAsset> = manifest.assets
@@ -64,6 +65,7 @@ export function migrateCmsFeaturedImage(image: NewsItem["featuredImage"]): NewsI
   const r2: NewsR2Image = { key: primary.key, width: primary.width, height: primary.height, variants, staticFallback: true }
   return {
     ...image,
+    src: CMS_MEDIA_ORIGIN + record.original.key,
     width: record.original.width,
     height: record.original.height,
     publishedSrc: CMS_MEDIA_ORIGIN + record.original.key,
@@ -104,7 +106,8 @@ export function migrateCmsBody(html: string): { html: string; hasMigratedImages:
             loading: attrs.loading || "lazy",
             decoding: attrs.decoding || "async",
             "data-cms-r2-original": CMS_MEDIA_ORIGIN + record.original.key,
-            "data-cms-r2-legacy": CMS_ORIGIN + path,
+            ...(record.sourceKind === "recovered-size" && record.original.width === 350
+              ? { style: "max-width:min(100%,350px)" } : {}),
           }
           hasMigratedImages = true
         }
