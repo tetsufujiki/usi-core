@@ -1,20 +1,38 @@
 "use client"
 
 import Link from "next/link"
-import { useState } from "react"
+import { usePathname } from "next/navigation"
+import { useEffect, useRef, useState } from "react"
 import { navItems } from "@/lib/site"
 import { wordmarkClassName } from "@/lib/wordmark-font"
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
+  const pathname = usePathname()
+  const returnToTop = useRef(false)
+
+  useEffect(() => {
+    if (pathname !== "/" || !returnToTop.current) return
+    returnToTop.current = false
+    window.scrollTo({ top: 0, behavior: "instant" })
+  }, [pathname])
 
   return (
     <header className="site-header sticky top-0 z-50">
       <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between px-4 md:px-8 lg:h-20 lg:px-12 xl:px-16">
         <Link
           href="/"
+          scroll={false}
           className={`${wordmarkClassName} flex min-h-11 items-center gap-3 whitespace-nowrap text-foreground`}
-          onClick={() => setOpen(false)}
+          onNavigate={(event) => {
+            setOpen(false)
+            if (pathname !== "/") {
+              returnToTop.current = true
+              return
+            }
+            event.preventDefault()
+            window.scrollTo({ top: 0, behavior: "instant" })
+          }}
         >
           <span aria-hidden="true" className="header-logo-dot size-2 shrink-0 rounded-full" />
           UNITED STUDIO INC
