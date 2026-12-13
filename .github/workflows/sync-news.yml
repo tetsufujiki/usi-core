@@ -1,13 +1,11 @@
 name: Sync WordPress News
 
 on:
-  schedule:
-    # 06:17 JST daily (21:17 UTC on the previous day).
-    - cron: "17 21 * * *"
+  # Historical definition only. Keep disabled in GitHub Actions.
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: sync-wordpress-news
@@ -15,7 +13,7 @@ concurrency:
 
 jobs:
   sync:
-    if: github.repository == 'tetsufujiki/usi-core'
+    if: ${{ false }} # Git is authoritative, even if accidentally enabled.
     runs-on: ubuntu-latest
     steps:
       - name: Checkout workflow ref
