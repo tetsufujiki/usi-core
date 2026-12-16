@@ -115,6 +115,7 @@ export default async function ArchivePage({
           <div className="border-y border-border py-5">
             <nav aria-label="内部分類で作品を絞り込む" className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
               <Link
+                prefetch={false}
                 href={buildArchiveCategoryHref(activeCategory)}
                 scroll={false}
                 className={`${filterBase} w-fit shrink-0 px-3 text-[9px] ${activeCategory === null ? filterActive : filterInactive}`}
@@ -127,6 +128,7 @@ export default async function ArchivePage({
                 {archiveCategories.map((itemCategory) => (
                   <li key={itemCategory}>
                     <Link
+                      prefetch={false}
                       href={buildArchiveCategoryHref(activeCategory, itemCategory)}
                       scroll={false}
                       className={`${filterBase} px-3 text-[9px] ${activeCategory === itemCategory ? filterActive : filterInactive}`}

@@ -42,7 +42,7 @@ export function SiteFooter() {
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 md:flex-row md:items-center lg:mt-14">
           <ul className="flex gap-1">
             <li>
-              <Link href="/privacy" className="inline-flex min-h-11 items-center rounded-md px-2 text-xs text-muted-foreground transition-colors hover:text-foreground">
+              <Link href="/privacy" prefetch={false} className="inline-flex min-h-11 items-center rounded-md px-2 text-xs text-muted-foreground transition-colors hover:text-foreground">
                 Privacy
               </Link>
             </li>

@@ -5,13 +5,6 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/webp"],
     qualities: [75],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "cms.united-studio.com",
-        pathname: "/wp-content/**",
-      },
-    ],
   },
   async redirects() {
     return [

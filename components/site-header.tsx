@@ -21,6 +21,7 @@ export function SiteHeader() {
     <header className="site-header sticky top-0 z-50">
       <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between px-4 md:px-8 lg:h-20 lg:px-12 xl:px-16">
         <Link
+          prefetch={false}
           href="/"
           scroll={false}
           className={`${wordmarkClassName} flex min-h-11 items-center gap-3 whitespace-nowrap text-foreground`}
@@ -44,6 +45,7 @@ export function SiteHeader() {
             {navItems.map((item) => (
               <li key={item.href}>
                 <Link
+                  prefetch={false}
                   href={item.href}
                   className="flex min-h-11 items-center rounded-md px-3 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground"
                 >
