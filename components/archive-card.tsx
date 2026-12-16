@@ -150,6 +150,7 @@ export function ArchiveCard({ work, variant = "index", activeCategory = null }: 
               {work.categories.map((category, index) => (
                 <li key={category}>
                   <Link
+                    prefetch={false}
                     href={buildArchiveCategoryHref(activeCategory, category)}
                     scroll={false}
                     className={`archive-role-pill archive-role-filter${activeCategory === category ? " is-active" : ""}`}

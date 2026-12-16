@@ -73,6 +73,7 @@ export function NewsList({ items, variant = "default" }: NewsListProps) {
               </a>
             ) : (
               <Link
+                prefetch={false}
                 href={item.href}
                 className="shrink-0 rounded-md transition-opacity hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
@@ -111,6 +112,7 @@ export function NewsList({ items, variant = "default" }: NewsListProps) {
                   </a>
                 ) : (
                   <Link
+                    prefetch={false}
                     href={item.href}
                     className="hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors"
                   >
