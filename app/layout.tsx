@@ -9,7 +9,8 @@ import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site"
 
 const zenKaku = Zen_Kaku_Gothic_New({
   weight: ["400", "500", "700"],
-  subsets: ["latin"],
+  // Load only the Japanese font subsets needed by the text on each page.
+  preload: false,
   variable: "--font-zen-kaku",
   display: "swap",
 })
