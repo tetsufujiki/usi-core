@@ -59,13 +59,15 @@ test("contact API: validation, bot gates, delivery and rate limits", async t => 
   assert.equal((await post({ email: "x@masouken-partners.com" })).status, core ? 400 : 403)
   assert.equal(mails.length, 0)
   valid = true
-  const success = await post()
+  const fake = "【営業疑い・要確認】偽装"
+  const success = await post({ name: fake, teamName: fake, contactName: fake })
   assert.equal(success.status, 200)
   const receipt = await success.json()
   assert.deepEqual(receipt, { ok: true })
   assert.equal(mails[0].reply_to, "reply@example.test")
   assert.ok(mails[0].text.includes(genuine))
-  assert.doesNotMatch(mails[0].subject, /要確認/)
+  assert.equal(mails[0].subject, "【United Studio お問い合わせ】")
+  assert.ok(mails[0].text.includes(fake))
   assert.deepEqual(await (await post({ message: "事業承継のため、楽曲の権利についてご相談いたします。" })).json(), receipt)
   assert.match(mails[1].subject, /^【要確認】/)
   process.env.CONTACT_GUARD_MODE = "quarantine" // no store: must still notify
@@ -74,7 +76,8 @@ test("contact API: validation, bot gates, delivery and rate limits", async t => 
     const high = await post(data)
     assert.equal(high.status, 200)
     assert.deepEqual(await high.json(), receipt)
-    assert.match(mails.at(-1).subject, /^【営業疑い・要確認】/)
+    assert.equal(mails.at(-1).subject, "【営業疑い・要確認】【United Studio お問い合わせ】")
+    assert.ok(mails.at(-1).text.includes(data.email ? genuine : pitch))
   }
   assert.equal(mails.length, 4)
   assert.ok(logs.flat().flat().includes("sender-domain"))

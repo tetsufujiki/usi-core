@@ -206,7 +206,7 @@ export async function POST(request: Request) {
     ].join("\n")
     const subject = await notificationSubject({
       site: "core", email, content: [organization, message].join("\n"),
-      subject: `【お問い合わせ】${name.replace(/[\r\n]+/g, " ")}`, text,
+      subject: "【United Studio お問い合わせ】", text,
     })
     if (subject === null) return successResponse()
 
