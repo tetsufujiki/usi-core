@@ -1,3 +1,5 @@
+import { notificationSubject } from "@/lib/contact-guard"
+
 export const runtime = "nodejs"
 
 type ContactPayload = {
@@ -25,17 +27,6 @@ const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1_000
 const RATE_LIMIT_MAX_REQUESTS = 3
 const TURNSTILE_TIMEOUT_MS = 8_000
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const urlPattern = /(?:https?:\/\/|www\.)[^\s]+/i
-const salesKeywords = [
-  "相互リンク",
-  "バックリンク",
-  "被リンク",
-  "SEO対策",
-  "リンク掲載",
-  "管理番号",
-  "ご一報",
-]
-
 const globalRateLimitStore = globalThis as typeof globalThis & {
   contactRateLimitStore?: Map<string, RateLimitEntry>
 }
@@ -84,14 +75,6 @@ function isRateLimited(ip: string, now = Date.now()) {
   }
 
   return false
-}
-
-function isLikelySalesSpam(message: string) {
-  const keywordCount = salesKeywords.filter((keyword) =>
-    message.toLocaleLowerCase("ja").includes(keyword.toLocaleLowerCase("ja")),
-  ).length
-
-  return keywordCount >= 2 && urlPattern.test(message)
 }
 
 async function verifyTurnstile(token: string, secret: string, ip: string) {
@@ -198,11 +181,6 @@ export async function POST(request: Request) {
     )
   }
 
-  if (isLikelySalesSpam(message)) {
-    console.info("contact blocked: spam-score")
-    return successResponse()
-  }
-
   const apiKey = process.env.RESEND_API_KEY
   const to = process.env.CONTACT_TO_EMAIL
   const from = process.env.CONTACT_FROM_EMAIL
@@ -216,6 +194,22 @@ export async function POST(request: Request) {
   }
 
   try {
+    const text = [
+      "United Studio Webサイトからのお問い合わせ",
+      "",
+      `お名前: ${name}`,
+      `メールアドレス: ${email}`,
+      `会社名・団体名: ${organization || "未入力"}`,
+      "",
+      "ご相談内容:",
+      message,
+    ].join("\n")
+    const subject = await notificationSubject({
+      site: "core", email, content: [organization, message].join("\n"),
+      subject: `【お問い合わせ】${name.replace(/[\r\n]+/g, " ")}`, text,
+    })
+    if (subject === null) return successResponse()
+
     const resendResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -226,17 +220,8 @@ export async function POST(request: Request) {
         from,
         to,
         reply_to: email,
-        subject: `【お問い合わせ】${name}`,
-        text: [
-          "United Studio Webサイトからのお問い合わせ",
-          "",
-          `お名前: ${name}`,
-          `メールアドレス: ${email}`,
-          `会社名・団体名: ${organization || "未入力"}`,
-          "",
-          "ご相談内容:",
-          message,
-        ].join("\n"),
+        subject,
+        text,
       }),
     })
 

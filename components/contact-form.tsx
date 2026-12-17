@@ -192,6 +192,9 @@ export function ContactForm() {
         resetSignal={turnstileResetSignal}
       />
 
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        営業・勧誘・広告宣伝を目的とした本フォームのご利用は固くお断りいたします。
+      </p>
       <button
         type="submit"
         disabled={isSubmitting || !turnstileSiteKey || !turnstileToken}
