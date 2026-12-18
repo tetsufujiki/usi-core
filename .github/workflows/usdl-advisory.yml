@@ -1,0 +1,61 @@
+name: USDL advisory
+'on':
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    continue-on-error: true
+    steps:
+      - name: Check design documentation without executing repository code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node <<'NODE'
+          const event = JSON.parse(require('fs').readFileSync(process.env.GITHUB_EVENT_PATH))
+          const pr = event.pull_request
+          const base = pr ? pr.base.sha : event.before
+          const head = pr ? pr.head.sha : event.after
+          const warn = message => console.log('::warning title=USDL::' + message)
+          function check(files) {
+            if (files.length >= 300) warn('大きな差分です。300件以降を手動確認してください。')
+            const central = process.env.GITHUB_REPOSITORY.endsWith('/usi-creative-system')
+            const entry = central ? 'USDL_INDEX.md' : 'USDL.md'
+            const relevant = central
+              ? /^(?:\d\d_|CREATIVE_COMPASS|COMPONENT_REGISTRY|COMPOSITION_PATTERN_REGISTRY|IMPLEMENTATION_VALIDATION)/
+              : /^(?:(?:src\/)?(?:app|components|styles|pages|ui)\/.*\.(?:css|scss|tsx|jsx|vue)|lib\/(?:email-|design-|theme|tokens)|public\/(?:fonts|brand|logo)|\.design\/usdl\/design-tokens|tailwind\.config)/
+            const changed = files.some(f => [f.filename, f.previous_filename].some(p => p && relevant.test(p)))
+            const doc = files.find(f => f.filename === entry && f.status !== 'removed')
+            if (!doc && (changed || files.some(f => [f.filename,f.previous_filename].includes(entry)))) {
+              warn(entry + ' の更新要否を確認。採用した設計変更は記録し、対象外は理由のみ報告してください。')
+            } else console.log('USDL: no missing entry detected by path check')
+          }
+          if (process.env.GITHUB_EVENT_NAME === 'workflow_dispatch') {
+            let warnings = 0
+            const original = console.log
+            console.log = line => { if (line.startsWith('::warning')) warnings++ }
+            const path = process.env.GITHUB_REPOSITORY.endsWith('/usi-creative-system') ? '02_CREATIVE_PRINCIPLES.md' : 'components/Header.tsx'
+            const doc = path.endsWith('.md') ? 'USDL_INDEX.md' : 'USDL.md'
+            check([{filename:path}])
+            if (warnings !== 1) throw Error('missing warning')
+            check([{filename:path},{filename:doc}])
+            check([{filename:'lib/db.ts'}])
+            if (warnings !== 1) throw Error('unexpected warning')
+            original('USDL self-test OK')
+          } else {
+            try {
+              if (![base,head].every(s => /^[0-9a-f]{40}$/.test(s) && !/^0+$/.test(s))) throw Error()
+              const result = require('child_process').execFileSync('gh', [
+                'api', 'repos/' + process.env.GITHUB_REPOSITORY + '/compare/' + base + '...' + head,
+                '--jq', '[.files[] | {filename,previous_filename,status}]'
+              ], {stdio:['ignore','pipe','ignore']})
+              check(JSON.parse(result))
+            } catch { warn('差分を取得できません。設計資料を手動確認してください。') }
+          }
+          NODE
