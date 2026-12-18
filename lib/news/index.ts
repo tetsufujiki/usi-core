@@ -127,6 +127,10 @@ const generatedNewsItems: NewsItem[] = (generatedPosts as ImportedNewsItem[]).ma
     removeUnavailableContentImages(
       post.wpId === 120764 ? normalizePhoneChangeNotice(post.contentHtml)
         : post.wpId === 12751 ? replaceSumireStoreIcons(post.contentHtml)
+        : post.wpId === 14065 ? post.contentHtml.replace(
+            "どなたでもスタジオのご予約はもちろん、音源や映像のデータ受け渡しにもご利用いただけます。",
+            '現在、LINEでは録音のご相談やお問い合わせを受け付けています。ご予約確定後の音源・資料の送信や、完成した音源・動画の受け取りには、<a href="https://reserve.united-studio.com/account/files">マイページ</a>をご利用ください。',
+          )
         : post.contentHtml,
     ),
   ),
