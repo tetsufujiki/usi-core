@@ -9,9 +9,14 @@ const put=(p,v)=>write(root+'/'+p,v)
 put('next.config.mjs','export default {output:"export",images:{unoptimized:true}}')
 for(const key of ['robots','sitemap'])put('app/'+key+'.ts',read('app/'+key+'.ts','utf8')+'\nexport const dynamic="force-static"\n')
 put('components/analytics-journey.tsx',read('components/analytics-journey.tsx','utf8').replace('process.env.VERCEL_ENV','process.env.USI_STAGE'))
+execFileSync(process.execPath,['node_modules/typescript/bin/tsc','--module','node16','--target','es2022','--skipLibCheck','--resolveJsonModule','--esModuleInterop','--outDir',root+'/news-count','lib/news/index.ts'],{stdio:'inherit'})
+const news=await (await import('../'+root+'/news-count/index.js')).getNewsList()
+const perPage=Number(read('app/news/page.tsx','utf8').match(/const NEWS_PER_PAGE = (\d+)/)?.[1])
+assert(perPage>0&&news.length>0)
+const pageCount=Math.ceil(news.length/perPage)
 for(const section of ['archive','news']){
  const orig=read('app/'+section+'/page.tsx','utf8').replaceAll('<Link','<a').replaceAll('</Link>','</a>').replaceAll('prefetch={false}','').replaceAll('scroll={false}','')
- const variants=section==='archive'?['composition','arrangement','recording','mixing','mastering','label','licensing','corporate']:Array.from({length:16},(_,i)=>String(i+2))
+ const variants=section==='archive'?['composition','arrangement','recording','mixing','mastering','label','licensing','corporate']:Array.from({length:pageCount-1},(_,i)=>String(i+2))
  for(const v of ['',...variants]){
  const dir='app/'+(v?'variant-'+section+'-'+v:section)
  mkdirSync(root+'/'+dir,{recursive:true})
@@ -27,6 +32,6 @@ for(const f of readdirSync(out,{recursive:true,withFileTypes:true})){
  hashes[key]=createHash('sha256').update(b).digest('hex')
 }
 const count=Object.keys(hashes).filter(n=>/^news\/[^/]+\.html$/.test(n)).length
-assert.equal(Math.ceil(count/12),17)
+assert.equal(count,news.length)
 write('work/validation.json',JSON.stringify({out,hashes}))
 console.log(out,count,Object.keys(hashes).length)

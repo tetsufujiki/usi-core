@@ -1,6 +1,7 @@
 import { DurableObject } from 'cloudflare:workers'
 import { POST } from './contact.ts'
-import redirects from '../lib/news/generated/redirects.json'
+import config from '../next.config.ts'
+const rules=config.redirects()
 export class ContactWindow extends DurableObject {
   async limited(){
     return this.ctx.blockConcurrencyWhile(async()=>{
@@ -28,8 +29,19 @@ const handler = {async fetch(req,env){
 
  const url=new URL(req.url)
  const path=url.pathname
- const target=redirects.find(x=>encodeURI(x.source)===path.replace(/\/$/,''))
- if(target)return Response.redirect(new URL(target.destination+url.search,url),308)
+ if(path!=='/'&&path.endsWith('/')){
+   url.pathname=path.replace(/\/+$/,'')||'/'
+   return Response.redirect(url.href,308)
+ }
+ for(const {source,destination,permanent} of await rules){
+   const prefix=source.endsWith('/:path*')
+   const match=encodeURI(prefix?source.slice(0,-7):source)
+   if(path===match || (prefix&&path.startsWith(match+'/'))){
+     const dest=new URL(destination,url)
+     dest.search=url.search
+     return Response.redirect(dest.href,permanent?308:307)
+   }
+ }
  let label='none', response
  if(path==='/api/contact'){
   if(req.method!=='POST')return denied()
@@ -40,12 +52,15 @@ const handler = {async fetch(req,env){
     label=JSON.parse(init.body).subject.startsWith('【営業疑い・要確認】')?'sales':'normal'
     return Response.json({id:'mock'})
   }
-  response=await POST(req,{TURNSTILE_SECRET_KEY:'mock',CONTACT_FROM_EMAIL:'test@example.test',CONTACT_TO_EMAIL:'admin@example.test',RESEND_API_KEY:'mock'},mock,()=>env.WINDOW.get(env.WINDOW.idFromName(env.DIGEST)).limited())
+  const ip=req.headers.get('CF-Connecting-IP')
+  if(!ip)return denied()
+  const identity=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ip)))).join('-')
+  response=await POST(req,{TURNSTILE_SECRET_KEY:'mock',CONTACT_FROM_EMAIL:'test@example.test',CONTACT_TO_EMAIL:'admin@example.test',RESEND_API_KEY:'mock'},mock,()=>env.WINDOW.get(env.WINDOW.idFromName(env.DIGEST+':'+identity)).limited())
  }else{
   if(path.startsWith('/variant-'))return denied()
   const page=url.searchParams.get('page')
   if(path==='/news'&&page&&page!=='1'){
-    if(!/^(?:[2-9]|1[0-7])$/.test(page))return Response.redirect(new URL('/news',url),307)
+    if(!/^[1-9]\d*$/.test(page)||Number(page)>Number(env.PAGES))return Response.redirect(new URL('/news',url),307)
     url.pathname='/variant-news-'+page
   }
   const cat=url.searchParams.get('category')
