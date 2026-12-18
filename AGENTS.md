@@ -12,3 +12,6 @@ This version has breaking changes — APIs, conventions, and file structure may 
 毎回、作業中のブランチと最新mainの設計差分を確認する。2026-12-18は初期基準。以後は最新の正式採用かつ公開確認済みの基準を守る。
 正式採用・検証済みの配色、書体、レイアウト、動き、部品、メール等の意味のある変更は追加指示なしで同じ作業内にUSDL.mdの履歴と該当資料を更新する。未公開は現行基準に混ぜず公開待ちとする。公開を確認後、日付・理由・対象・実装SHA・検証結果を記録し、[台帳手順](https://github.com/tetsufujiki/usi-creative-system/blob/main/AUTOMATION.md) に従い下書きPRを用意する。共通原則は変更せず提案に留める。
 軽微な文言・原状復帰・記事追加・非UI処理は原則対象外。完了報告に「USDL：更新／対象外／保留」と理由、未処理事項を含める。作業範囲の制限を優先し、公開・マージは自動承認とみなさない。
+
+## 配信検証
+[運用手順](https://github.com/tetsufujiki/usi-infrastructure/tree/63095b90ceb179786618c9a8a204a4cc10ca3917) と最新台帳を参照。NEWSはGit正本。WordPress同期を再開しない。delivery/ は模擬専用で本番転用禁止。
