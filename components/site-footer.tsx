@@ -7,6 +7,7 @@ const serviceLinks = [
   { label: "Utattemita", href: externalLinks.utattemita },
   { label: "Studio", href: externalLinks.studio },
   { label: "Rec", href: externalLinks.rec },
+  { label: "変更・キャンセル", href: "https://reserve.united-studio.com/cancellation-policy" },
   { label: "Reserve", href: externalLinks.reserve },
   { label: "Yosakoi", href: externalLinks.yosakoi },
 ]
