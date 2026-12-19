@@ -15,3 +15,4 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## 配信検証
 [運用手順](https://github.com/tetsufujiki/usi-infrastructure/tree/63095b90ceb179786618c9a8a204a4cc10ca3917) と最新台帳を参照。NEWSはGit正本。WordPress同期を再開しない。delivery/ は模擬専用で本番転用禁止。
+Cloudflare候補は edge/。PR検査は検証版のみ。公開前に運用台帳のDNS・メール独立性、www転送、直前の復旧版、成果物ハッシュを照合。試験用Workerを復旧先に使わない。

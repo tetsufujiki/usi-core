@@ -28,6 +28,8 @@ test("contact API: validation, bot gates, delivery and rate limits", async t => 
   for (const method of ["info", "warn", "error"]) t.mock.method(console, method, (...args) => logs.push(args))
   let valid = true
   t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(options.redirect, "manual")
+    assert.equal(Object.hasOwn(options, "cache"), false, "Workers transport must omit cache")
     requests.push(String(url))
     if (url === "https://challenges.cloudflare.com/turnstile/v0/siteverify") {
       return Response.json({ success: valid, hostname: host, action: site === "studio" ? "studio_contact" : "contact" })
