@@ -5,11 +5,12 @@
 ## 採用基準
 企業・制作者が「何を一緒に作れるか」を作品から判断する企業サイト。知的な編集のリズムを優先し、予約LPの強い訴求に置き換えない。短い見出しと具体的な実績で語る。
 
+### 2026-12-18 旧画面の記録（Prism対象の表示は下記を優先）
 - --background #FAF7F1、--foreground #232C3B、--surface 白、--accent #3C6FB7、--radius 0.5rem。Zen Kaku Gothic NewとGeist Mono。components/section-heading.tsx の英字は11px・字間0.3em、日本語は2xl→md:3xlの太字。
 - components/site-header.tsx は上限1440px、h-16→lg:h-20、横px-4→8→12→16。ロゴタイプの間隔（174cb1d）とトップ復帰（032889e）を保つ。site-footer.tsxとの帰属表示を揃える。
 - components/orbital-core.tsx の運動と、news-list.tsx、archive-card.tsxの写真・読み物の静けさを分ける。640/1024/1120前後でカードの流れ、長い見出し、動画プレビューとリンクの操作を確認。
 
-## 正式採用・公開待ち｜Prism 38
+## 正式採用・公開確認済み｜Prism 38
 企業サイトの入口を、個々のサービスに偏らない「創作のシステム」として強める。共通原則・他サイトへの変更なし。
 
 - [TOP](app/page.tsx)・[動き](components/prism-motion.js)・[表現](public/prism-home.css)：直線の色面と連続変色、中央の反射とゆっくり公転する英文8項目。強弱のある動き、停止・動きの軽減、見出し拡大とスクロール位置の復元を守る。全体を移動できるヘッダーの光のバーは末尾で再び広く。
@@ -17,6 +18,8 @@
 - [下層](public/prism-edition.css)：Geist Mono・Zen Kaku Gothic Newを継承。NEWSはPCも縦の流れで余白の偏りを防ぎ、一覧／グリッド・年・分類・検索を併設。Archiveは濃紺 #0e0c1b、ジャケットと抽象的な光の輪で、アナログ盤の発売と誤認させない。企業・相談・規約・記事は共通ヘッダーと読める本文を優先。
 
 ## 変更履歴
+2026-12-19 23:57 JST｜[PR #36](https://github.com/tetsufujiki/usi-core/pull/36)／[公開実装 b226054](https://github.com/tetsufujiki/usi-core/tree/b2260546a12e65897f45b31df5889f413fea95ea)。上記Prism 38を[本番](https://united-studio.com/)で確認。Cloudflare usi-core-static 版 fa6adf60。HTML・アセット・転送等951検査で差異なし（193記事、旧URL192件）。Chromium/WebKitでスマホ幅のメニュー、武道館写真・記事から戻る位置、PC幅のNEWS検索・Archive詳細・問い合わせフォーム表示を確認。実機Safariと実メール送信は対象外。デザインの共通版は変更なし。
+
 2026-12-18 JST｜[基準実装 3232073](https://github.com/tetsufujiki/usi-core/tree/3232073f2ab0fda06fefabcb211e21ae874ec684)。GitHub Production 8655442984 success、[公開トップ](https://united-studio.com/) HTTP 200。既存の正式採用表現を維持するため記録。全画面の視覚試験や全草案の採用を意味しない。共通原則の一括適用なし。
 
 [CSS](app/globals.css)・[書体](app/layout.tsx)・[構成](app/page.tsx)が値の確認先。重要な改定は日付／対象・理由／値と例外／実装SHA／検証／公開確認日・未反映事項を追記。軽微な修正はコミット履歴で足りる。
