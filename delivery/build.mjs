@@ -1,0 +1,37 @@
+import {readFileSync as read,writeFileSync as write,mkdirSync,cpSync,mkdtempSync,readdirSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
+import {createHash} from 'node:crypto'
+import assert from 'node:assert/strict'
+mkdirSync('work',{recursive:true})
+const root=mkdtempSync('work/core-')
+for(const n of ['app','components','lib','public','tsconfig.json','postcss.config.mjs','package.json'])cpSync(n,root+'/'+n,{recursive:true,filter:p=>p!=='app/api'})
+const put=(p,v)=>write(root+'/'+p,v)
+put('next.config.mjs','export default {output:"export",images:{unoptimized:true}}')
+for(const key of ['robots','sitemap'])put('app/'+key+'.ts',read('app/'+key+'.ts','utf8')+'\nexport const dynamic="force-static"\n')
+put('components/analytics-journey.tsx',read('components/analytics-journey.tsx','utf8').replace('process.env.VERCEL_ENV','process.env.USI_STAGE'))
+execFileSync(process.execPath,['node_modules/typescript/bin/tsc','--module','node16','--target','es2022','--skipLibCheck','--resolveJsonModule','--esModuleInterop','--outDir',root+'/news-count','lib/news/index.ts'],{stdio:'inherit'})
+const news=await (await import('../'+root+'/news-count/index.js')).getNewsList()
+const perPage=Number(read('app/news/page.tsx','utf8').match(/const NEWS_PER_PAGE = (\d+)/)?.[1])
+assert(perPage>0&&news.length>0)
+const pageCount=Math.ceil(news.length/perPage)
+for(const section of ['archive','news']){
+ const orig=read('app/'+section+'/page.tsx','utf8').replaceAll('<Link','<a').replaceAll('</Link>','</a>').replaceAll('prefetch={false}','').replaceAll('scroll={false}','')
+ const variants=section==='archive'?['composition','arrangement','recording','mixing','mastering','label','licensing','corporate']:Array.from({length:pageCount-1},(_,i)=>String(i+2))
+ for(const v of ['',...variants]){
+ const dir='app/'+(v?'variant-'+section+'-'+v:section)
+ mkdirSync(root+'/'+dir,{recursive:true})
+ put(dir+'/page.tsx',orig.replaceAll('(await searchParams).page',JSON.stringify(v)).replace('const { category } = await searchParams','const category: string = '+JSON.stringify(v)))
+ }
+}
+execFileSync(process.execPath,['node_modules/next/dist/bin/next','build',root],{stdio:'inherit',env:{...process.env,USI_STAGE:'validation',NEXT_TELEMETRY_DISABLED:'1',NEXT_PUBLIC_TURNSTILE_SITE_KEY:'1x00000000000000000000AA'}})
+const out=root+'/out', hashes={}
+for(const f of readdirSync(out,{recursive:true,withFileTypes:true})){
+ if(f.isDirectory())continue
+ const p=f.parentPath+'/'+f.name, key=p.slice(out.length+1), b=read(p)
+ assert(f.isFile()&&b.length<25*1024**2&&!/\.map$|(^|\/)\./.test(key),key)
+ hashes[key]=createHash('sha256').update(b).digest('hex')
+}
+const count=Object.keys(hashes).filter(n=>/^news\/[^/]+\.html$/.test(n)).length
+assert.equal(count,news.length)
+write('work/validation.json',JSON.stringify({out,hashes}))
+console.log(out,count,Object.keys(hashes).length)
