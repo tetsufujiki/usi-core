@@ -9,18 +9,14 @@ type ArchiveYouTubePreviewProps = {
   thumbnailUrl?: string
 }
 
-export function ArchiveYouTubePreview({
-  title,
-  url,
-  thumbnailUrl,
-}: ArchiveYouTubePreviewProps) {
+export function ArchiveYouTubePreview({ title, url, thumbnailUrl }: ArchiveYouTubePreviewProps) {
   const [isPlaying, setIsPlaying] = useState(false)
   const videoId = getYouTubeVideoId(url)
 
   if (!videoId) return null
 
   return (
-    <div className="archive-card-media archive-youtube-preview">
+    <div style={{ display: "contents" }}>
       {isPlaying ? (
         <iframe
           src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`}
@@ -45,8 +41,12 @@ export function ArchiveYouTubePreview({
             decoding="async"
           />
           <span className="archive-youtube-wash" aria-hidden="true" />
-          <span className="archive-youtube-play-icon" aria-hidden="true">▶</span>
-          <span className="archive-youtube-caption" aria-hidden="true">PLAY ON CARD</span>
+          <span className="archive-youtube-play-icon" aria-hidden="true">
+            ▶
+          </span>
+          <span className="archive-youtube-caption" aria-hidden="true">
+            YouTube
+          </span>
         </button>
       )}
     </div>

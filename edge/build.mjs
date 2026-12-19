@@ -27,7 +27,7 @@ for(const section of ['archive','news']){
  for(const v of ['',...variants]){
  const dir='app/'+(v?'variant-'+section+'-'+v:section)
  mkdirSync(root+'/'+dir,{recursive:true})
- put(dir+'/page.tsx',orig.replace('<div className="archive-page">','<div className="archive-page"><ArchivePosition />').replace('import Link from "next/link"','import { ArchivePosition } from "@/components/archive-position"').replaceAll('(await searchParams).page',JSON.stringify(v)).replace('const { category } = await searchParams','const category: string = '+JSON.stringify(v)))
+ put(dir+'/page.tsx',orig.replace('<div className="archive-page">','<div className="archive-page"><ArchivePosition />').replace('import { ArchiveIndex }', 'import { ArchivePosition } from "@/components/archive-position"\nimport { ArchiveIndex }').replaceAll('(await searchParams).page',JSON.stringify(v)).replace('const { category } = await searchParams','const category: string = '+JSON.stringify(v)))
  }
 }
 execFileSync(process.execPath,['node_modules/next/dist/bin/next','build',root],{stdio:'inherit',env:{...process.env,USI_STAGE:stage,NEXT_TELEMETRY_DISABLED:'1',NEXT_PUBLIC_TURNSTILE_SITE_KEY:key}})

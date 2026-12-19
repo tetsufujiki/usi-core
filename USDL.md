@@ -9,6 +9,13 @@
 - components/site-header.tsx は上限1440px、h-16→lg:h-20、横px-4→8→12→16。ロゴタイプの間隔（174cb1d）とトップ復帰（032889e）を保つ。site-footer.tsxとの帰属表示を揃える。
 - components/orbital-core.tsx の運動と、news-list.tsx、archive-card.tsxの写真・読み物の静けさを分ける。640/1024/1120前後でカードの流れ、長い見出し、動画プレビューとリンクの操作を確認。
 
+## 正式採用・公開待ち｜Prism 38
+企業サイトの入口を、個々のサービスに偏らない「創作のシステム」として強める。共通原則・他サイトへの変更なし。
+
+- [TOP](app/page.tsx)・[動き](components/prism-motion.js)・[表現](public/prism-home.css)：直線の色面と連続変色、中央の反射とゆっくり公転する英文8項目。強弱のある動き、停止・動きの軽減、見出し拡大とスクロール位置の復元を守る。全体を移動できるヘッダーの光のバーは末尾で再び広く。
+- 直近4件は走査線と大きな英文、各右下に ALL NEWS。写真は記事データから。武道館の舞台写真を主画像に、従来の告知画像は本文に残す。続く制作の記録はジャケットとタイポグラフィを主役に。最終メニューは低彩度の小さな盤と社名。
+- [下層](public/prism-edition.css)：Geist Mono・Zen Kaku Gothic Newを継承。NEWSはPCも縦の流れで余白の偏りを防ぎ、一覧／グリッド・年・分類・検索を併設。Archiveは濃紺 #0e0c1b、ジャケットと抽象的な光の輪で、アナログ盤の発売と誤認させない。企業・相談・規約・記事は共通ヘッダーと読める本文を優先。
+
 ## 変更履歴
 2026-12-18 JST｜[基準実装 3232073](https://github.com/tetsufujiki/usi-core/tree/3232073f2ab0fda06fefabcb211e21ae874ec684)。GitHub Production 8655442984 success、[公開トップ](https://united-studio.com/) HTTP 200。既存の正式採用表現を維持するため記録。全画面の視覚試験や全草案の採用を意味しない。共通原則の一括適用なし。
 
