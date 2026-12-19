@@ -17,3 +17,4 @@ This version has breaking changes — APIs, conventions, and file structure may 
 [運用手順](https://github.com/tetsufujiki/usi-infrastructure/tree/63095b90ceb179786618c9a8a204a4cc10ca3917) と最新台帳を参照。NEWSはGit正本。WordPress同期を再開しない。delivery/ は模擬専用で本番転用禁止。
 Cloudflare候補は edge/。PR検査は検証版のみ。公開前に運用台帳のDNS・メール独立性、www転送、直前の復旧版、成果物ハッシュを照合。試験用Workerを復旧先に使わない。
 NEWS追加・修正・非公開はGitのPRのみ。旧同期2本の無効状態を維持し、REST再取得・定期実行・手動実行で既存記事を上書きしない。公式配信の運用記録は [配信台帳](https://github.com/tetsufujiki/usi-infrastructure/blob/main/README.md)。usi-core-static はルート専用、usi-core-www はwww専用308。DNS・経路を自動上書きしない。
+正式配信は Cloudflare usi-core-static / usi-core-www。Actionsは検査用で、main統合だけで公開完了としない。配信版と公開応答を照合し [運用台帳](https://github.com/tetsufujiki/usi-infrastructure/blob/main/README.md) に記録。Vercelは復旧用に保持し自動配信を再開しない。
