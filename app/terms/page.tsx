@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { PageHeader } from "@/components/page-header"
+import { Edition } from "@/components/edition"
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -10,13 +10,10 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div>
-      <PageHeader code="LEGAL" title="Terms of Service" />
-      <div className="mx-auto max-w-4xl px-4 py-12 md:px-6 md:py-16">
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          利用規約は現在準備中です。公開まで今しばらくお待ちください。
-        </p>
+    <Edition page="terms" title="Terms of Service">
+      <div className="inner static">
+        <p>利用規約は現在準備中です。公開まで今しばらくお待ちください。</p>
       </div>
-    </div>
+    </Edition>
   )
 }

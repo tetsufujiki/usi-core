@@ -1,10 +1,8 @@
-import { AnalyticsJourney } from '@/components/analytics-journey'
+import { AnalyticsJourney } from "@/components/analytics-journey"
 import type { Metadata, Viewport } from "next"
 import { Zen_Kaku_Gothic_New, Geist_Mono } from "next/font/google"
 import "./globals.css"
 import { SiteAnalytics } from "@/components/site-analytics"
-import { SiteHeader } from "@/components/site-header"
-import { SiteFooter } from "@/components/site-footer"
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site"
 
 const zenKaku = Zen_Kaku_Gothic_New({
@@ -34,7 +32,9 @@ export const metadata: Metadata = {
     siteName: "United Studio Inc.",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [{ url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630, alt: "ユナイテッドスタジオ株式会社" }],
+    images: [
+      { url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630, alt: "ユナイテッドスタジオ株式会社" },
+    ],
     locale: "ja_JP",
   },
   twitter: {
@@ -65,10 +65,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html
-      lang="ja"
-      className={`${zenKaku.variable} ${geistMono.variable} h-full bg-background antialiased`}
-    >
+    <html lang="ja" className={`${zenKaku.variable} ${geistMono.variable} h-full bg-background antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <AnalyticsJourney />
         <SiteAnalytics />
@@ -78,11 +75,7 @@ export default function RootLayout({
         >
           本文へスキップ
         </a>
-        <SiteHeader />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
+        {children}
       </body>
     </html>
   )

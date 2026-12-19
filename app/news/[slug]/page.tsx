@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
-import Link from "next/link"
+import { Edition } from "@/components/edition"
 import { notFound } from "next/navigation"
-import { NewsDetailHero } from "@/components/news-detail-hero"
+import { PressPhoto } from "@/components/press-photo"
 import { NewsR2Image } from "@/components/news-r2-image"
 import { CmsNewsBody } from "@/components/cms-news-body"
 import { BreadcrumbJsonLd, NewsArticleJsonLd } from "@/components/json-ld"
@@ -59,86 +59,96 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
   const newerItem = currentIndex > 0 ? news[currentIndex - 1] : undefined
   const olderItem = currentIndex >= 0 ? news[currentIndex + 1] : undefined
   const body = item.contentHtml && migrateCmsBody(item.contentHtml)
-  const bodyClass = "news-content text-sm leading-relaxed text-foreground md:text-base"
+  const bodyClass = "news-content"
 
   return (
-    <div>
+    <Edition page="news">
       <NewsArticleJsonLd item={item} />
-      <BreadcrumbJsonLd items={[
-        { name: "NEWS", path: "/news" },
-        { name: item.title, path: "/news/" + encodeURIComponent(item.slug) },
-      ]} />
-      <NewsDetailHero
-        key={item.slug}
-        src={item.featuredImage?.src}
-        r2={item.featuredImage?.r2}
-        alt={item.featuredImage?.alt}
-        date={item.date}
-        title={item.title}
+      <BreadcrumbJsonLd
+        items={[
+          { name: "NEWS", path: "/news" },
+          { name: item.title, path: "/news/" + encodeURIComponent(item.slug) },
+        ]}
       />
-      <div className="mx-auto max-w-4xl px-4 py-12 md:px-6 md:py-16">
-        <article className="flex max-w-3xl flex-col gap-8">
-          {body ? (
-            body.hasMigratedImages
-              ? <CmsNewsBody className={bodyClass} html={body.html} />
-              : <div className={bodyClass} dangerouslySetInnerHTML={{ __html: body.html }} />
-          ) : (
-            <div className="flex flex-col gap-5 text-sm leading-relaxed text-foreground md:text-base">
-              {item.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      <div className="inner story">
+        <div className="articleHead">
+          <div>
+            <a className="lit" href="/news">
+              ALL NEWS
+            </a>
+            <div className="metadata micro">
+              <time>{item.date.replaceAll("-", ".")}</time>
+              <span>{item.category.toUpperCase()}</span>
             </div>
+            <h1>{item.title}</h1>
+          </div>
+          <figure>
+            <PressPhoto item={item} priority />
+          </figure>
+        </div>
+        <div className="articleBody">
+          <aside className="micro">
+            <a href="/news">NEWS</a>
+            <i />
+            {item.date.replaceAll("-", ".")}
+          </aside>
+          <article>
+            {body ? (
+              body.hasMigratedImages ? (
+                <CmsNewsBody className={bodyClass} html={body.html} />
+              ) : (
+                <div className={bodyClass} dangerouslySetInnerHTML={{ __html: body.html }} />
+              )
+            ) : (
+              <div className="flex flex-col gap-5 text-sm leading-relaxed text-foreground md:text-base">
+                {item.body.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            )}
+            {item.bodyImages?.length ? (
+              <div className="news-content">
+                {item.bodyImages.map(({ src, alt, r2 }) => (
+                  <figure key={src}>
+                    <NewsR2Image
+                      asset={r2}
+                      alt={alt}
+                      sizes="(min-width: 816px) 768px, (min-width: 768px) calc(100vw - 48px), calc(100vw - 32px)"
+                      fallback={
+                        <img
+                          src={src}
+                          alt={alt}
+                          width={r2.width}
+                          height={r2.height}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      }
+                    />
+                  </figure>
+                ))}
+              </div>
+            ) : null}
+          </article>
+        </div>
+        <nav className="adjacent" aria-label="前後のNews記事">
+          {newerItem && (
+            <a href={newerItem.href}>
+              <span className="micro">NEWER</span>
+              <b>{newerItem.title}</b>
+            </a>
           )}
-          {item.bodyImages?.length ? (
-            <div className="news-content">
-              {item.bodyImages.map(({ src, alt, r2 }) => (
-                <figure key={src}>
-                  <NewsR2Image
-                    asset={r2}
-                    alt={alt}
-                    sizes="(min-width: 816px) 768px, (min-width: 768px) calc(100vw - 48px), calc(100vw - 32px)"
-                    fallback={<img src={src} alt={alt} width={r2.width} height={r2.height} loading="lazy" decoding="async" />}
-                  />
-                </figure>
-              ))}
-            </div>
-          ) : null}
-          {newerItem || olderItem ? (
-            <nav
-              aria-label="前後のNews記事"
-              className="grid gap-3 border-y border-border py-6 md:grid-cols-2 md:gap-6"
-            >
-              {newerItem ? (
-                <Link
-                  href={`/news/${newerItem.slug}`}
-                  className="group flex min-w-0 flex-col items-start gap-2 rounded-lg border border-border bg-surface px-5 py-4 transition-colors hover:border-accent/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
-                  <span className="font-mono text-[10px] tracking-[0.18em] text-accent">
-                    ← 新しい記事
-                  </span>
-                  <span className="text-sm font-medium leading-relaxed text-foreground transition-colors group-hover:text-accent md:text-base">
-                    {newerItem.title}
-                  </span>
-                </Link>
-              ) : null}
-              {olderItem ? (
-                <Link
-                  href={`/news/${olderItem.slug}`}
-                  className="group flex min-w-0 flex-col items-end gap-2 rounded-lg border border-border bg-surface px-5 py-4 text-right transition-colors hover:border-accent/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:col-start-2"
-                >
-                  <span className="font-mono text-[10px] tracking-[0.18em] text-accent">
-                    古い記事 →
-                  </span>
-                  <span className="text-sm font-medium leading-relaxed text-foreground transition-colors group-hover:text-accent md:text-base">
-                    {olderItem.title}
-                  </span>
-                </Link>
-              ) : null}
-            </nav>
-          ) : null}
-          <footer>
-            <Link href="/news" className="system-link">← NEWS一覧へ戻る</Link>
-          </footer>
-        </article>
+          {olderItem && (
+            <a href={olderItem.href}>
+              <span className="micro">OLDER</span>
+              <b>{olderItem.title}</b>
+            </a>
+          )}
+        </nav>
+        <a className="lit back" href="/news">
+          ALL NEWS
+        </a>
       </div>
-    </div>
+    </Edition>
   )
 }

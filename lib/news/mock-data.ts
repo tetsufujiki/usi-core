@@ -12,10 +12,14 @@ export const newsItems: NewsItem[] = [
     body: [],
     excerpt: "11月10日（火）、日本武道館で開催される第56回 全国吟剣詩舞道大会 第2部「吟剣詩舞プラス」にて、よさこい國士舞双の2025年度作品『暁』と吟詠家・林 煌彩の共演が実現します。",
     featuredImage: {
+      src: "/news-media/authored/kokushimusou-akatsuki-budokan/cover-ffbc14d9acd3f88836c7d9e2.jpg",
+      alt: "日本武道館での「暁」の共演。大旗が舞う舞台で演舞するよさこい國士舞双と吟詠家・林 煌彩",
+      width: 2200,
+      height: 1262,
+    },
+    bodyImages: [{
       src: "/news-media/kokushimusou-akatsuki.jpg",
       alt: "よさこい國士舞双『暁』と吟詠家・林 煌彩の共演ビジュアル",
-      width: 1280,
-      height: 720,
       r2: {
         key: "news/kokushimusou-akatsuki-budokan/cover-3a5f1ce61112f6c8ad34e199ec882552463872e92b988ba7fb81027ef0aece60-1280.jpg", width: 1280, height: 720,
         variants: [
@@ -23,8 +27,7 @@ export const newsItems: NewsItem[] = [
           { key: "news/kokushimusou-akatsuki-budokan/cover-b31b3dca15fbab61247adc17e652b2f3d58a493eebf03f6dc9ff8adadec88009-768.jpg", width: 768 },
         ],
       },
-    },
-    bodyImages: [{
+    }, {
       src: "/news-media/ginken-shibu-plus-2026.jpg",
       alt: "第56回 全国吟剣詩舞道大会 第2部「吟剣詩舞プラス」の告知チラシ",
       r2: {

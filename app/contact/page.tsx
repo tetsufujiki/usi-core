@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { PageHeader } from "@/components/page-header"
+import { Edition } from "@/components/edition"
 import { ContactForm } from "@/components/contact-form"
 import { ExternalLink } from "@/components/external-link"
 import { externalLinks } from "@/lib/site"
@@ -56,43 +56,23 @@ const purposeCards: PurposeCard[] = [
 
 export default function ContactPage() {
   return (
-    <div>
-      <PageHeader
-        code="CONTACT"
-        title="相談する"
-        description="用途に合わせた窓口をご案内します。"
-      />
-
-      <div className="mx-auto flex max-w-4xl flex-col gap-14 px-4 py-12 md:px-6 md:py-16">
+    <Edition page="contact" title="相談する　 /　用途に合わせた窓口をご案内します。">
+      <div className="inner static">
         {/* Purpose selection */}
-        <section aria-labelledby="purpose-heading" className="flex flex-col gap-6">
-          <h2
-            id="purpose-heading"
-            className="font-mono text-xs tracking-[0.25em] text-accent"
-          >
-            SELECT PURPOSE
-          </h2>
-          <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <section aria-labelledby="purpose-heading">
+          <h2 id="purpose-heading">SELECT PURPOSE</h2>
+          <ul>
             {purposeCards.map((card) => (
-              <li key={card.title} className="h-full">
-                <div className="flex h-full flex-col gap-3 rounded-xl border border-border bg-surface p-5">
-                  <h3 className="text-base font-bold text-foreground">
-                    {card.title}
-                  </h3>
-                  <p className="flex-1 text-sm leading-relaxed text-muted-foreground">
-                    {card.description}
-                  </p>
+              <li key={card.title}>
+                <div>
+                  <h3>{card.title}</h3>
+                  <p>{card.description}</p>
                   {card.external ? (
-                    <ExternalLink
-                      href={card.href}
-                      className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border px-4 text-sm text-foreground transition-colors hover:border-accent/60"
-                    >
+                    <ExternalLink showIcon={false} href={card.href}>
                       {card.cta}
                     </ExternalLink>
                   ) : (
-                    <p className="mt-auto border-t border-border pt-3 font-mono text-[10px] tracking-[0.14em] text-muted-foreground">
-                      {card.notice}
-                    </p>
+                    <a href="#business-form">BUSINESS FORM</a>
                   )}
                 </div>
               </li>
@@ -101,25 +81,14 @@ export default function ContactPage() {
         </section>
 
         {/* Business form */}
-        <section
-          id="business-form"
-          aria-labelledby="form-heading"
-          className="flex scroll-mt-24 flex-col gap-6"
-        >
-          <div className="flex flex-col gap-2">
-            <h2
-              id="form-heading"
-              className="font-mono text-xs tracking-[0.25em] text-accent"
-            >
-              BUSINESS FORM
-            </h2>
-            <p className="text-xl font-bold text-foreground">
-              会社・業務に関するご相談
-            </p>
+        <section id="business-form" aria-labelledby="form-heading">
+          <div>
+            <h2 id="form-heading">BUSINESS FORM</h2>
+            <p>会社・業務に関するご相談</p>
           </div>
           <ContactForm />
         </section>
       </div>
-    </div>
+    </Edition>
   )
 }
