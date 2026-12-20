@@ -28,13 +28,13 @@
 - NEWS一覧、Archive作品名、Company紹介3段落は既存のZen Kaku Gothic New 500・字間0.045emで軽やかに。作品年はAvenir Next優先で小さく。Yosakoi Worksの走査線は写真のみ。
 - Companyの2面は17秒・12秒。右の面を保ち、斜めの帯は左端の振幅だけ広げて下地を見せる。Contactの動きとは分離。
 
-## 正式採用｜Prism 62
+## 正式採用・公開確認済み｜Prism 62
 - Contact は淡い青・ミント・アプリコットの動く面を SELECT PURPOSE まで連続させ、入力の妨げにならないようフォーム手前で紙色へ戻す。Companyと同じ面の周期を使う。
 - NEWS一覧は10秒の波形に合わせて帯全体の彩度を38〜100%の範囲で変化させ、音の強弱を表現。動きを減らす設定では静止する。
 - Contact・Archive・NEWSは最下部での重なりを避け、上に戻るまでコンパクトなヘッダーを保持。
 
 ## 変更履歴
-2026-12-20 JST｜Prism 62 採用。問い合わせの処理や記事、他ページの末尾動作は変更しない。
+2026-12-20 JST｜[Prism 62 公開実装 e151dfd](https://github.com/tetsufujiki/usi-core/tree/e151dfd7eae5f2650fedbd91f7fee28d3d08241f)（PR #42）。Cloudflare 100%。PC Chromium・スマホ幅WebKitで5ページを確認。955件の照合で不一致なし。問い合わせの処理や記事、他ページの末尾動作は変更しない。
 2026-12-20 JST｜[Prism 57 公開実装 665f661](https://github.com/tetsufujiki/usi-core/tree/665f661f70e15c09c98d67ab6ba5787ab49ee55d)（PR #40）。Cloudflare 100%。PC Chromium・スマホ幅WebKitで5ページを確認。955件の照合で不一致なし。Contact背景は従来どおり。上記の表示調整とNEWSの分類訂正（RELEASE 4件、STUDIO 14件）。記事本文とURLは維持。
 2026-12-20 JST｜[PR #38](https://github.com/tetsufujiki/usi-core/pull/38)・[公開実装 3440fd1](https://github.com/tetsufujiki/usi-core/tree/3440fd1dbb4cba3f3374b8accec97bde04bd1106)。[本番](https://united-studio.com/) Cloudflare 100%。PC・スマホ幅で確認。公開後954チェック（旧URL転送192件を含む）不一致なし。実機Safari・実メール送信は対象外。
 
