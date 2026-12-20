@@ -4,9 +4,23 @@ import { PrismFooter } from "./prism-footer"
 // Seed before first paint, once per visit. Both halves of the ray share a clock.
 const foldPhase = `(() => {
   const style = document.currentScript.parentElement.style;
+  const fold = document.currentScript.parentElement;
   for (const name of ["travel", "spread", "fan", "ray"]) {
     style.setProperty("--" + name + "-phase", String(-2 * Math.random()));
   }
+  if (!fold.closest(".contact")) return;
+  // Hold the seeded frame while fonts and page layout settle.
+  fold.dataset.warming = "";
+  const start = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+    delete fold.dataset.warming;
+  }));
+  const deadline = setTimeout(start, 900);
+  const ready = () => document.fonts.ready.then(() => {
+    clearTimeout(deadline);
+    if (fold.hasAttribute("data-warming")) start();
+  });
+  if (document.readyState === "complete") ready();
+  else window.addEventListener("load", ready, { once: true });
 })()`
 
 export function Edition({

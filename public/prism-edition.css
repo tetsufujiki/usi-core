@@ -2576,6 +2576,11 @@ header.small {
     glass-travel var(--travel),
     glass-width 21s calc(21s * var(--spread-phase, 0)) ease-in-out alternate infinite;
 }
+.contact .fold[data-warming] :is(i, b, .glass-light),
+.contact .fold[data-warming]::before,
+.contact .fold[data-warming] .glass-light::before {
+  animation-play-state: paused;
+}
 .contact .glass-light {
   position: absolute;
   inset: 0;
