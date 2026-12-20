@@ -1,6 +1,6 @@
 export const SITE_URL = "https://united-studio.com"
 
-export const SITE_NAME = "United Studio Inc."
+export const SITE_NAME = "United Studio Inc"
 export const SITE_NAME_JA = "ユナイテッドスタジオ株式会社"
 export const SITE_TAGLINE = "United Studio is a creative system."
 export const SITE_TITLE = "ユナイテッドスタジオ株式会社｜音楽制作とレコーディングのクリエイティブカンパニー"

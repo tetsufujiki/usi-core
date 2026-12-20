@@ -22,7 +22,14 @@
 - TOPは中央の反射を生かす白抜きUSIとREC表記。下部はチャコール、溝を間引いた白い盤、相談の帯だけプリズムを復帰。Companyは紙色の地に各サイトのOGP画像。共通順はStudio・Rec・Utattemita・Reserve・Yosakoi。
 - Archiveの企業案件4件は作品IDごとに白地の公式マーク。TBS・CASIO・JLCは各社公式サイト、オトバンクは提供画像からシンボルのみ表示。年不明は空欄。NEWS見出し・本文・計測・問い合わせ処理は従来どおり。
 
+## 正式採用｜Prism 57
+- TOPはプリズムの4面の速度に彩度・明度を連動。3.4秒で立ち上がり、光の余韻は長く。文字・ORBにフィルターをかけず、動きの低減を尊重。
+- 社名は United Studio Inc（末尾の点なし）。共有画像は公式マークとCREATIVE COREを配した全面プリズム [A](public/core-prism-a.jpg)。
+- NEWS一覧、Archive作品名、Company紹介3段落は既存のZen Kaku Gothic New 500・字間0.045emで軽やかに。作品年はAvenir Next優先で小さく。Yosakoi Worksの走査線は写真のみ。
+- Companyの2面は17秒・12秒。右の面を保ち、斜めの帯は左端の振幅だけ広げて下地を見せる。Contactの動きとは分離。
+
 ## 変更履歴
+2026-12-20 JST｜Prism 57 採用。上記の表示調整とNEWSの分類訂正（RELEASE 4件、STUDIO 14件）。記事本文とURLは維持。
 2026-12-20 JST｜[PR #38](https://github.com/tetsufujiki/usi-core/pull/38)・[公開実装 3440fd1](https://github.com/tetsufujiki/usi-core/tree/3440fd1dbb4cba3f3374b8accec97bde04bd1106)。[本番](https://united-studio.com/) Cloudflare 100%。PC・スマホ幅で確認。公開後954チェック（旧URL転送192件を含む）不一致なし。実機Safari・実メール送信は対象外。
 
 2026-12-19 23:57 JST｜[PR #36](https://github.com/tetsufujiki/usi-core/pull/36)／[公開実装 b226054](https://github.com/tetsufujiki/usi-core/tree/b2260546a12e65897f45b31df5889f413fea95ea)。上記Prism 38を[本番](https://united-studio.com/)で確認。Cloudflare usi-core-static 版 fa6adf60。HTML・アセット・転送等951検査で差異なし（193記事、旧URL192件）。Chromium/WebKitでスマホ幅のメニュー、武道館写真・記事から戻る位置、PC幅のNEWS検索・Archive詳細・問い合わせフォーム表示を確認。実機Safariと実メール送信は対象外。デザインの共通版は変更なし。

@@ -49,7 +49,7 @@ export function SiteFooter() {
             </li>
           </ul>
           <a href="https://united-studio.com" className="inline-flex min-h-11 items-center text-xs text-muted-foreground transition-colors hover:text-foreground">
-            © {year} United Studio Inc.
+            © {year} United Studio Inc
           </a>
         </div>
       </div>
