@@ -17,12 +17,14 @@
 - 直近4件は走査線と大きな英文、各右下に ALL NEWS。写真は記事データから。武道館の舞台写真を主画像に、従来の告知画像は本文に残す。続く制作の記録はジャケットとタイポグラフィを主役に。最終メニューは低彩度の小さな盤と社名。
 - [下層](public/prism-edition.css)：Geist Mono・Zen Kaku Gothic Newを継承。NEWSはPCも縦の流れで余白の偏りを防ぎ、一覧／グリッド・年・分類・検索を併設。Archiveは濃紺 #0e0c1b、ジャケットと抽象的な光の輪で、アナログ盤の発売と誤認させない。企業・相談・規約・記事は共通ヘッダーと読める本文を優先。
 
-## 正式採用・公開待ち｜Prism 46
+## 正式採用・公開確認済み｜Prism 46
 - 全ページの入口を揃える。社名はNoto Sans JP 600、先頭はOrb、信号は #d05a1e・2秒周期。NEWSを含め位置を揃え、動きの軽減設定を尊重。フッターはウォームグレー #e9e7e0／文字 #393933。
 - TOPは中央の反射を生かす白抜きUSIとREC表記。下部はチャコール、溝を間引いた白い盤、相談の帯だけプリズムを復帰。Companyは紙色の地に各サイトのOGP画像。共通順はStudio・Rec・Utattemita・Reserve・Yosakoi。
 - Archiveの企業案件4件は作品IDごとに白地の公式マーク。TBS・CASIO・JLCは各社公式サイト、オトバンクは提供画像からシンボルのみ表示。年不明は空欄。NEWS見出し・本文・計測・問い合わせ処理は従来どおり。
 
 ## 変更履歴
+2026-12-20 JST｜[PR #38](https://github.com/tetsufujiki/usi-core/pull/38)・[公開実装 3440fd1](https://github.com/tetsufujiki/usi-core/tree/3440fd1dbb4cba3f3374b8accec97bde04bd1106)。[本番](https://united-studio.com/) Cloudflare 100%。PC・スマホ幅で確認。公開後954チェック（旧URL転送192件を含む）不一致なし。実機Safari・実メール送信は対象外。
+
 2026-12-19 23:57 JST｜[PR #36](https://github.com/tetsufujiki/usi-core/pull/36)／[公開実装 b226054](https://github.com/tetsufujiki/usi-core/tree/b2260546a12e65897f45b31df5889f413fea95ea)。上記Prism 38を[本番](https://united-studio.com/)で確認。Cloudflare usi-core-static 版 fa6adf60。HTML・アセット・転送等951検査で差異なし（193記事、旧URL192件）。Chromium/WebKitでスマホ幅のメニュー、武道館写真・記事から戻る位置、PC幅のNEWS検索・Archive詳細・問い合わせフォーム表示を確認。実機Safariと実メール送信は対象外。デザインの共通版は変更なし。
 
 2026-12-18 JST｜[基準実装 3232073](https://github.com/tetsufujiki/usi-core/tree/3232073f2ab0fda06fefabcb211e21ae874ec684)。GitHub Production 8655442984 success、[公開トップ](https://united-studio.com/) HTTP 200。既存の正式採用表現を維持するため記録。全画面の視覚試験や全草案の採用を意味しない。共通原則の一括適用なし。
