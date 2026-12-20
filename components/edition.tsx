@@ -1,6 +1,14 @@
 import { EditionNav } from "./edition-nav"
 import { PrismFooter } from "./prism-footer"
 
+// Seed before first paint, once per visit. Both halves of the ray share a clock.
+const foldPhase = `(() => {
+  const style = document.currentScript.parentElement.style;
+  for (const name of ["travel", "spread", "fan", "ray"]) {
+    style.setProperty("--" + name + "-phase", String(-2 * Math.random()));
+  }
+})()`
+
 export function Edition({
   page,
   children,
@@ -10,6 +18,7 @@ export function Edition({
   children: React.ReactNode
   title?: string
 }) {
+  const movingFold = page === "contact" || page === "company"
   return (
     <div className={"edition-shell " + page}>
       <link rel="stylesheet" href="/prism-edition.css" precedence="prism" />
@@ -17,7 +26,8 @@ export function Edition({
       <main id="main-content">
         {title && (
           <section className="intro">
-            <div className="fold" aria-hidden="true">
+            <div className="fold" aria-hidden="true" suppressHydrationWarning={movingFold}>
+              {movingFold && <script dangerouslySetInnerHTML={{ __html: foldPhase }} />}
               <i />
               <b />
             </div>

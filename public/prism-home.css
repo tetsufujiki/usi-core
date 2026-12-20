@@ -4316,7 +4316,6 @@ body:where(:has(#journey)).font-sans {
 /* Same sleeve reflection at signature scale. */
 #resolve .mini-vinyl {
   position: relative;
-  isolation: isolate;
   pointer-events: none;
   width: clamp(142px, 13.4vw, 228px);
   aspect-ratio: 1;
@@ -4622,45 +4621,95 @@ body:where(:has(#journey)).font-sans .site-header.finale::before {
   filter: url(#orb-white) drop-shadow(0 2px 5px rgb(12 4 33 / 42%));
 }
 
+/* Closing spread: the footer stock, catching the last light from the sleeves. */
 #resolve {
-  --rule: rgb(248 243 229 / 16%);
-  background: radial-gradient(ellipse 72% 125% at 13% 18%, #49463f 0%, #302f2c 45%, transparent 88%), #1c1d1c;
+  --rule: #39393330;
+  --print: #343531;
+  --light-cycle: 13s;
+  --fold-ease: cubic-bezier(.7, .015, .29, .985);
+  background:
+    radial-gradient(ellipse 56% 78% at 0% 12%, #e0ded5, transparent),
+    radial-gradient(ellipse 44% 62% at 25% 64%, #ccd6d7, transparent),
+    radial-gradient(ellipse 50% 85% at 100% 42%, #f1e4dc, transparent),
+    #e9e7e0;
+}
+#resolve #identity-heading,
+#resolve .signature > p:first-of-type,
+#resolve .track,
+#resolve .track span:not(.sr-only),
+#resolve .track strong {
+  color: var(--print);
 }
 #resolve .studio-lines a {
-  color: #c9c6bf;
+  color: #565750;
 }
-#resolve .track span,
-#resolve .track strong,
-#resolve .signature p {
-  color: #f6f4ee;
+#resolve .track i {
+  background: var(--print);
+  box-shadow: 0 0 5px #3939336b, 0 0 14px #39393352;
 }
-#resolve .track:is(:hover, :focus-visible) strong {
-  color: #f1d0a4;
+#resolve .track:is(:hover, :focus-visible) i {
+  background: #006e82;
+  box-shadow: 0 0 8px #37b7c8, 0 0 18px #37b7c899;
 }
-
+#resolve .track:is(:hover, :focus-visible) strong,
+#resolve .studio-lines a:hover {
+  color: #005c6a;
+}
+#resolve .track-list a:focus-visible {
+  outline-color: var(--print);
+}
 body:where(:has(#journey)).font-sans .site-header.finale::before {
-  background: linear-gradient(105deg, #363530, #1c1d1c);
+  background: linear-gradient(110deg, #e9e7e0, #f1efe9 53%, #e9e7e0);
 }
-@media (max-width: 850px) {
-  #resolve {
-    background: radial-gradient(ellipse 135% 57% at 27% 10%, #47453e, #31302c 49%, transparent), #1c1d1c;
+.site-header.finale :is(a, button, svg, path),
+.site-header.finale #seekbar {
+  color: #393933;
+  outline-color: currentColor;
+}
+.site-header.finale nav a:after {
+  background: currentColor;
+}
+.site-header.finale #seekbar::before {
+  background: linear-gradient(to right, #39393399 var(--progress), #39393333 var(--progress));
+  box-shadow: none;
+}
+.site-header.finale #seekbar i {
+  background: #39393385;
+}
+body:where(:has(#journey)).font-sans .site-header.finale .header-logo-dot,
+.site-header.finale #seekbar::after {
+  background: #393933;
+  box-shadow: 0 0 5px #39393399, 0 0 16px #39393377;
+}
+@media (max-width: 767px) {
+  body:where(:has(#journey)).font-sans .site-header.finale nav.open {
+    background: #e9e7e0fa;
+  }
+  .site-header.finale nav.open a {
+    border-color: #39393330;
   }
 }
 
 #resolve .mini-vinyl {
-  background: radial-gradient(
-    closest-side,
-    #fff 28%,
-    #d8d6d0 31%,
-    #f1f0eb 35%,
-    #eae9e4 62%,
-    #f3f2ed 90%,
-    #deddd7 96%,
-    #fff 99%
-  );
+  isolation: isolate;
+  background:
+    radial-gradient(closest-side, #fffefa 25.5%, #e7e5df 28.8%, #c1bfb7 30%, transparent 30.4%),
+    radial-gradient(
+      closest-side,
+      #fff 28%,
+      #d8d6d0 31%,
+      #f1f0eb 35%,
+      #eae9e4 62%,
+      #f3f2ed 90%,
+      #deddd7 96%,
+      #fff 99%
+    );
 }
 #resolve .mini-vinyl::before {
   background:
+    conic-gradient(
+      from 20deg, transparent 9%, #fff 12%, transparent 14% 59%, white 62%, transparent 64%
+    ),
     conic-gradient(
       from 20deg,
       transparent,
@@ -4687,5 +4736,97 @@ body:where(:has(#journey)).font-sans .site-header.finale::before {
     );
 }
 #resolve .mini-vinyl::after {
-  background: radial-gradient(closest-side, #fffefa 85%, #e7e5df 96%, #c1bfb7);
+  /* The highlight turns just outside the rim, never across the page. */
+  inset: -31%;
+  background: conic-gradient(
+    from 12deg, transparent 3%, #fffc 13%, #fff 16%, transparent 24%,
+    transparent 54%, #fffd 64%, transparent 73%
+  );
+  mask-image: radial-gradient(closest-side,
+    transparent 61%, #0006 62%, black 68%, #0005 69%, transparent 94%);
+  transform: rotate(var(--turn, 0deg));
+}
+
+/* One sheet turns across the spread while the second slides past it. */
+#resolve::before,
+#resolve::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  z-index: -1;
+}
+#resolve::before {
+  /* Keep the ends past the corners throughout the turn, including portrait. */
+  inset: 48% auto auto 52%;
+  width: 83vw;
+  height: max(150vw, 154%);
+  translate: -50% -50%;
+  rotate: 33deg;
+  background: linear-gradient(98deg, #fff4, #fffd 33%, #fff7 64%, #deeff944);
+  clip-path: polygon(25% 0, 73% 0, 97% 100%, 0 100%);
+}
+@media (max-width: 850px) {
+  #resolve::before {
+    inset: 41svh auto auto 57%;
+    width: min(105vw, 66svh);
+    height: max(160vw, 190svh);
+    rotate: 18deg;
+  }
+}
+#resolve::after {
+  background: linear-gradient(32deg, #b3d4dc77, #fffa 44%, #ffd2bc4d);
+  clip-path: polygon(0 63%, 100% 11%, 100% 71%, 0 85%);
+}
+@keyframes paper-turn {
+  0% { transform: rotate(0deg); }
+  48% { transform: rotate(162deg); }
+  60% { transform: rotate(167deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes paper-lift {
+  0%, 100% { clip-path: polygon(0 63%, 100% 11%, 100% 71%, 0 85%); }
+  38% { clip-path: polygon(0 -24%, 100% 38%, 100% 91%, 0 23%); }
+  69% { clip-path: polygon(0 22%, 100% 85%, 100% 127%, 0 74%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.site-header.finale) #resolve .mini-vinyl {
+    animation: spindle-rim var(--light-cycle) ease-in-out infinite;
+  }
+  body:has(.site-header.finale) #resolve::before {
+    animation: paper-turn var(--light-cycle) var(--fold-ease) infinite;
+  }
+  body:has(.site-header.finale) #resolve::after {
+    animation: paper-lift var(--light-cycle) var(--fold-ease) infinite;
+  }
+  body:has(.site-header.finale) #resolve .mini-vinyl::after {
+    animation: spindle-light var(--light-cycle) linear infinite;
+  }
+  body:has(.site-header.finale) #resolve .mini-vinyl::before {
+    animation:
+      spindle-light var(--light-cycle) linear infinite,
+      lacquer-flash var(--light-cycle) ease-in-out infinite;
+  }
+}
+
+@keyframes spindle-light {
+  0% { rotate: 0deg; animation-timing-function: cubic-bezier(.64, .01, .8, .22); }
+  24% { rotate: 86deg; animation-timing-function: cubic-bezier(.21, .8, .38, .99); }
+  51% { rotate: 180deg; animation-timing-function: cubic-bezier(.72, .01, .87, .22); }
+  80% { rotate: 276deg; animation-timing-function: cubic-bezier(.2, .73, .38, .99); }
+  100% { rotate: 360deg; }
+}
+@keyframes lacquer-flash {
+  0%, 19%, 30%, 75%, 86%, 100% { opacity: .68; filter: none; }
+  24%, 80% { opacity: 1; filter: contrast(2.6) drop-shadow(0 0 4px white); }
+}
+@keyframes spindle-rim {
+  0%, 21%, 29%, 77%, 85%, 100% { box-shadow: 0 12px 25px -12px #08051080; }
+  24%, 80% {
+    box-shadow:
+      0 12px 25px -12px #08051066,
+      3px 3px 8px #fff, -3px -3px 8px #fff,
+      8px 8px 32px #fffe, -8px -8px 32px #fffe;
+  }
 }
