@@ -8,7 +8,7 @@ import { getFeaturedWorks } from "@/lib/archive"
 import { gateways, SITE_NAME_JA, SITE_TAGLINE } from "@/lib/site"
 import type { CSSProperties } from "react"
 
-const names = ["UTATTEMITA", "STUDIO", "YOSAKOI", "WORKS", "GUIDE", "RESERVE", "CONTACT", "COMPANY"]
+const names = ["UTATTEMITA", "STUDIO", "YOSAKOI", "WORKS", "REC", "RESERVE", "CONTACT", "COMPANY"]
 const labels = ["歌ってみた制作サポート", "レコーディング・楽曲制作", "よさこい楽曲制作"]
 export default async function HomePage() {
   const latest = await getLatestNews(4)
@@ -48,6 +48,16 @@ export default async function HomePage() {
                     <nav id="instrument" aria-label="Creative Core — 8つの入口">
                       <div className="dial" />
                       <div className="dial inner" />
+                      <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+                        <defs>
+                          <filter id="orb-white" colorInterpolationFilters="sRGB">
+                            <feColorMatrix
+                              type="matrix"
+                              values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.04 0 0 0 -.04"
+                            />
+                          </filter>
+                        </defs>
+                      </svg>
                       <a id="heart" aria-live="polite">
                         <img src="/usi-mark.png" alt="USI" />
                         <span>CREATIVE CORE</span>
@@ -203,38 +213,44 @@ export default async function HomePage() {
             <h2 id="identity-heading">{SITE_NAME_JA}</h2>
           </div>
           <nav className="track-list" aria-label="創作の入口">
-            {gateways.map((g, i) => (
-              <div className="channel" key={g.id}>
-                <a
-                  className="track"
-                  href={g.href}
-                  target={g.external ? "_blank" : undefined}
-                  rel={g.external ? "noopener noreferrer" : undefined}
-                >
-                  <i aria-hidden="true" />
-                  <strong>{names[i]}</strong>
-                  <span>{labels[i] || g.tagline}</span>
-                </a>
-                {i === 1 && (
-                  <div className="studio-lines">
+            {["studio", "rec", "utattemita", "reserve", "yosakoi", "archive", "contact", "company"].map(
+              (id) => {
+                const i = gateways.findIndex((g) => g.id === id)
+                const g = gateways[i]
+                return (
+                  <div className="channel" key={g.id}>
                     <a
-                      href="https://studio.united-studio.com/vocal-recording"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      className="track"
+                      href={g.href}
+                      target={g.external ? "_blank" : undefined}
+                      rel={g.external ? "noopener noreferrer" : undefined}
                     >
-                      ボーカルのみのレコーディングについて
+                      <i aria-hidden="true" />
+                      <strong>{names[i]}</strong>
+                      <span>{labels[i] || g.tagline}</span>
                     </a>
-                    <a
-                      href="https://studio.united-studio.com/audition-recording"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      アーティスト / クリエイター支援 ｜ オーディション用のレコーディングについて
-                    </a>
+                    {i === 1 && (
+                      <div className="studio-lines">
+                        <a
+                          href="https://studio.united-studio.com/vocal-recording"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          ボーカルのみのレコーディングについて
+                        </a>
+                        <a
+                          href="https://studio.united-studio.com/audition-recording"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          アーティスト / クリエイター支援 ｜ オーディション用のレコーディングについて
+                        </a>
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-            ))}
+                )
+              },
+            )}
           </nav>
           <div className="invitation">
             <h2 id="contact-heading">次の創作を、ここから。</h2>
