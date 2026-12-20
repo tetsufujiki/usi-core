@@ -1506,8 +1506,25 @@ dd > span {
 .contact li p {
   color: var(--dim);
 }
-.contact .static li a {
+.contact .static li > div > a {
   margin-top: auto;
+  padding-block: 10px;
+  line-height: 1.6;
+}
+.contact .line-consult {
+  position: relative;
+  padding-left: 17px;
+}
+.contact .line-consult::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #06b654;
+  box-shadow: 0 0 10px #06c75588;
 }
 #business-form {
   scroll-margin-top: 76px;
@@ -2489,6 +2506,7 @@ header.small {
 }
 
 .contact main {
+  --form-tail: max(120px, 16vw);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto auto auto;
@@ -2512,12 +2530,13 @@ header.small {
   margin-bottom: 0;
 }
 .contact .fold {
-  grid-row: 1 / 3;
+  grid-row: 1 / 4;
   overflow: hidden;
-  mask-image: linear-gradient(black 43%, #fffc 62%, #fff8 81%, transparent);
+  /* Keep the planes continuous behind the form; fade only in the final margin. */
+  mask-image: linear-gradient(black 28%, #fffb 55%, #fff9 calc(100% - var(--form-tail)), transparent);
 }
 .contact #business-form {
-  margin-bottom: max(120px, 16vw);
+  margin-bottom: var(--form-tail);
 }
 .edition-shell.contact {
   --paper: #f8f7f3;
@@ -2553,7 +2572,7 @@ header.small {
 .contact .fold b::before {
   content: "";
   position: absolute;
-  inset: -12% 0;
+  inset: -6% 0 42%;
   background: var(--ray);
   animation: light-pass 15s calc(15s * var(--ray-phase, -.2)) ease-in-out alternate infinite;
 }
