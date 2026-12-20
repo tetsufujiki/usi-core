@@ -37,6 +37,12 @@
 - TOP下部の白いレコードと社名はモバイルのメニュー停止位置で縦中央付近へ。相談帯を広げ、全ページで[共通フッター](components/prism-footer.tsx)を使用。モバイルナビに矢印を付けない。
 - Companyでも末尾でヘッダーを再拡大せず重なりを防ぐ。Archive分類は操作可能と伝わる細い枠と選択時の淡い色面を使い、作品より目立たせない。
 
+## 正式採用・公開待ち｜Prism 73
+背景の光で各ページをつなぎつつ、用途ごとに動きの強さを変える。以下の箇所は公開確認後に従来の記述に優先。動きを減らす設定では静止。
+- [TOP下部](public/prism-home.css)：盤の周囲はフッターと同じ紙色 #e9e7e0。面全体の回転と盤の艶を13秒で連動させる。
+- [NEWS一覧](public/prism-edition.css)：HERO全体に淡い分光。10秒の波と暖色・寒色の光を重ね、束の輪郭をぼかす。
+- [CONTACT・COMPANY](components/edition.tsx)：左右移動・幅・扇の開始位置を読み込み時に変える。CONTACTは各片道12・21・17秒、屈折する光の両側は同期。COMPANYは左右反転し14・25・20秒、左端まで面を延ばし反射なし。文章・フォーム・計測処理は維持。
+
 ## 変更履歴
 2026-12-20 JST｜[Prism 63 公開実装 6c72d4d](https://github.com/tetsufujiki/usi-core/tree/6c72d4da40ea2eb51ad7788aa0322209ab70cd48)（PR #44）。Cloudflare 100%。PC Chromium・スマホ幅WebKitで5ページを確認。955件の照合で不一致なし。縦長画面の余白とページ間の統一感を調整。
 2026-12-20 JST｜[Prism 62 公開実装 e151dfd](https://github.com/tetsufujiki/usi-core/tree/e151dfd7eae5f2650fedbd91f7fee28d3d08241f)（PR #42）。Cloudflare 100%。PC Chromium・スマホ幅WebKitで5ページを確認。955件の照合で不一致なし。問い合わせの処理や記事、他ページの末尾動作は変更しない。
