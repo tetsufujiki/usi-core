@@ -1,3 +1,4 @@
+import { shareMetadata } from "@/lib/share-metadata"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { Edition } from "@/components/edition"
@@ -5,6 +6,7 @@ import { Edition } from "@/components/edition"
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "ユナイテッドスタジオ株式会社のプライバシーポリシー。",
+  ...shareMetadata({ title: "Privacy Policy | United Studio Inc", description: "ユナイテッドスタジオ株式会社のプライバシーポリシー。", url: "/privacy" }),
   alternates: { canonical: "/privacy" },
   robots: { index: false },
 }

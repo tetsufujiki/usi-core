@@ -1,3 +1,5 @@
+import { articleImage } from "@/lib/news/article-image"
+import { shareMetadata } from "@/lib/share-metadata"
 import type { Metadata } from "next"
 import { Edition } from "@/components/edition"
 import { notFound } from "next/navigation"
@@ -24,27 +26,21 @@ export async function generateMetadata({ params }: NewsDetailPageProps): Promise
 
   if (!item) return {}
 
+  const url = `/news/${item.slug}`
+  const sameTitle = (await getNewsList()).filter((entry) => entry.title === item.title)
+  const pageTitle = sameTitle.length === 1 ? item.title : `${item.title}（${item.date.slice(0, 4)}年）`
+  const description = item.excerpt || `${item.date}｜${item.title}`
   return {
-    title: `${item.title}｜${SITE_NAME_JA}`,
-    description: item.excerpt || `${item.date}｜${item.title}`,
-    alternates: { canonical: `/news/${item.slug}` },
-    openGraph: {
+    title: `${pageTitle}｜${SITE_NAME_JA}`,
+    description,
+    alternates: { canonical: url },
+    ...shareMetadata({
+      type: "article",
       title: item.title,
-      description: item.excerpt || `${item.date}｜${item.title}`,
-      url: `/news/${item.slug}`,
-      ...(item.featuredImage
-        ? {
-            images: [
-              {
-                url: item.featuredImage.publishedSrc ?? item.featuredImage.src,
-                alt: item.featuredImage.alt,
-                ...(item.featuredImage.width ? { width: item.featuredImage.width } : {}),
-                ...(item.featuredImage.height ? { height: item.featuredImage.height } : {}),
-              },
-            ],
-          }
-        : {}),
-    },
+      description,
+      url,
+      image: articleImage(item),
+    }),
   }
 }
 
@@ -77,7 +73,7 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
               ALL NEWS
             </a>
             <div className="metadata micro">
-              <time>{item.date.replaceAll("-", ".")}</time>
+              <time dateTime={item.date}>{item.date.replaceAll("-", ".")}</time>
               <span>{item.category.toUpperCase()}</span>
             </div>
             <h1>{item.title}</h1>

@@ -1,3 +1,5 @@
+import { SectionJsonLd } from "@/components/json-ld"
+import { shareMetadata } from "@/lib/share-metadata"
 import type { Metadata } from "next"
 import { redirect } from "next/navigation"
 import { Edition, NextSection } from "@/components/edition"
@@ -19,23 +21,28 @@ function getPageNumber(pageParam: string | string[] | undefined): number | null 
   return Number(value)
 }
 
+function newsPageInfo(page: number) {
+  return {
+    path: page > 1 ? `/news?page=${page}` : "/news",
+    name: page > 1 ? `News（${page}ページ目）` : "News",
+    description: page > 1 ? `ニュース一覧の${page}ページ目です。${newsDescription}` : newsDescription,
+  }
+}
+
 export async function generateMetadata({
   searchParams,
 }: {
   searchParams: NewsSearchParams
 }): Promise<Metadata> {
   const page = getPageNumber((await searchParams).page)
-  const canonical = page && page > 1 ? `/news?page=${page}` : "/news"
+  const { path, name, description } = newsPageInfo(page ?? 1)
+  const title = `${name}｜${SITE_NAME_JA}`
 
   return {
-    title: `News｜${SITE_NAME_JA}`,
-    description: newsDescription,
-    alternates: { canonical },
-    openGraph: {
-      title: `News｜${SITE_NAME_JA}`,
-      description: newsDescription,
-      url: canonical,
-    },
+    title,
+    description,
+    alternates: { canonical: path },
+    ...shareMetadata({ title, description, url: path }),
   }
 }
 
@@ -47,6 +54,7 @@ export default async function NewsPage({ searchParams }: { searchParams: NewsSea
   const totalPages = Math.ceil(news.length / NEWS_PER_PAGE)
   if (currentPage > totalPages) redirect("/news")
 
+  const { name, path } = newsPageInfo(currentPage)
   const entries = news.map(({ title, slug, date, href, category, featuredImage, body, contentHtml }) => ({
     title,
     slug,
@@ -60,6 +68,7 @@ export default async function NewsPage({ searchParams }: { searchParams: NewsSea
     <Edition page="news">
       <NewsIndex entries={entries} initial={currentPage} perPage={NEWS_PER_PAGE} />
       <NextSection href="/archive" label="Archive" sub="WORKS INDEX" />
+      <SectionJsonLd type="CollectionPage" name={name} path={path} />
     </Edition>
   )
 }
