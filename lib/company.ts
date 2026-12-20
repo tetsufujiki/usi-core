@@ -12,7 +12,7 @@ export type CompanyField = {
 }
 
 export const companyProfile: CompanyField[] = [
-  { label: "会社名", value: "ユナイテッドスタジオ株式会社（United Studio Inc.）" },
+  { label: "会社名", value: "ユナイテッドスタジオ株式会社（United Studio Inc）" },
   {
     label: "沿革",
     value: [

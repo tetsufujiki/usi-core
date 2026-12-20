@@ -23,17 +23,17 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    template: "%s｜United Studio Inc.",
+    template: "%s｜United Studio Inc",
   },
   description: SITE_DESCRIPTION,
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "United Studio Inc.",
+    siteName: "United Studio Inc",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [
-      { url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630, alt: "ユナイテッドスタジオ株式会社" },
+      { url: `${SITE_URL}/core-prism-a.jpg`, width: 1200, height: 630, alt: "ユナイテッドスタジオ株式会社" },
     ],
     locale: "ja_JP",
   },
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [`${SITE_URL}/og-image.jpg`],
+    images: [`${SITE_URL}/core-prism-a.jpg`],
   },
   alternates: {
     canonical: SITE_URL,

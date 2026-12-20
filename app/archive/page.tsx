@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "ユナイテッドスタジオ株式会社が関わるアーティスト作品、楽曲提供、作編曲、ミックス・マスタリング、自社レーベル、企業向けサウンド開発などの制作アーカイブです。",
   alternates: { canonical: "/archive" },
   openGraph: {
-    title: "Archive | United Studio Inc.",
+    title: "Archive | United Studio Inc",
     description: "アーティスト、作品、配信リンク、担当範囲からたどるUnited Studioの制作アーカイブ。",
     url: "/archive",
   },

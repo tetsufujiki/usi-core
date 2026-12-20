@@ -739,7 +739,7 @@ details[open] summary {
   color: #d8baff;
 }
 summary time {
-  font: 400 clamp(17px, 1.65vw, 32px) var(--mono);
+  font: 400 clamp(12px, 1.04vw, 19px) var(--mono);
 }
 summary time em {
   font-style: normal;
@@ -834,7 +834,7 @@ details[open] .plus:after {
   margin-bottom: 12px;
 }
 .shelf time {
-  font-size: 13px;
+  font-size: 12px;
 }
 .shelf .plus {
   position: absolute;
@@ -857,9 +857,16 @@ details[open] .plus:after {
   padding: 2vw;
 }
 .matsuri {
+  --matsuri-scanlines: repeating-linear-gradient(to bottom, #0405104d 0 1px, #ffffff0f 1px 2px, transparent 2px 3px);
   background:
+    var(--matsuri-scanlines),
     linear-gradient(100deg, #32152eef, transparent),
     url("/archive/kokushimusou-journey.webp") center 46% / cover;
+}
+@media (min-resolution: 2dppx) {
+  .matsuri {
+    --matsuri-scanlines: repeating-linear-gradient(to bottom, #04051052 0 0.5px, #ffffff10 0.5px 1px, transparent 1px 2px);
+  }
 }
 .matsuri:before {
   background: linear-gradient(150deg, #c33638b0, transparent);
@@ -1435,6 +1442,10 @@ dd > span {
   font-size: clamp(16px, 1.25vw, 24px);
   line-height: 2.12;
 }
+.company .static section:first-child > div + div > p {
+  font-weight: 500;
+  letter-spacing: 0.045em;
+}
 .company p + p {
   margin-top: 1.5em;
 }
@@ -1883,7 +1894,7 @@ header.small {
   }
   .list summary time {
     grid-column: 1/-1;
-    font-size: 14px;
+    font-size: 12px;
   }
   .list summary time:not(:has(span:not(:empty))) {
     display: none;
@@ -2393,6 +2404,18 @@ header.small {
 .edition-shell :is(h1, h2, h3) {
   font-weight: 700;
 }
+.edition-shell .liner h2,
+.edition-shell #records .credit strong,
+.edition-shell #paper .headline h2 {
+  font-weight: 500;
+  letter-spacing: 0.045em;
+}
+#records summary time {
+  font-family: "Avenir Next", Avenir, "Segoe UI", var(--mono);
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.055em;
+}
 .edition-shell .inner.static {
   position: relative;
 }
@@ -2493,6 +2516,21 @@ header.small {
 }
 .company .fold:after {
   opacity: 0.86;
+}
+@keyframes company-fan {
+  from { clip-path: polygon(0% 100%, 62% 0%, 76% 0%, 88% 100%); }
+  to { clip-path: polygon(27% 100%, 29% 0%, 88% 0%, 97% 100%); }
+}
+@keyframes company-cross {
+  from { clip-path: polygon(39% 100%, 84% 0%, 99% 0%, 63% 100%); animation-timing-function: cubic-bezier(0.42, 0, 0.71, 0.5); }
+  50% { clip-path: polygon(23% 100%, 68% 0%, 88% 0%, 47.5% 100%); animation-timing-function: cubic-bezier(0.32, 0.36, 0.7, 1); }
+  to { clip-path: polygon(1% 100%, 36% 0%, 58% 0%, 19% 100%); }
+}
+.company .fold i {
+  animation: company-fan 17s -2s ease-in-out alternate infinite;
+}
+.company .fold b {
+  animation: company-cross 12s -7s ease-in-out alternate-reverse infinite;
 }
 .company .static section:has(.portal) {
   grid-template-columns: 24% minmax(0, 1fr);

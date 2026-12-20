@@ -23,7 +23,7 @@ const siteSchema = {
       alternateName: SITE_NAME,
       url: SITE_URL,
       logo: `${SITE_URL}/icon.png`,
-      image: `${SITE_URL}/og-image.jpg`,
+      image: `${SITE_URL}/core-prism-a.jpg`,
       description: SITE_DESCRIPTION,
       address: {
         "@type": "PostalAddress",

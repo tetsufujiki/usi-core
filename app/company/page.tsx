@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: "ユナイテッドスタジオ株式会社の会社概要。事業内容、主要サイト、関連サービスをご案内します。",
   alternates: { canonical: "/company" },
   openGraph: {
-    title: "Company | United Studio Inc.",
+    title: "Company | United Studio Inc",
     description: "ユナイテッドスタジオ株式会社の会社概要。",
     url: "/company",
   },
@@ -94,7 +94,7 @@ export default function CompanyPage() {
           <h2 id="site-heading">MAIN SITE</h2>
           <ExternalLink className="portal" href={SITE_URL} showIcon={false}>
             <figure>
-              <img src="/og-image.jpg" alt="" loading="lazy" />
+              <img src="/core-prism-a.jpg" alt="" loading="lazy" />
             </figure>
             <span>
               <strong>United Studio Core / Hub</strong>

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "ユナイテッドスタジオ株式会社へのお問い合わせ。歌ってみた、よさこい制作、会社・業務のご相談窓口をご案内します。",
   alternates: { canonical: "/contact" },
   openGraph: {
-    title: "Contact | United Studio Inc.",
+    title: "Contact | United Studio Inc",
     description: "ユナイテッドスタジオ株式会社へのお問い合わせ。",
     url: "/contact",
   },

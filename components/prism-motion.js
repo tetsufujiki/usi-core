@@ -152,9 +152,23 @@ export function startPrism() {
     const tempo = 1 + shifts[i] * (PI / 40) * sin((2 * PI * t) / 40)
     return tempo * (0.008 + 2.64 * cos((PI * (t + drift)) / 10) ** 8)
   }
+  // Follow the four planes together, with a slower decay than attack.
+  let light = 1
   function advance(dt) {
-    for (let i = 0; i < 4; i++) times[i] += dt * rate(i, elapsed + dt / 2, dynamics)
+    let speed = 0
+    for (let i = 0; i < 4; i++) {
+      const v = rate(i, elapsed + dt / 2, dynamics)
+      times[i] += dt * v
+      speed += v
+    }
     elapsed += dt
+    if (elapsed < 4) return
+    const level = Math.min(1, speed / 8)
+    light += (level - light) * (1 - Math.exp(-dt / (level > light ? 0.72 : 2.6)))
+    ctx.canvas.style.setProperty(
+      "--prism-light",
+      `saturate(${(0.32 + 0.68 * light).toFixed(3)}) brightness(${(0.72 + 0.28 * light).toFixed(3)})`,
+    )
   }
   function target(i) {
     from = current
