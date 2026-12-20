@@ -2335,7 +2335,8 @@ body:where(:has(#journey)).font-sans #journey #signals:before {
   inset: 0;
   z-index: 8;
   pointer-events: none;
-  background: rgb(5 8 12 / var(--veil, 0));
+  background: rgb(5 8 12);
+  opacity: var(--veil, 0);
 }
 #signals .news-layout ul > li article {
   height: 100%;

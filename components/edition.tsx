@@ -29,7 +29,7 @@ export function Edition({
             <div className="fold" aria-hidden="true" suppressHydrationWarning={movingFold}>
               {movingFold && <script dangerouslySetInnerHTML={{ __html: foldPhase }} />}
               <i />
-              <b />
+              <b>{page === "contact" && <span className="glass-light" />}</b>
             </div>
             <div className="inner">
               <h1>{page.toUpperCase()}</h1>

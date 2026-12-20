@@ -1505,6 +1505,13 @@ dd > span {
 }
 .contact li p {
   color: var(--dim);
+  text-wrap: balance;
+}
+.contact .uta-details {
+  display: inline-block;
+  padding-block: 9px;
+  margin-block: -9px;
+  font-size: clamp(14px, 1.3vw, 16px);
 }
 .contact .static li > div > a {
   margin-top: auto;
@@ -2556,11 +2563,37 @@ header.small {
 }
 .contact .fold i {
   background: linear-gradient(135deg, #fff4d7ad 20%, #ffdfbfee 55%, #ff956d);
-  clip-path: polygon(12% 100%, 87% 0, 65% 100%);
+  clip-path: polygon(0 100%, 48% 0, 86% 0, 54% 100%);
 }
+/* Separate the pane's travel from its widening. Counter the travel on
+   the light layer so both pieces of the diagonal ray remain aligned. */
 .contact .fold b {
+  --travel: 12s calc(12s * var(--travel-phase, -.58)) ease-in-out alternate-reverse infinite;
+  background: none;
+  clip-path: polygon(30% 100%, 71% 0, 110% 0, 72% 100%);
+  transform: translateX(-25%);
+  animation:
+    glass-travel var(--travel),
+    glass-width 21s calc(21s * var(--spread-phase, 0)) ease-in-out alternate infinite;
+}
+.contact .glass-light {
+  position: absolute;
+  inset: 0;
   background: linear-gradient(130deg, #b9e2ff65, #fff8e042 51%, #ffb49466);
-  clip-path: polygon(44% 100%, 97% 0, 74% 100%);
+  transform: translateX(25%);
+  animation: glass-counter var(--travel);
+}
+@keyframes glass-travel {
+  from { transform: translateX(9%); }
+  to { transform: translateX(-64%); }
+}
+@keyframes glass-counter {
+  from { transform: translateX(-9%); }
+  to { transform: translateX(64%); }
+}
+@keyframes glass-width {
+  from { clip-path: polygon(40% 100%, 81% 0, 100% 0, 62% 100%); }
+  to { clip-path: polygon(19% 100%, 60% 0, 121% 0, 83% 100%); }
 }
 /* One continuous soft band of light; glass displaces the brightest part
    by less than the width of its white core. */
@@ -2569,7 +2602,7 @@ header.small {
     white 44%, #ffffffbc 45%, #d8ffff80 47%, transparent 54%);
 }
 .contact .fold::before,
-.contact .fold b::before {
+.contact .glass-light::before {
   content: "";
   position: absolute;
   inset: -6% 0 42%;
@@ -2579,7 +2612,7 @@ header.small {
 .contact .fold::before {
   mask-image: linear-gradient(90deg, #0002, black 48%, #000c 85%, transparent);
 }
-.contact .fold b::before {
+.contact .glass-light::before {
   translate: 0 -.85%;
   background:
     var(--ray),
@@ -2651,14 +2684,18 @@ header.small {
   from { clip-path: polygon(0% 100%, 62% 0%, 76% 0%, 88% 100%); }
   to { clip-path: polygon(27% 100%, 29% 0%, 88% 0%, 97% 100%); }
 }
+/* The form makes the canvas very tall on phones. Keep both sides sloped
+   and the warm face wide enough not to collapse into a vertical sliver. */
+@keyframes contact-fan-mobile {
+  from { clip-path: polygon(-12% 100%, 66% 0, 99% 0, 48% 100%); }
+  to { clip-path: polygon(-52% 100%, 17% 0, 81% 0, 12% 100%); }
+}
 /* The mirrored plane covers the left edge throughout its sweep. */
 @keyframes company-fan {
   from { clip-path: polygon(0% 100%, 62% 0%, 102% 0%, 102% 100%); }
   to { clip-path: polygon(27% 100%, 29% 0%, 102% 0%, 102% 100%); }
 }
 .contact .fold {
-  --travel-time: 12s;
-  --spread-time: 21s;
   --fan-time: 17s;
 }
 .company .fold {
@@ -2671,6 +2708,11 @@ header.small {
 }
 :is(.company, .contact) .fold i {
   animation: contact-fan var(--fan-time) calc(var(--fan-time) * var(--fan-phase, -.12)) ease-in-out alternate infinite;
+}
+@media (max-width: 800px) {
+  .contact .fold i {
+    animation-name: contact-fan-mobile;
+  }
 }
 .company .fold i {
   clip-path: polygon(14% 100%, 45% 0%, 102% 0%, 102% 100%);
@@ -2689,7 +2731,7 @@ header.small {
   inherits: false;
   initial-value: 0%;
 }
-:is(.company, .contact) .fold b {
+.company .fold b {
   --fold-offset: -25%;
   --fold-spread: 0%;
   --left: calc(var(--fold-offset) - var(--fold-spread));
