@@ -16,41 +16,31 @@ export const metadata: Metadata = {
   },
 }
 
-type PurposeCard =
-  | {
-      title: string
-      description: string
-      href: string
-      cta: string
-      external: true
-    }
-  | {
-      title: string
-      description: string
-      notice: string
-      external: false
-    }
-
-const purposeCards: PurposeCard[] = [
+const purposeCards = [
   {
     title: "歌ってみた",
-    description: "ミックス・制作サポートのご相談は、Utattemitaサイトへ。",
-    href: externalLinks.utattemita,
-    external: true,
-    cta: "Utattemitaサイトへ",
+    description: (
+      <>
+        詳しくは<ExternalLink showIcon={false} href={externalLinks.utattemita}>Utattemitaサイト</ExternalLink>へ。
+        <br />
+        ご相談はLINEから。
+      </>
+    ),
+    action: (
+      <ExternalLink showIcon={false} href="https://page.line.me/568repew" className="line-consult">
+        LINEで相談する
+      </ExternalLink>
+    ),
   },
   {
     title: "よさこい制作",
     description: "楽曲・演舞制作のご相談は、Yosakoiサイトへ。",
-    href: externalLinks.yosakoi,
-    external: true,
-    cta: "Yosakoiサイトへ",
+    action: <ExternalLink showIcon={false} href={externalLinks.yosakoi}>Yosakoiサイトへ</ExternalLink>,
   },
   {
     title: "会社・業務",
     description: "会社・業務に関するご相談は、このページのフォームで受け付けています。",
-    notice: "BUSINESS FORM BELOW",
-    external: false,
+    action: <a href="#business-form">BUSINESS FORM</a>,
   },
 ]
 
@@ -67,13 +57,7 @@ export default function ContactPage() {
                 <div>
                   <h3>{card.title}</h3>
                   <p>{card.description}</p>
-                  {card.external ? (
-                    <ExternalLink showIcon={false} href={card.href}>
-                      {card.cta}
-                    </ExternalLink>
-                  ) : (
-                    <a href="#business-form">BUSINESS FORM</a>
-                  )}
+                  {card.action}
                 </div>
               </li>
             ))}
