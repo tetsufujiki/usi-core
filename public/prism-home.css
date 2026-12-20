@@ -3038,15 +3038,7 @@ body:where(:has(#journey)).font-sans .site-header a:hover {
     border-radius: 0;
   }
   .site-header nav.open a:after {
-    content: "↗";
-    position: static;
-    display: block;
-    transform: none;
-    width: auto;
-    height: auto;
-    background: none;
-    font-size: 17px;
-    color: #fff9;
+    content: none;
   }
   .site-header.expanded #beacon {
     opacity: 0;
@@ -3885,8 +3877,7 @@ body:where(:has(#journey)).font-sans {
 }
 
 /* Resolve — the eight lights at rest */
-#resolve,
-#credits-end {
+#resolve {
   --side: 6vw;
   --rule: #fff3;
   background: #090b14;
@@ -4077,7 +4068,7 @@ body:where(:has(#journey)).font-sans {
   position: relative;
   isolation: isolate;
   margin: clamp(50px, 6vw, 116px) calc(-1 * var(--side)) 0;
-  padding: clamp(25px, 2.8vw, 48px) var(--side);
+  padding: clamp(48px, 7vw, 130px) var(--side);
   background: linear-gradient(104deg, #1f2852, #145581 39%, #512471 68%, #882a50);
 }
 #resolve .invitation:before {
@@ -4106,37 +4097,6 @@ body:where(:has(#journey)).font-sans {
   border-bottom: 1px solid #fffa;
   font-size: clamp(14px, 1.14vw, 21px);
   letter-spacing: 0.06em;
-}
-#credits-end {
-  padding: 0 var(--side);
-  border: 0;
-}
-#credits-end .fineprint {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-block: 20px;
-  font:
-    11px var(--font-mono),
-    monospace;
-  color: #c3c5d6;
-}
-#credits-end .fineprint > * {
-  font: inherit;
-  color: inherit;
-  letter-spacing: 0.04em;
-  margin: 0;
-}
-#credits-end .fineprint ul {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  margin-left: auto;
-}
-#credits-end .fineprint ul a {
-  font-size: 11px;
-  color: inherit;
 }
 @media (max-width: 850px) {
   #resolve {
@@ -4195,7 +4155,7 @@ body:where(:has(#journey)).font-sans {
   }
   #resolve .invitation {
     margin-top: 42px;
-    padding-block: 22px;
+    padding-block: 56px;
   }
   #resolve #contact-heading {
     font-size: clamp(13px, 3.85vw, 21px);
@@ -4205,22 +4165,6 @@ body:where(:has(#journey)).font-sans {
     font-size: clamp(11px, 3.05vw, 15px);
     gap: 9px;
     letter-spacing: 0;
-  }
-  #credits-end .fineprint {
-    flex-wrap: wrap;
-    gap: 3px 8px;
-    font-size: 10px;
-  }
-  #credits-end .fineprint p {
-    flex-basis: 100%;
-  }
-  #credits-end .fineprint ul {
-    margin: 0;
-    gap: 14px;
-  }
-  #credits-end .fineprint ul a {
-    font-size: 10px;
-    padding: 0;
   }
 }
 
@@ -4484,7 +4428,6 @@ body:where(:has(#journey)).font-sans .site-header.finale .header-logo-dot {
   }
   #resolve .invitation {
     margin-top: clamp(32px, 5svh, 100px);
-    padding-block: clamp(17px, 2.5svh, 48px);
   }
 }
 @media (max-width: 850px) {
@@ -4582,7 +4525,13 @@ body:where(:has(#journey)).font-sans .site-header.finale .header-logo-dot {
 }
 @media (max-width: 850px) {
   #resolve {
-    justify-content: space-between;
+    justify-content: flex-start;
+  }
+  #resolve .signature {
+    flex: 1 0 auto;
+    justify-content: center;
+    min-height: max(250px, calc(90svh - var(--mast-room)));
+    padding-bottom: 24px;
   }
 }
 @media (max-height: 630px) and (max-width: 600px) {
@@ -4677,8 +4626,7 @@ body:where(:has(#journey)).font-sans .site-header.finale::before {
   --rule: rgb(248 243 229 / 16%);
   background: radial-gradient(ellipse 72% 125% at 13% 18%, #49463f 0%, #302f2c 45%, transparent 88%), #1c1d1c;
 }
-#resolve .studio-lines a,
-#credits-end .fineprint {
+#resolve .studio-lines a {
   color: #c9c6bf;
 }
 #resolve .track span,
@@ -4740,18 +4688,4 @@ body:where(:has(#journey)).font-sans .site-header.finale::before {
 }
 #resolve .mini-vinyl::after {
   background: radial-gradient(closest-side, #fffefa 85%, #e7e5df 96%, #c1bfb7);
-}
-
-#credits-end {
-  background: #e9e7e0;
-  color: #393933;
-}
-#credits-end .fineprint,
-#credits-end .fineprint a {
-  color: inherit;
-}
-#credits-end .fineprint a:hover {
-  color: #10110f;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }

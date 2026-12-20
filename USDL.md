@@ -33,7 +33,12 @@
 - NEWS一覧は10秒の波形に合わせて帯全体の彩度を38〜100%の範囲で変化させ、音の強弱を表現。動きを減らす設定では静止する。
 - Contact・Archive・NEWSは最下部での重なりを避け、上に戻るまでコンパクトなヘッダーを保持。
 
+## 正式採用｜Prism 63
+- TOP下部の白いレコードと社名はモバイルのメニュー停止位置で縦中央付近へ。相談帯を広げ、全ページで[共通フッター](components/prism-footer.tsx)を使用。モバイルナビに矢印を付けない。
+- Companyでも末尾でヘッダーを再拡大せず重なりを防ぐ。Archive分類は操作可能と伝わる細い枠と選択時の淡い色面を使い、作品より目立たせない。
+
 ## 変更履歴
+2026-12-20 JST｜Prism 63 採用。縦長画面の余白とページ間の統一感を調整。
 2026-12-20 JST｜[Prism 62 公開実装 e151dfd](https://github.com/tetsufujiki/usi-core/tree/e151dfd7eae5f2650fedbd91f7fee28d3d08241f)（PR #42）。Cloudflare 100%。PC Chromium・スマホ幅WebKitで5ページを確認。955件の照合で不一致なし。問い合わせの処理や記事、他ページの末尾動作は変更しない。
 2026-12-20 JST｜[Prism 57 公開実装 665f661](https://github.com/tetsufujiki/usi-core/tree/665f661f70e15c09c98d67ab6ba5787ab49ee55d)（PR #40）。Cloudflare 100%。PC Chromium・スマホ幅WebKitで5ページを確認。955件の照合で不一致なし。Contact背景は従来どおり。上記の表示調整とNEWSの分類訂正（RELEASE 4件、STUDIO 14件）。記事本文とURLは維持。
 2026-12-20 JST｜[PR #38](https://github.com/tetsufujiki/usi-core/pull/38)・[公開実装 3440fd1](https://github.com/tetsufujiki/usi-core/tree/3440fd1dbb4cba3f3374b8accec97bde04bd1106)。[本番](https://united-studio.com/) Cloudflare 100%。PC・スマホ幅で確認。公開後954チェック（旧URL転送192件を含む）不一致なし。実機Safari・実メール送信は対象外。

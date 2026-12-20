@@ -13,7 +13,7 @@ export function EditionNav({ page }: { page: string }) {
     const track = () => {
       const max = extent(),
         slider = rail.current!
-      const compactEnd = page === "contact" || page === "archive" || page === "news"
+      const compactEnd = page === "contact" || page === "archive" || page === "news" || page === "company"
       mast.current!.classList.toggle("small", scrollY > 32 && (compactEnd || max - scrollY > 18))
       slider.value = String((1000 * scrollY) / max)
       slider.style.setProperty("--position", Number(slider.value) / 10 + "%")

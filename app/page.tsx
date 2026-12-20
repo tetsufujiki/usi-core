@@ -1,3 +1,4 @@
+import { PrismFooter } from "@/components/prism-footer"
 import { SiteHeader } from "@/components/site-header"
 import { PrismStart } from "@/components/prism-start"
 import { PressPhoto, headlines } from "@/components/press-photo"
@@ -260,13 +261,7 @@ export default async function HomePage() {
           </div>
         </section>
       </main>
-      <footer className="site-footer" id="credits-end">
-        <div className="fineprint">
-          <p>{SITE_TAGLINE}</p>
-          <a href="/privacy">Privacy</a>
-          <a href="/">© {new Date().getFullYear()} United Studio Inc</a>
-        </div>
-      </footer>
+      <PrismFooter />
       <PrismStart />
     </>
   )
