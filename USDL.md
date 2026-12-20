@@ -51,7 +51,10 @@
 - [TOP](components/prism-motion.js)：NEWSがHEROを覆ったら裏のプリズムとORBの描画を休止し、戻ると再開。写真4件の停止位置と緩急を保つ。
 - [CONTACT](public/prism-edition.css)：面の横移動と幅を別々に動かし、屈折光は逆方向に補正。スマホではベージュの両端を斜めに広げる。[歌ってみた](app/contact/page.tsx) は従来の説明文内リンクに代え、料金・内容とLINE相談を別リンクで示す。PCで3窓口の主リンク位置を揃える。
 
+- CONTACTの初期表示はランダムな位置で一度静止し、ページとフォントの準備後（待機上限900ms、続く描画タイミングで解除）に面と光を同時に動かす。速度や移動範囲は維持。
+
 ## 変更履歴
+2026-12-20 JST｜[CONTACT 初期描画 4452e0b](https://github.com/tetsufujiki/usi-core/tree/4452e0b0322b68336d9fa9b865955c26906dd5d4)（PR #53）。読み込み時の引っ掛かりを軽減。Cloudflare d8c3effb 100%、955件一致。PC Chromium・スマホ幅WebKitで動き出しと5ページ確認。実機・実送信は対象外。
 2026-12-20 JST｜[公開実装 9f3be9d](https://github.com/tetsufujiki/usi-core/tree/9f3be9da69324c1ca33d575816724ae787b6131b)（PR #51）。描画負荷とモバイルでの見切れ・案内重複を軽減。Cloudflare 9d1298fa 100%、公開後955件一致。PC Chromium・スマホ幅WebKitで5ページ、TOP復帰・CONTACT導線を確認。実機Safari・実送信は対象外。
 2026-12-20 JST｜[CONTACT 77 公開実装 4d102dd](https://github.com/tetsufujiki/usi-core/tree/4d102dd295521963ba489d6732d54fa0923b116e)（PR #48）。Cloudflare c7119e1a 100%。公開後955件一致。PC Chromium・スマホ幅WebKitで5ページ、3つのリンクの配置、歌ってみたの2つのリンク先、白い入力欄と送信ボタン下までの背景を確認。実機Safari、実認証・送信試験は対象外。
 2026-12-20 JST｜[Prism 73 公開実装 dc525fa](https://github.com/tetsufujiki/usi-core/tree/dc525fa06c8aa75dbcdb75e76c8066c625d40314)（PR #46）。Cloudflare 80881866 100%。PC Chromium・スマホ幅WebKitで5ページを確認し、公開後955件を照合、不一致なし。COMPANY左端は試作で5位置と静止設定も検証。実機Safari・メール送信は対象外。
