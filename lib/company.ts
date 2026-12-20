@@ -32,6 +32,8 @@ export const companyProfile: CompanyField[] = [
 ]
 
 export type RelatedService = {
+  ogp: string
+  glow: string
   name: string
   description: string
   url: string
@@ -39,28 +41,38 @@ export type RelatedService = {
 
 export const relatedServices: RelatedService[] = [
   {
-    name: "Utattemita",
-    description: "歌ってみたミックス・制作サポート",
-    url: externalLinks.utattemita,
-  },
-  {
     name: "Studio",
     description: "レコーディング・楽曲制作",
+    ogp: "https://studio.united-studio.com/images/ogp/studio-recording-graphite.jpg",
+    glow: "#ad6f3d",
     url: externalLinks.studio,
   },
   {
     name: "Rec",
     description: "スタジオガイド・よくある質問",
+    ogp: "https://rec.united-studio.com/opengraph-image.png?opengraph-image.0ffogm48n_q7_.png",
+    glow: "#de5337",
     url: externalLinks.rec,
+  },
+  {
+    name: "Utattemita",
+    description: "歌ってみたミックス・制作サポート",
+    ogp: "https://utattemita.united-studio.com/og-image.jpg",
+    glow: "#f44386",
+    url: externalLinks.utattemita,
   },
   {
     name: "Reserve",
     description: "スタジオ・制作予約",
+    ogp: "https://reserve.united-studio.com/reserve-og-00b80d1b.png",
+    glow: "#008fc5",
     url: externalLinks.reserve,
   },
   {
     name: "Yosakoi",
     description: "よさこい楽曲制作",
+    ogp: "https://yosakoi.united-studio.com/og-image.jpg",
+    glow: "#db3143",
     url: externalLinks.yosakoi,
   },
 ]

@@ -4425,8 +4425,9 @@ body:where(:has(#journey)).font-sans {
   height: auto;
   transform: translate(-50%, -50%);
   z-index: 1;
-  filter: grayscale(1) brightness(0.68) contrast(5) brightness(0.35);
-  mix-blend-mode: lighten;
+  filter: grayscale(1) brightness(0.68) contrast(5) invert(1);
+  opacity: 0.42;
+  mix-blend-mode: multiply;
 }
 #resolve .track strong {
   text-transform: uppercase;
@@ -4600,7 +4601,7 @@ body:where(:has(#journey)).font-sans .site-header.finale .header-logo-dot {
   #instrument #tails + .starlink strong {
     letter-spacing: 0.035em;
   }
-  #resolve .channel:first-child .track strong {
+  #resolve .channel:nth-child(3) .track strong {
     letter-spacing: 0.04em;
   }
 }
@@ -4656,4 +4657,91 @@ body:where(:has(#journey)).font-sans .site-header.finale::before {
   height: auto;
   top: 0;
   mask-image: linear-gradient(black calc(100% - 7px), transparent);
+}
+
+#heart img {
+  filter: url(#orb-white) drop-shadow(0 2px 5px rgb(12 4 33 / 42%));
+}
+
+#resolve {
+  --rule: rgb(248 243 229 / 16%);
+  background: radial-gradient(ellipse 72% 125% at 13% 18%, #49463f 0%, #302f2c 45%, transparent 88%), #1c1d1c;
+}
+#resolve .studio-lines a,
+#credits-end .fineprint {
+  color: #c9c6bf;
+}
+#resolve .track span,
+#resolve .track strong,
+#resolve .signature p {
+  color: #f6f4ee;
+}
+#resolve .track:is(:hover, :focus-visible) strong {
+  color: #f1d0a4;
+}
+
+body:where(:has(#journey)).font-sans .site-header.finale::before {
+  background: linear-gradient(105deg, #363530, #1c1d1c);
+}
+@media (max-width: 850px) {
+  #resolve {
+    background: radial-gradient(ellipse 135% 57% at 27% 10%, #47453e, #31302c 49%, transparent), #1c1d1c;
+  }
+}
+
+#resolve .mini-vinyl {
+  background: radial-gradient(
+    closest-side,
+    #fff 28%,
+    #d8d6d0 31%,
+    #f1f0eb 35%,
+    #eae9e4 62%,
+    #f3f2ed 90%,
+    #deddd7 96%,
+    #fff 99%
+  );
+}
+#resolve .mini-vinyl::before {
+  background:
+    conic-gradient(
+      from 20deg,
+      transparent,
+      #fffe 14%,
+      transparent 27%,
+      #706b6014 41%,
+      transparent 51%,
+      #fffffff2 64%,
+      transparent 78%,
+      #706b6017 92%,
+      transparent
+    ),
+    radial-gradient(
+      closest-side,
+      transparent 38%,
+      #8c887d38 39%,
+      transparent 40.5%,
+      transparent 63%,
+      #8c887d2e 64.5%,
+      transparent 66%,
+      transparent 85%,
+      #8c887d38 86.5%,
+      transparent 88%
+    );
+}
+#resolve .mini-vinyl::after {
+  background: radial-gradient(closest-side, #fffefa 85%, #e7e5df 96%, #c1bfb7);
+}
+
+#credits-end {
+  background: #e9e7e0;
+  color: #393933;
+}
+#credits-end .fineprint,
+#credits-end .fineprint a {
+  color: inherit;
+}
+#credits-end .fineprint a:hover {
+  color: #10110f;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

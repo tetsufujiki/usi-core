@@ -12,6 +12,12 @@ const tones = [
 ]
 const pad = (n: number) => String(n).padStart(2, "0")
 const by = (w: ArchiveItem) => w.artist || w.client || w.label
+const clientMarks: Record<string, string> = {
+  "tbs-audio-production": "tbs",
+  "casio-preset-data": "casio",
+  "jlc-opening-ending-music": "jlc",
+  "otobank-audiobook-audio": "otobank",
+}
 function image(w: ArchiveItem) {
   const id = getYouTubeVideoId(w.links?.find((l) => l.platform === "youtube")?.href || "")
   return (
@@ -211,7 +217,9 @@ export function ArchiveIndex({ works, initial }: { works: ArchiveItem[]; initial
         </div>
         <div id="records" className={grid ? "shelf" : "list"}>
           {results.map((w, i) => {
+            const mark = clientMarks[w.id]
             const art = image(w)
+            const badge = mark ? <span className={"thumb client-mark " + mark} aria-hidden="true" /> : null
             return (
               <details
                 key={w.id}
@@ -223,11 +231,13 @@ export function ArchiveIndex({ works, initial }: { works: ArchiveItem[]; initial
                 <summary>
                   <time>
                     <span>{i && w.year === results[i - 1].year ? "" : w.year}</span>
-                    <em>{w.year}</em>
+                    <em>{w.year || ""}</em>
                   </time>
-                  <span className="thumb">
-                    {art ? <img src={art} alt="" loading="lazy" /> : <b>{pad(works.indexOf(w) + 1)}</b>}
-                  </span>
+                  {badge || (
+                    <span className="thumb">
+                      {art ? <img src={art} alt="" loading="lazy" /> : <b>{pad(works.indexOf(w) + 1)}</b>}
+                    </span>
+                  )}
                   <span className="credit">
                     <strong>{w.title}</strong>
                     <em>{by(w)}</em>
@@ -244,7 +254,7 @@ export function ArchiveIndex({ works, initial }: { works: ArchiveItem[]; initial
                             <figcaption>{a.label}</figcaption>
                           </figure>
                         ))
-                      : art && <img src={art} alt={w.title} loading="lazy" />}
+                      : badge || (art && <img src={art} alt={w.title} loading="lazy" />)}
                   </div>
                   <div>
                     <small>

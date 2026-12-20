@@ -2464,3 +2464,257 @@ header.small {
 #business-form form textarea::placeholder {
   color: #aaa7bf;
 }
+
+.edition-shell.company {
+  --paper: #f7f6f2;
+  --ink: #19182b;
+  --rule: #24214429;
+  --dim: #58566a;
+  background: linear-gradient(165deg, #f9f8f4 47%, #edeef8 83%, #f8f6f2);
+}
+.company header:is(.small, .open) {
+  background: #f7f6f2ef;
+}
+.company .fold {
+  background: radial-gradient(
+    ellipse 76% 127% at 101% 120%,
+    #f6be95,
+    #ebadc6 30%,
+    #c1bbec 54%,
+    #d0eef9 78%,
+    #f9f8f4
+  );
+}
+.company .fold i {
+  background: linear-gradient(130deg, #ffffff80 35%, #9286da55 73%, #f8dad9);
+}
+.company .fold b {
+  background: linear-gradient(130deg, #e0edff00, #fefeff8f 63%, #82dcdd);
+}
+.company .fold:after {
+  opacity: 0.86;
+}
+.company .static section:has(.portal) {
+  grid-template-columns: 24% minmax(0, 1fr);
+  gap: 4%;
+  scroll-margin-top: calc(var(--mast) + 28px);
+}
+.company .static section:has(.portal) h2 {
+  position: sticky;
+  align-self: start;
+  top: calc(var(--mast) + 20px);
+}
+.company .static section:has(.portal) li {
+  border: 0;
+  padding: 0;
+}
+.company .static section .portal {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 35% 1fr;
+  gap: 5%;
+  text-decoration: none;
+  line-height: 1.5;
+  color: var(--ink);
+  padding: clamp(20px, 2.2vw, 44px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.company .static li:first-child .portal,
+.company .static section > .portal {
+  padding-top: 0;
+}
+.portal {
+  --glow: #5246ef;
+}
+.portal figure {
+  overflow: hidden;
+  aspect-ratio: 1200/630;
+  background: #eceaf4;
+}
+.portal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.75s var(--shift);
+}
+.portal strong {
+  display: block;
+  font: 600 clamp(23px, 3.3vw, 64px) / 1.1 var(--wide);
+  letter-spacing: -0.05em;
+}
+.portal small {
+  display: block;
+  font-size: clamp(13px, 1.08vw, 22px);
+  margin-top: 12px;
+  color: var(--dim);
+}
+.portal small:before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--glow);
+  box-shadow: 0 0 9px var(--glow);
+  margin: 0 11px 2px 1px;
+}
+.portal:is(:hover, :focus-visible) img {
+  transform: scale(1.045);
+}
+.company .static section .portal:hover {
+  color: #494484;
+}
+.company .static section:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 850px) {
+  .company .static section:has(.portal) {
+    display: block;
+    padding-top: 30px;
+    margin-top: 50px;
+  }
+  .company .static section:has(.portal) h2 {
+    position: static;
+    margin-bottom: 25px;
+  }
+  .company .static section .portal {
+    grid-template-columns: 40% 1fr;
+    gap: 4%;
+  }
+  .portal small {
+    font-size: 12px;
+    margin-top: 7px;
+  }
+  .portal small:before {
+    display: none;
+  }
+  .portal strong {
+    font-size: clamp(21px, 5.8vw, 34px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal:hover img {
+    transform: none;
+  }
+}
+.edition-shell {
+  --mast: clamp(68px, 16svh - 32px, 132px);
+  --edge: clamp(34px, 6.6vw, 112px);
+}
+.edition-shell header .inner,
+.edition-shell header #seek {
+  width: min(calc(100% - 2 * var(--edge)), calc(1440px - 2 * var(--edge)));
+}
+header .brand {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  gap: 12px;
+  transition:
+    gap 0.58s var(--shift),
+    letter-spacing 0.58s var(--shift);
+}
+header .brand i {
+  width: 8px;
+  height: 8px;
+}
+header:not(.small) .brand i {
+  background: #d05a1e;
+  animation: header-logo-signal 2s ease-in-out infinite;
+}
+.edition-shell header:not(.small) .brand {
+  gap: clamp(14px, 1.5vw, 24px);
+  letter-spacing: 0.31em;
+}
+@media (min-width: 961px) {
+  .edition-shell header:not(.small) nav {
+    gap: clamp(34px, 5.25vw - 8px, 82px);
+    letter-spacing: 0.11em;
+  }
+}
+@media (max-width: 960px) {
+  .edition-shell {
+    --mast: clamp(70px, 11svh, 125px);
+    --edge: 5.5vw;
+  }
+  .edition-shell header:not(.small) .brand {
+    gap: 14px;
+    letter-spacing: 0.26em;
+  }
+}
+@media (max-width: 767px) {
+  .edition-shell {
+    --mast: clamp(60px, 13svh - 16px, 124px);
+    --edge: 6vw;
+  }
+}
+@media (max-width: 360px) {
+  header .brand,
+  .edition-shell header:not(.small) .brand {
+    letter-spacing: 0.2em;
+    gap: 10px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  header:not(.small) .brand i {
+    animation: none;
+    box-shadow: 0 0 7px #d05a1e88;
+  }
+}
+
+/* Client marks: OTOBANK supplied by owner; JLC https://www.jlc.ne.jp/kanri/wp-content/themes/package-msg/img/common/logo-min.png */
+#records summary .thumb.client-mark,
+.expandedWork .client-mark {
+  background: white;
+  aspect-ratio: 1;
+  place-items: center;
+}
+.expandedWork .client-mark {
+  display: grid;
+  width: 100%;
+}
+.shelf .client-mark ~ .plus {
+  color: #302b46;
+  box-shadow: none;
+}
+.edition-shell > footer {
+  background: #e9e7e0;
+  color: #393933;
+}
+.edition-shell > footer .fine {
+  color: #393933;
+  border-color: #39393330;
+}
+.edition-shell > footer a {
+  color: inherit;
+}
+.edition-shell > footer a:hover {
+  color: #10110f;
+}
+.client-mark.tbs:before {
+  width: 60%;
+  aspect-ratio: 102/56;
+  background-image: url("/client-marks/tbs.svg");
+}
+.client-mark.casio:before {
+  width: 78%;
+  aspect-ratio: 226.8/42.8;
+  background-image: url("/client-marks/casio.svg");
+}
+.client-mark:before {
+  display: block;
+  content: "";
+  background: no-repeat center/contain;
+  width: 74%;
+  aspect-ratio: 317/119;
+}
+.client-mark.jlc:before {
+  background-image: url(/client-marks/jlc.png);
+}
+.client-mark.otobank:before {
+  width: 68%;
+  aspect-ratio: 180/130;
+  background: url(/client-marks/otobank.jpeg) no-repeat 47.86% 14.12%/333.333% auto;
+}

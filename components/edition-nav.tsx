@@ -1,5 +1,6 @@
 "use client"
 import { useEffect, useRef, useState } from "react"
+import { wordmarkFont } from "@/lib/wordmark-font"
 import { navItems } from "@/lib/site"
 function extent() {
   return Math.max(1, document.documentElement.scrollHeight - innerHeight)
@@ -44,7 +45,7 @@ export function EditionNav({ page }: { page: string }) {
       }}
     >
       <div className="inner">
-        <a className="brand" href="/">
+        <a style={wordmarkFont.style} className="brand" href="/">
           <i />
           UNITED STUDIO INC
         </a>

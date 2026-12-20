@@ -92,24 +92,14 @@ export default function CompanyPage() {
         {/* Main site */}
         <section aria-labelledby="site-heading">
           <h2 id="site-heading">MAIN SITE</h2>
-          <ExternalLink href={SITE_URL} showIcon={false}>
+          <ExternalLink className="portal" href={SITE_URL} showIcon={false}>
+            <figure>
+              <img src="/og-image.jpg" alt="" loading="lazy" />
+            </figure>
             <span>
-              United Studio Core / Hub
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M6.5 3.5H3.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9.5" />
-                <path d="M9.5 2.5h4v4" />
-                <path d="M13.5 2.5 7 9" />
-              </svg>
+              <strong>United Studio Core / Hub</strong>
+              <small>{SITE_URL.replace("https://", "")}</small>
             </span>
-            <span>{SITE_URL.replace("https://", "")}</span>
           </ExternalLink>
         </section>
 
@@ -119,24 +109,14 @@ export default function CompanyPage() {
           <ul>
             {relatedServices.map((service) => (
               <li key={service.name}>
-                <ExternalLink href={service.url} showIcon={false}>
-                  <span>
-                    {service.name}
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M6.5 3.5H3.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9.5" />
-                      <path d="M9.5 2.5h4v4" />
-                      <path d="M13.5 2.5 7 9" />
-                    </svg>
+                <ExternalLink className="portal" href={service.url} showIcon={false}>
+                  <figure>
+                    <img src={service.ogp} alt="" loading="lazy" referrerPolicy="no-referrer" />
+                  </figure>
+                  <span style={{ "--glow": service.glow } as React.CSSProperties}>
+                    <strong>{service.name}</strong>
+                    <small>{service.description}</small>
                   </span>
-                  <span>{service.description}</span>
                 </ExternalLink>
               </li>
             ))}

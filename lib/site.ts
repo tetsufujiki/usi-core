@@ -4,7 +4,8 @@ export const SITE_NAME = "United Studio Inc."
 export const SITE_NAME_JA = "ユナイテッドスタジオ株式会社"
 export const SITE_TAGLINE = "United Studio is a creative system."
 export const SITE_TITLE = "ユナイテッドスタジオ株式会社｜音楽制作とレコーディングのクリエイティブカンパニー"
-export const SITE_DESCRIPTION = "ユナイテッドスタジオ株式会社は、東京・板橋を拠点に、レコーディングスタジオ運営、歌ってみた制作、よさこい演舞曲、オリジナル楽曲制作などを手がける音楽制作会社です。各サービスのご案内、作品、予約・相談窓口をご覧いただけます。"
+export const SITE_DESCRIPTION =
+  "ユナイテッドスタジオ株式会社は、東京・板橋を拠点に、レコーディングスタジオ運営、歌ってみた制作、よさこい演舞曲、オリジナル楽曲制作などを手がける音楽制作会社です。各サービスのご案内、作品、予約・相談窓口をご覧いただけます。"
 
 export const externalLinks = {
   utattemita: "https://utattemita.united-studio.com",
@@ -20,7 +21,7 @@ export type NavItem = {
 }
 
 export const navItems: NavItem[] = [
-  { label: "Map", href: "/#map" },
+  { label: "Orb", href: "/#map" },
   { label: "News", href: "/news" },
   { label: "Archive", href: "/archive" },
   { label: "Company", href: "/company" },
@@ -65,7 +66,8 @@ export const gateways: Gateway[] = [
     index: "02",
     title: "音を録る・曲をつくる",
     tagline: "レコーディング・楽曲制作",
-    description: "東京・板橋のUSI新河岸音楽工務所。録音からミックス・マスタリングまで、一人のエンジニアが一貫して担当し、その日の完成まで支えます。",
+    description:
+      "東京・板橋のUSI新河岸音楽工務所。録音からミックス・マスタリングまで、一人のエンジニアが一貫して担当し、その日の完成まで支えます。",
     ctaLabel: "スタジオ・制作環境を見る",
     supportingLink: { label: "制作実績を見る", href: "/archive" },
     href: externalLinks.studio,
