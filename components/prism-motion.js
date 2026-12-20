@@ -380,14 +380,16 @@ export function startPrism() {
     if (!orb.contains(e.target)) select(-1)
   })
   function tickOrb() {
+    // Read once before positioning the eight links, not after each layout change.
+    const width = orb.clientWidth
+    const r = width < 290 ? 426 : 407
     orb.style.setProperty("--axis", -32 + 49 * sin(0.18 * orbit) + "deg")
     orb.style.setProperty("--spin", orbit * 14 + "deg")
     trail.clearRect(0, 0, 1000, 1000)
     // The eight link lenses are the only orbiting bodies. Never rotate the lettering.
     nodes.forEach((el, i) => {
       const b = ((i * 45 - 112.5) * PI) / 180 + orbit * 0.107
-      const r = orb.clientWidth < 290 ? 426 : 407
-      const shift = i === 0 ? Math.max(0, Math.min(84, (435 - orb.clientWidth) * 0.58)) * cos(b) ** 6 : 0
+      const shift = i === 0 ? Math.max(0, Math.min(84, (435 - width) * 0.58)) * cos(b) ** 6 : 0
       const x = 500 + r * cos(b) - shift,
         y = 500 + r * sin(b)
       el.style.left = x / 10 + "%"
@@ -454,11 +456,20 @@ export function startPrism() {
   }
 
   let scheduled = false
+  let covered = false
+  let last = 0,
+    frame = 0
   function reveal() {
     scheduled = false
     const rect = paper.getBoundingClientRect(),
       box = holder.getBoundingClientRect()
     const travel = media.matches ? 1.92 : Math.max(0, 1 + (entrance() - rect.top) / hero.offsetHeight)
+    // The sticky hero still intersects the viewport behind the opaque first poster.
+    const hidden = !media.matches && travel >= 0.75
+    if (hidden !== covered) {
+      covered = hidden
+      if (!covered) wake()
+    }
     const p = clamp(travel)
     const y = media.matches ? 0 : Math.max(0, -journey.getBoundingClientRect().top)
     const vh = innerHeight
@@ -497,11 +508,9 @@ export function startPrism() {
 
   reveal()
 
-  let last = 0,
-    frame = 0
   function step(ms) {
     frame = 0
-    if (!visible || paused || document.hidden) return
+    if (!visible || covered || paused || document.hidden) return
     if (ms - last >= 16) {
       const dt = Math.min(0.08, (ms - last) / 1000)
       last = ms
@@ -511,7 +520,7 @@ export function startPrism() {
         current = colors[tone]
         target(nextColor())
       }
-      if (!locked && sel < 0 && !pressed) {
+      if (!locked && sel < 0 && !pressed && !stage.inert) {
         orbit += dt * 0.7
         tickOrb()
       }
@@ -564,13 +573,13 @@ export function startPrism() {
     const arrival = media.matches ? 1 : ease(0.45, 0, gap / h)
     paper.style.setProperty("--arrival", arrival)
     story.style.visibility = arrival > 0.5 ? "hidden" : "visible"
+    const tops = covers.map((row) => row.getBoundingClientRect().top)
     for (const [i, row] of covers.entries()) {
-      const bounds = row.getBoundingClientRect()
-      const position = media.matches ? 1 : 1 - clamp(bounds.top / h)
+      const position = media.matches ? 1 : 1 - clamp(tops[i] / h)
       const fade =
         i === covers.length - 1 || media.matches
           ? 0
-          : clamp(1 - covers[i + 1].getBoundingClientRect().top / h)
+          : clamp(1 - tops[i + 1] / h)
       row.style.setProperty("--veil", fade * 0.46)
       if (i > 0) {
         row.style.setProperty("--enter", ease(0.03, 0.76, position))

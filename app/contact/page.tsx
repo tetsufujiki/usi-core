@@ -22,11 +22,9 @@ const purposeCards = [
   {
     title: "歌ってみた",
     description: (
-      <>
-        詳しくは<ExternalLink showIcon={false} href={externalLinks.utattemita}>Utattemitaサイト</ExternalLink>へ。
-        <br />
-        ご相談はLINEから。
-      </>
+      <ExternalLink showIcon={false} href={externalLinks.utattemita} className="uta-details">
+        Utattemitaで料金・内容を見る
+      </ExternalLink>
     ),
     action: (
       <ExternalLink showIcon={false} href="https://page.line.me/568repew" className="line-consult">
