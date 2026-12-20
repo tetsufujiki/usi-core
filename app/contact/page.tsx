@@ -1,3 +1,5 @@
+import { SectionJsonLd } from "@/components/json-ld"
+import { shareMetadata } from "@/lib/share-metadata"
 import type { Metadata } from "next"
 import { Edition } from "@/components/edition"
 import { ContactForm } from "@/components/contact-form"
@@ -9,11 +11,11 @@ export const metadata: Metadata = {
   description:
     "ユナイテッドスタジオ株式会社へのお問い合わせ。歌ってみた、よさこい制作、会社・業務のご相談窓口をご案内します。",
   alternates: { canonical: "/contact" },
-  openGraph: {
+  ...shareMetadata({
     title: "Contact | United Studio Inc",
     description: "ユナイテッドスタジオ株式会社へのお問い合わせ。",
     url: "/contact",
-  },
+  }),
 }
 
 const purposeCards = [
@@ -73,6 +75,7 @@ export default function ContactPage() {
           <ContactForm />
         </section>
       </div>
+      <SectionJsonLd type="ContactPage" name="お問い合わせ" path="/contact" />
     </Edition>
   )
 }

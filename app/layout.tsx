@@ -1,3 +1,4 @@
+import { shareMetadata } from "@/lib/share-metadata"
 import { AnalyticsJourney } from "@/components/analytics-journey"
 import type { Metadata, Viewport } from "next"
 import { Zen_Kaku_Gothic_New, Geist_Mono } from "next/font/google"
@@ -26,23 +27,7 @@ export const metadata: Metadata = {
     template: "%s｜United Studio Inc",
   },
   description: SITE_DESCRIPTION,
-  openGraph: {
-    type: "website",
-    url: SITE_URL,
-    siteName: "United Studio Inc",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: [
-      { url: `${SITE_URL}/core-prism-a.jpg`, width: 1200, height: 630, alt: "ユナイテッドスタジオ株式会社" },
-    ],
-    locale: "ja_JP",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: [`${SITE_URL}/core-prism-a.jpg`],
-  },
+  ...shareMetadata({ title: SITE_TITLE, description: SITE_DESCRIPTION, url: SITE_URL }),
   alternates: {
     canonical: SITE_URL,
   },

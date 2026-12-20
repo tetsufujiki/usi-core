@@ -1,3 +1,5 @@
+import { SectionJsonLd } from "@/components/json-ld"
+import { shareMetadata } from "@/lib/share-metadata"
 import type { Metadata } from "next"
 import { Edition } from "@/components/edition"
 import { ExternalLink } from "@/components/external-link"
@@ -8,11 +10,11 @@ export const metadata: Metadata = {
   title: "Company",
   description: "ユナイテッドスタジオ株式会社の会社概要。事業内容、主要サイト、関連サービスをご案内します。",
   alternates: { canonical: "/company" },
-  openGraph: {
+  ...shareMetadata({
     title: "Company | United Studio Inc",
     description: "ユナイテッドスタジオ株式会社の会社概要。",
     url: "/company",
-  },
+  }),
 }
 
 function isCompanyHistory(
@@ -123,6 +125,7 @@ export default function CompanyPage() {
           </ul>
         </section>
       </div>
+      <SectionJsonLd type="AboutPage" name="会社概要" path="/company" />
     </Edition>
   )
 }

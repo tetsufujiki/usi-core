@@ -1,3 +1,4 @@
+import { articleImage } from "@/lib/news/article-image"
 import type { MetadataRoute } from "next"
 import { getNewsList } from "@/lib/news"
 import { SITE_URL } from "@/lib/site"
@@ -28,13 +29,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
     ...news.map((item) => {
-      const imageUrl = item.featuredImage?.publishedSrc ?? item.featuredImage?.src
+      const image = articleImage(item)
       return {
         url: `${SITE_URL}/news/${item.slug}`,
         lastModified: new Date(item.modifiedAt ?? item.date),
         changeFrequency: "monthly" as const,
         priority: 0.6,
-        ...(imageUrl ? { images: [imageUrl.startsWith("http") ? imageUrl : `${SITE_URL}${imageUrl}`] } : {}),
+        ...(image ? { images: [image.url] } : {}),
       }
     }),
   ]

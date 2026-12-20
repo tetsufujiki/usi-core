@@ -1,3 +1,4 @@
+import { articleImage } from "@/lib/news/article-image"
 import { SITE_DESCRIPTION, SITE_NAME, SITE_NAME_JA, SITE_TITLE, SITE_URL } from "@/lib/site"
 import type { NewsItem } from "@/lib/news/types"
 
@@ -62,15 +63,39 @@ export function SiteJsonLd() {
   return <JsonLd data={siteSchema} />
 }
 
+export function SectionJsonLd({ type, name, path }: {
+  type: "AboutPage" | "ContactPage" | "CollectionPage"
+  name: string
+  path: string
+}) {
+  const url = SITE_URL + path
+  return (
+    <>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": type,
+        "@id": url + "#webpage",
+        url,
+        name,
+        inLanguage: "ja",
+        isPartOf: { "@id": websiteId },
+        ...(type === "AboutPage" ? { about: { "@id": organizationId } } : {}),
+      }} />
+      <BreadcrumbJsonLd items={[{ name, path }]} />
+    </>
+  )
+}
+
 export function NewsArticleJsonLd({ item }: { item: NewsItem }) {
   const pageUrl = new URL("/news/" + encodeURIComponent(item.slug), SITE_URL).href
+  const image = articleImage(item)
   return <JsonLd data={{
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "@id": pageUrl + "#article",
     url: pageUrl,
     headline: item.title,
-    ...(item.featuredImage?.publishedSrc ? { image: [item.featuredImage.publishedSrc] } : {}),
+    ...(image ? { image: [image.url] } : {}),
     datePublished: item.date,
     ...(item.modifiedAt ? { dateModified: item.modifiedAt.slice(0, 10) } : {}),
     publisher: { "@id": organizationId },

@@ -129,7 +129,7 @@ export function NewsIndex({
                   <div className="print" />
                   <div className="marking micro">
                     <span>UNITED STUDIO</span>
-                    <span>{date(first)}</span>
+                    <span><time dateTime={first.date}>{date(first)}</time></span>
                   </div>
                   <div className="splash">
                     <b style={{ "--n": label.length } as CSSProperties}>{label}</b>
@@ -157,7 +157,7 @@ export function NewsIndex({
                   </span>
                   <div>
                     <div className="metadata micro">
-                      <time>{date(n)}</time>
+                      <time dateTime={n.date}>{date(n)}</time>
                       <span style={{ "--color": colors[n.category] || "#594eb5" } as CSSProperties}>
                         {n.category.toUpperCase()}
                       </span>
