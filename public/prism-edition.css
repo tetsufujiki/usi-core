@@ -159,8 +159,7 @@ header {
   z-index: 30;
   background: var(--paper);
 }
-header .inner,
-.edition-shell > footer .inner {
+header .inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -175,8 +174,7 @@ header.small .inner {
 main {
   padding-top: var(--mast);
 }
-header nav,
-.edition-shell > footer nav {
+header nav {
   display: flex;
   align-items: center;
   gap: clamp(24px, 3.65vw, 68px);
@@ -187,13 +185,11 @@ header nav,
 header.small nav {
   gap: clamp(20px, 2.55vw, 52px);
 }
-header nav a,
-.edition-shell > footer nav a {
+header nav a {
   position: relative;
   padding: 10px 0;
 }
-header nav a:after,
-.edition-shell > footer nav a:after {
+header nav a:after {
   content: "";
   position: absolute;
   bottom: 5px;
@@ -245,22 +241,6 @@ nav a:is(:hover, [aria-current])::after {
   border-radius: 100%;
   background: currentColor;
   box-shadow: 0 0 6px currentColor;
-}
-.edition-shell > footer {
-  background: #0b0a15;
-  color: #fff;
-  padding: clamp(42px, 5vw, 100px) 0 34px;
-}
-.edition-shell > footer .fine {
-  margin-top: 46px;
-  border-top: 1px solid #ffffff30;
-  padding-top: 26px;
-  color: #cac6d9;
-  gap: 2em;
-  letter-spacing: 0.045em;
-}
-.fine a {
-  margin-left: auto;
 }
 .nextSection {
   position: relative;
@@ -703,6 +683,20 @@ nav a:is(:hover, [aria-current])::after {
   background: white;
   box-shadow: 0 0 8px white;
   margin-right: 9px;
+}
+.catalogue .category {
+  gap: 8px;
+}
+.catalogue .category button {
+  padding: 0 13px;
+  min-height: 36px;
+  border-radius: 20px;
+  border: 1px solid #ebe4ff30;
+  transition: border-color .2s, background .2s;
+}
+.catalogue .category button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  border-color: #ebe4ff78;
+  background: #ebe4ff12;
 }
 .subline {
   margin: 20px 0;
@@ -1704,26 +1698,6 @@ header.small {
   #global a[aria-current]:before {
     content: "● ";
     font-size: 0.8em;
-  }
-  .edition-shell > footer > .inner {
-    flex-wrap: wrap;
-    gap: 18px;
-  }
-  .edition-shell > footer nav {
-    font-size: 12px;
-    gap: 21px;
-  }
-  .edition-shell > footer .fine {
-    margin-top: 20px;
-    gap: 12px;
-    letter-spacing: 0.02em;
-    font-size: 10px;
-  }
-  .fine span:first-child {
-    flex-basis: 100%;
-  }
-  .fine a {
-    margin: 0 auto 0 0;
   }
   .nextSection {
     flex-wrap: wrap;
@@ -2828,20 +2802,6 @@ header:not(.small) .brand i {
 .shelf .client-mark ~ .plus {
   color: #302b46;
   box-shadow: none;
-}
-.edition-shell > footer {
-  background: #e9e7e0;
-  color: #393933;
-}
-.edition-shell > footer .fine {
-  color: #393933;
-  border-color: #39393330;
-}
-.edition-shell > footer a {
-  color: inherit;
-}
-.edition-shell > footer a:hover {
-  color: #10110f;
 }
 .client-mark.tbs:before {
   width: 60%;

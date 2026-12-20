@@ -1,5 +1,5 @@
 import { EditionNav } from "./edition-nav"
-import { navItems } from "@/lib/site"
+import { PrismFooter } from "./prism-footer"
 
 export function Edition({
   page,
@@ -35,26 +35,7 @@ export function Edition({
             <NextSection href="/" label="United Studio" sub="TOP" />
           ))}
       </main>
-      <footer>
-        <div className="inner">
-          <a className="brand" href="/">
-            <i />
-            UNITED STUDIO INC
-          </a>
-          <nav>
-            {navItems.slice(1).map((n) => (
-              <a key={n.href} href={n.href}>
-                {n.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-        <div className="inner fine">
-          <span>United Studio is a creative system.</span>
-          <a href="/privacy">Privacy</a>
-          <span>© {new Date().getFullYear()} United Studio Inc</span>
-        </div>
-      </footer>
+      <PrismFooter />
     </div>
   )
 }

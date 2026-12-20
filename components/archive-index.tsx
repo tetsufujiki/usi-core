@@ -194,7 +194,7 @@ export function ArchiveIndex({ works, initial }: { works: ArchiveItem[]; initial
           <Search placeholder="作品名・アーティスト名" value={q} onChange={(v) => change("q", v)} />
         </div>
         <div className="filters">
-          <div className="category">
+          <div className="category" role="group" aria-label="作品のカテゴリーで絞り込み">
             {Object.entries({ "": "ALL", ...archiveCategoryLabels }).map(([k, v]) => (
               <button key={k} aria-pressed={cat === k} onClick={() => change("category", cat === k ? "" : k)}>
                 {v}
