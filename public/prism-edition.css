@@ -2537,10 +2537,10 @@ header.small {
   margin-bottom: 0;
 }
 .contact .fold {
-  grid-row: 1 / 4;
+  grid-row: 1 / 3;
   overflow: hidden;
-  /* Keep the planes continuous behind the form; fade only in the final margin. */
-  mask-image: linear-gradient(black 28%, #fffb 55%, #fff9 calc(100% - var(--form-tail)), transparent);
+  /* End the animated surface before the business form. */
+  mask-image: linear-gradient(black 45%, #fffb 78%, transparent);
 }
 .contact #business-form {
   margin-bottom: var(--form-tail);
