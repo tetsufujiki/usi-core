@@ -53,7 +53,11 @@
 
 - CONTACTの初期表示はランダムな位置で一度静止し、ページとフォントの準備後（待機上限900ms、続く描画タイミングで解除）に面と光を同時に動かす。速度や移動範囲は維持。
 
+### CONTACT 層別アニメーション（PR #57）
+初期の引っ掛かりを抑えるため、固定形状の左右の縁を別々に移動し、屈折光の位置を逆補正。暖色面は移動と拡縮で表現。待機解除時に2.5%から約1.5秒で通常速度へ。フォーム上端で背景を終える仕様と動きの軽減設定は維持。
+
 ## 変更履歴
+2026-12-21 JST｜[CONTACT ec5b0c1](https://github.com/tetsufujiki/usi-core/tree/ec5b0c1c0d8e27e30e00d9bca670e25b4e0406b7)（PR #57）。Cloudflare 850917ee、955件一致。PC Chromium・スマホ幅WebKitで加速・フォーム境界と主要5ページ確認。実機の体感・実送信は未検証。
 2026-12-21 JST｜[CONTACT 69a90c2](https://github.com/tetsufujiki/usi-core/tree/69a90c2828671fca5a1443836dd74d4f319efcda)（PR #55）。初期描画負荷の軽減を狙い、背景の高さを幅1280で1921→870px、幅390で2140→1032pxに縮小。Cloudflare dfe857db。初回39件差異、再検査955件一致。Chromium・WebKitで5ページ確認。実機の体感・実送信は未検証。
 2026-12-20 JST｜[CONTACT 初期描画 4452e0b](https://github.com/tetsufujiki/usi-core/tree/4452e0b0322b68336d9fa9b865955c26906dd5d4)（PR #53）。読み込み時の引っ掛かりを軽減。Cloudflare d8c3effb 100%、955件一致。PC Chromium・スマホ幅WebKitで動き出しと5ページ確認。実機・実送信は対象外。
 2026-12-20 JST｜[公開実装 9f3be9d](https://github.com/tetsufujiki/usi-core/tree/9f3be9da69324c1ca33d575816724ae787b6131b)（PR #51）。描画負荷とモバイルでの見切れ・案内重複を軽減。Cloudflare 9d1298fa 100%、公開後955件一致。PC Chromium・スマホ幅WebKitで5ページ、TOP復帰・CONTACT導線を確認。実機Safari・実送信は対象外。
