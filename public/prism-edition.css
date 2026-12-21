@@ -2728,8 +2728,37 @@ header.small {
 }
 @media (max-width: 800px) {
   .contact .fold i {
-    clip-path: polygon(-32% 100%, 41% 0, 90% 0, 30% 100%);
+    left: -30%;
+    right: -30%;
+    background: linear-gradient(130deg, #ffffff70 8%, #fff4d7bf 42%, #ffd6afbd 70%, #ffb79599);
+    clip-path: polygon(-20% 100%, 40% 0, 84% 0, 36% 100%);
     animation-name: contact-fan-mobile;
+  }
+  /* Keep the moving planes near the title; the gradient continues to the form. */
+  .contact .fold {
+    --sky: clamp(340px, 102vw, 560px);
+    background: radial-gradient(ellipse 117% 65% at 102% 31%, #72dece, #aadeee 30%, #c8def6 48%, #f5e8db 78%, #faf8f3);
+    mask-image: linear-gradient(black 48%, #fffc 71%, transparent);
+  }
+  .contact .fold :is(i, b) {
+    bottom: auto;
+    height: var(--sky);
+  }
+  .contact .glass-light {
+    background: linear-gradient(130deg, #f9fcff15, #ffffffe0 48%, #b1f9ef47 85%);
+  }
+  .contact .fold i,
+  .contact .glass-light {
+    mask-image: linear-gradient(black 55%, transparent 100%);
+  }
+  .contact .fold::before,
+  .contact .glass-light::before {
+    inset: 0 0 auto;
+    height: var(--sky);
+    opacity: .68;
+  }
+  .contact .glass-light::before {
+    opacity: .58;
   }
 }
 .company .fold i {
