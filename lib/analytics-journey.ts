@@ -9,11 +9,33 @@ export function journeyScript(host: string, site: string, production: boolean): 
     if(owned && u.protocol==='https:' && ['0','1'].indexOf(u.searchParams.get(cookie))>=0){
       d.cookie=cookie+'='+u.searchParams.get(cookie)+'; Domain=united-studio.com; Path=/; Max-Age='+(u.searchParams.get(cookie)==='1'?'86400':'0')+'; Secure; SameSite=Lax';
     }
+    function staffMode(){
+      return /(?:^|;\s*)usi_staff_optout=1(?:;|$)/.test(d.cookie);
+    }
+    if(owned && u.protocol==='https:' && u.hostname===host){
+      var initialStaff=staffMode();
+      if(initialStaff){
+        d.cookie='usi_staff_optout=1; Domain=united-studio.com; Path=/; Max-Age=31536000; Secure; SameSite=Lax';
+        function markStaff(){
+          var badge=d.createElement('span');
+          badge.textContent='計測除外中';
+          badge.style.cssText='position:fixed;bottom:env(safe-area-inset-bottom,0px);left:0;z-index:2147483647;pointer-events:none;background:#232c3b;color:white;font:12px/1.6 sans-serif;padding:1px 6px';
+          d.body.appendChild(badge);
+        }
+        if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',markStaff,{once:true});
+        else markStaff();
+      }
+      function refreshMode(){
+        if(initialStaff!==staffMode())w.location.reload();
+      }
+      if(w.addEventListener)w.addEventListener('pageshow',refreshMode);
+      if(w.addEventListener)w.addEventListener('focus',refreshMode);
+    }
     function allowed(){
       try{
         var current=new URL(w.location.href);
         return ${JSON.stringify(production)} && current.hostname===host && current.protocol==='https:' &&
-          current.searchParams.get(cookie)!=='1' && !/(?:^|;\s*)usi_analytics_test=1(?:;|$)/.test(d.cookie) &&
+          !staffMode() && current.searchParams.get(cookie)!=='1' && !/(?:^|;\s*)usi_analytics_test=1(?:;|$)/.test(d.cookie) &&
           !/^\/(admin|auth)(?:\/|$)/.test(current.pathname) &&
           ![...current.searchParams.keys(),...new URLSearchParams(current.hash.slice(1)).keys()].some(function(k){return /^(token_hash|access_token|refresh_token|code|state|token|id_token)$/i.test(k);});
       }catch(e){return false;}

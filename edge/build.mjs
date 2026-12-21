@@ -43,6 +43,11 @@ assert.equal(count,news.length)
 for(const name of Object.keys(hashes).filter(n=>n.endsWith('.html'))){
  const h=read(out+'/'+name,'utf8')
  assert(!/\/_next\/image\?|blob\.vercel-storage\.com|cms\.united-studio\.com\/wp-content\/uploads/.test(h),name)
+ if(name==='staff-analytics.html'){
+   assert.deepEqual(h.match(/<script[^>]*>/gi),['<script defer src="/staff-analytics.js">'])
+   assert(!/googletagmanager|google-analytics|G-PPENCNYR54|GTM-/i.test(h+read(out+'/staff-analytics.js','utf8')))
+   continue
+ }
  if(!name.includes('404')&&!name.includes('_not-found'))assert(h.replaceAll('\\u0026','&').includes('return '+(stage==='production')+' && current.hostname===host'),name)
 }
 assert(Object.keys(hashes).some(n=>n.endsWith('.js')&&read(out+'/'+n,'utf8').includes(key)))
