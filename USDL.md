@@ -44,7 +44,7 @@
 - [CONTACT・COMPANY](components/edition.tsx)：左右移動・幅・扇の開始位置を読み込み時に変える。CONTACTは各片道12・21・17秒、屈折する光の両側は同期。COMPANYは左右反転し14・25・20秒、左端まで面を延ばし反射なし。文章・フォーム・計測処理は維持。
 
 ## 正式採用・公開確認済み｜CONTACT 77
-- [CONTACT](app/contact/page.tsx) の案内と入力をひと続きにするため、[プリズム](public/prism-edition.css) は送信ボタンまで継続し、その下の余白で紙色へ。光の屈折は上部に残し、入力欄は白。動きの軽減設定では静止。
+- [CONTACT](app/contact/page.tsx) の[プリズム](public/prism-edition.css)はPR #55からHERO・用途選択の2段のみ。フォーム上端で紙色に溶け込み、入力欄は白。動きの軽減設定では静止。
 - 歌ってみたは詳細を説明文のUtattemitaリンク、相談を緑の光点付きLINEリンクに分ける。PCはLINE・Yosakoi・BUSINESS FORMの文字位置を揃え、スマホは縦並び。認証・配送処理は変更しない。
 
 ## 正式採用・公開確認済み｜TOP NEWS・CONTACT（PR #51）
@@ -54,6 +54,7 @@
 - CONTACTの初期表示はランダムな位置で一度静止し、ページとフォントの準備後（待機上限900ms、続く描画タイミングで解除）に面と光を同時に動かす。速度や移動範囲は維持。
 
 ## 変更履歴
+2026-12-21 JST｜[CONTACT 69a90c2](https://github.com/tetsufujiki/usi-core/tree/69a90c2828671fca5a1443836dd74d4f319efcda)（PR #55）。初期描画負荷の軽減を狙い、背景の高さを幅1280で1921→870px、幅390で2140→1032pxに縮小。Cloudflare dfe857db。初回39件差異、再検査955件一致。Chromium・WebKitで5ページ確認。実機の体感・実送信は未検証。
 2026-12-20 JST｜[CONTACT 初期描画 4452e0b](https://github.com/tetsufujiki/usi-core/tree/4452e0b0322b68336d9fa9b865955c26906dd5d4)（PR #53）。読み込み時の引っ掛かりを軽減。Cloudflare d8c3effb 100%、955件一致。PC Chromium・スマホ幅WebKitで動き出しと5ページ確認。実機・実送信は対象外。
 2026-12-20 JST｜[公開実装 9f3be9d](https://github.com/tetsufujiki/usi-core/tree/9f3be9da69324c1ca33d575816724ae787b6131b)（PR #51）。描画負荷とモバイルでの見切れ・案内重複を軽減。Cloudflare 9d1298fa 100%、公開後955件一致。PC Chromium・スマホ幅WebKitで5ページ、TOP復帰・CONTACT導線を確認。実機Safari・実送信は対象外。
 2026-12-20 JST｜[CONTACT 77 公開実装 4d102dd](https://github.com/tetsufujiki/usi-core/tree/4d102dd295521963ba489d6732d54fa0923b116e)（PR #48）。Cloudflare c7119e1a 100%。公開後955件一致。PC Chromium・スマホ幅WebKitで5ページ、3つのリンクの配置、歌ってみたの2つのリンク先、白い入力欄と送信ボタン下までの背景を確認。実機Safari、実認証・送信試験は対象外。
