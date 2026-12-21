@@ -28,8 +28,8 @@ export function journeyScript(host: string, site: string, production: boolean): 
       function refreshMode(){
         if(initialStaff!==staffMode())w.location.reload();
       }
-      w.addEventListener('pageshow',refreshMode);
-      w.addEventListener('focus',refreshMode);
+      if(w.addEventListener)w.addEventListener('pageshow',refreshMode);
+      if(w.addEventListener)w.addEventListener('focus',refreshMode);
     }
     function allowed(){
       try{
