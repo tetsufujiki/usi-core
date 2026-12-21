@@ -4771,7 +4771,10 @@ body:where(:has(#journey)).font-sans .site-header.finale .header-logo-dot,
   #resolve::before {
     inset: 41svh auto auto 57%;
     width: min(105vw, 66svh);
-    height: max(160vw, 190svh);
+    /* Reach the farthest corner from (57%, 41svh), even when links wrap.
+       Double the radius for both ends, plus 4px clearance on each side. */
+    height: calc(114vw + max(82svh, 200% - 82svh) + 8px);
+    height: calc(hypot(114vw, max(82svh, 200% - 82svh)) + 8px);
     rotate: 18deg;
   }
 }
