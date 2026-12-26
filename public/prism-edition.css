@@ -2546,14 +2546,14 @@ header.small {
   margin-bottom: var(--form-tail);
 }
 .edition-shell.contact {
-  --paper: #f8f7f3;
+  --paper: #fff;
   --ink: #192533;
   --rule: #23384c38;
   --dim: #505e69;
   background: var(--paper);
 }
 .contact header:is(.small, .open) {
-  background: #f8f7f3f2;
+  background: #fffffff2;
 }
 .contact .fold {
   background:
@@ -2647,7 +2647,7 @@ header.small {
   text-decoration-color: #45637c80;
 }
 .contact #business-form form :is(input, textarea) {
-  background: #fff;
+  background: #f8f9fa;
   color: var(--ink);
   border-color: #78828b;
   padding-inline: 16px;
@@ -2768,6 +2768,54 @@ header.small {
 
 /* Only the glass edges move apart. Stretching the whole layer would
    pull its refracted light out of alignment with the background. */
+.edition-shell.contact .fold {
+  color: #079eac;
+  background: white;
+  mask-image: linear-gradient(transparent, black 19% 53%, transparent 89%);
+}
+.edition-shell.contact .fold::before { display: none; }
+.edition-shell.contact .fold::after {
+  all: unset;
+  content: ""; display: block; position: absolute; inset: 0;
+  background: linear-gradient(90deg, #ffffff99, transparent 64%);
+  pointer-events: none;
+}
+@media (max-width: 800px) {
+  .edition-shell.contact .fold::after {
+    background: linear-gradient(90deg, #ffffffa8, transparent 85%);
+  }
+}
+.contact .fold svg {
+  position: absolute; width: 124%; height: 100%; left: -12%; top: 0;
+  color: inherit; stroke-width: 1.15; stroke-opacity: .72;
+}
+@media (max-width: 800px) {
+  .contact .fold svg { height: min(100%, 170vw); width: 160%; left: -30%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .edition-shell.contact .fold {
+    animation: resonance-color 48s linear calc(48s * var(--spread-phase, 0)) infinite;
+  }
+  .edition-shell.contact .fold[data-warming] { animation-play-state: paused; }
+  .contact .fold svg {
+    animation: resonance 9s ease-in-out calc(9s * var(--fan-phase, 0)) infinite alternate;
+  }
+  .contact .fold svg:nth-of-type(2) { animation-duration: 13s; animation-direction: alternate-reverse; }
+  .contact .fold svg:nth-of-type(3) { animation-duration: 7s; animation-delay: calc(7s * var(--ray-phase, 0)); }
+  .contact .fold[data-warming] svg { animation-play-state: paused; }
+}
+@keyframes resonance-color {
+  0%, 100% { color: #079eac; }
+  17% { color: #4383cf; }
+  34% { color: #9065bf; }
+  50% { color: #da6186; }
+  67% { color: #ed862f; }
+  83% { color: #56ab79; }
+}
+@keyframes resonance {
+  from { transform: translate3d(-9%, -5%, 0) scaleY(.76); }
+  to { transform: translate3d(9%, 4%, 0) scaleY(1.32); }
+}
 @property --fold-offset {
   syntax: "<percentage>";
   inherits: false;

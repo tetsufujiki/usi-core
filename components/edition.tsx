@@ -53,8 +53,21 @@ export function Edition({
           <section className="intro">
             <div className="fold" aria-hidden="true" suppressHydrationWarning={movingFold}>
               {movingFold && <script dangerouslySetInnerHTML={{ __html: foldPhase }} />}
-              <i />
-              <b>{page === "contact" && <span className="glass-edge"><span className="glass-light" /></span>}</b>
+              {page === "contact" ? (
+                [0, 1, 2].map(k => (
+                  <svg key={k} viewBox="0 0 1200 700" preserveAspectRatio="none" fill="none">
+                    {Array.from({length: 9}, (_, n) => {
+                      const t = (n - 4) * 6
+                      return <path key={n} opacity={1 - Math.abs(t) / 30} vectorEffect="non-scaling-stroke" stroke="currentColor"
+                        d={k === 0
+                          ? `M0 ${380+t*5} C380 ${680-t*12} 720 ${-170+t*17} 1200 ${320-t*6}`
+                          : k === 1
+                          ? `M0 ${205+t*4} C460 ${40-t*10} 700 ${730+t*15} 1200 ${260-t*9}`
+                          : `M0 ${520-t*6} C450 ${240+t*13} 720 ${610-t*11} 1200 ${125+t*5}`} />
+                    })}
+                  </svg>
+                ))
+              ) : <><i /><b /></>}
             </div>
             <div className="inner">
               <h1>{page.toUpperCase()}</h1>
