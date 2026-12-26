@@ -732,32 +732,133 @@ body { background: var(--background); color: var(--foreground); font-family: var
   .front[href="/news/usi-reserve"] .splash { left: 5%; bottom: 5%; }
   .front[href="/news/usi-reserve"] .splash span { font-size: 15px; line-height: 1.5; }
 }
-.reserve-story h2 { color: inherit; text-wrap: balance; }
-.reserve-story .reserve-notices {
-  list-style: none;
-  padding: 0;
-  margin-block: 2em;
+.articleBody .reserve-story h2 {
+  color: inherit;
+  text-wrap: balance;
+  line-height: 1.45;
+  margin-block: 2.8em .85em;
 }
-.reserve-story .reserve-notices li {
-  display: grid;
-  grid-template-columns: 54% 1fr;
-  align-items: center;
-  gap: 5%;
-  margin: 0;
-  padding-block: 1em;
-  border-top: 1px solid #23365030;
-  font-size: .9em;
-  line-height: 1.65;
-}
-.reserve-notices li:last-child { border-bottom: 1px solid #23365030; }
-.reserve-story .reserve-notices img { width: 100%; margin: 0; border-radius: 0; }
+:is(.reserve-story, .solar-letter) p { white-space: pre-line; line-height: 1.9; }
+.reserve-story h2 + p { margin-top: 0; }
+:is(.reserve-story, .solar-letter) p + p { margin-top: 1.35em; }
+.reserve-story p:has(> strong) + p { margin-top: .45em; }
 @media (max-width: 640px) {
-  .reserve-story .reserve-notices li { grid-template-columns: 1fr; gap: .75em; }
+  :is(.reserve-story, .solar-letter) p { white-space: normal; text-wrap: balance; line-height: 1.85; }
+  .reserve-story h2:first-of-type + p { white-space: pre-line; }
+  .articleBody .reserve-story h2 { font-size: 1.28em; margin-top: 2.5em; }
 }
+.reserve-story p:has(> strong) { margin-top: 2.4em; }
+.reserve-story .reserve-notice { margin-block: 2.15em 1.65em; }
+.reserve-story .reserve-notice + p { margin-top: 0; }
+.reserve-story .reserve-notice img { width: 100%; margin: 0; border-radius: 0; }
 .reserve-story nav { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-top: 3rem; }
 .reserve-story nav a { color: inherit; font-size: .9em; border-bottom: 1px solid; }
 .reserve-story nav a:first-child { background: #203054; color: white; padding: .7em 1.6em; }
 .reserve-story nav a:hover { opacity: .8; }
+
+.solar-story { --wine: #602338; --hairline: #91583765; }
+.solar-story .articleHead { grid-template-columns: 37% 59%; gap: 4%; }
+.solar-story .articleHead h1 { letter-spacing: .055em; color: var(--wine); }
+.solar-story .articleHead img { aspect-ratio: 4/3; max-height: none; }
+.solar-story .articleHead figure::after { display: none; }
+.solar-story .articleHead .metadata { margin-bottom: clamp(24px, 3vw, 60px); }
+.solar-sub { display: block; font-size: max(14px, .46em); margin-top: 1.65em; line-height: 1.95; letter-spacing: .095em; font-weight: 500; }
+.solar-story .articleBody { border-color: var(--hairline); }
+.solar-letter p:first-child { white-space: pre-line; }
+.solar-letter p.turn::before {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  border-top: 1px solid var(--hairline);
+  margin-bottom: 2.4em;
+}
+.solar-letter p.turn { color: var(--wine); font-weight: 600; letter-spacing: .065em; }
+.solar-letter p:is(.section,.turn) { margin-top: 3em; }
+.solar-letter p:is(.signature,.pledge) { white-space: pre-line; }
+.solar-letter .verse span { display: block; white-space: normal; text-wrap: balance; }
+.solar-letter .verse span + span { margin-top: .25em; }
+.solar-letter p.pledge {
+  color: var(--wine);
+  font-size: 1.48em;
+  margin-block: 2.6em 1.8em;
+  line-height: 1.7;
+  letter-spacing: .13em;
+}
+.solar-letter p.motto {
+  margin-top: 4.5em;
+  padding-top: 2em;
+  border-top: 1px solid var(--hairline);
+  font-size: .88em;
+  color: var(--wine);
+  letter-spacing: .09em;
+}
+.solar-letter p.signature {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  margin-top: 2em;
+  text-align: right;
+  font-size: clamp(13px, 3.6vw, .94em);
+  letter-spacing: .06em;
+}
+.solar-letter .solar-seal { width: clamp(64px, 22vw, 112px); flex: none; }
+.solar-letter .solar-seal img { width: 100%; aspect-ratio: 4/3; margin: 0; border-radius: 0; }
+@media (max-width: 640px) {
+  .solar-story .articleHead h1 { font-size: 7.1vw; }
+  .solar-story .articleHead { gap: 2rem; margin-bottom: 2.75rem; }
+  .solar-story .articleHead figure { margin-inline: calc(50% - 50vw); }
+  .solar-letter p.pledge { font-size: 1.35em; }
+}
+#signals #picture a[href="/news/20th-anniversary"] > span,
+.front[href="/news/20th-anniversary"] { background: #410e22; }
+#signals #picture a[href="/news/20th-anniversary"] img {
+  background: #410e22;
+  object-fit: contain;
+  object-position: center;
+  transform-origin: center;
+}
+#signals #picture a[href="/news/20th-anniversary"] .poster { background: none; }
+#signals #picture a[href="/news/20th-anniversary"] :is(.slate,.title-mask),
+.front[href="/news/20th-anniversary"] :is(.splash b,.marking,.print) { display: none; }
+#signals #picture a[href="/news/20th-anniversary"] h3,
+#signals .news-layout li article a[href="/news/usi-reserve"] .cover-type h3 {
+  font-size: clamp(16px,1.6vw,28px);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+#signals a[href="/news/20th-anniversary"] .phrase { display: inline; white-space: normal; }
+#signals .news-layout li:nth-child(2) article > a[href="/news/usi-reserve"] > span img {
+  object-position: left center;
+  transform: none;
+  max-height: 155vw;
+  margin: auto;
+  inset: 0;
+}
+#signals a[href="/news/usi-reserve"] .cover-type { top: 18%; width: 88%; }
+#signals a[href="/news/usi-reserve"] .prism-ink { background: linear-gradient(#140c39af, transparent 50%); }
+#signals a[href="/news/usi-reserve"] .prism-ink::before { display: none; }
+#signals .news-layout li:nth-child(2) article > a[href="/news/usi-reserve"] > span {
+  transform: none;
+  background: linear-gradient(#221273, #0098b6);
+}
+#signals .news-layout li:nth-child(2) article > a[href="/news/usi-reserve"] > span img {
+  position: absolute;
+  object-fit: cover;
+  opacity: 1;
+  filter: none;
+  transform-origin: left center;
+}
+@media (max-aspect-ratio: 2/3) {
+  #signals a[href="/news/usi-reserve"] > span img { mask-image: linear-gradient(transparent, black 18% 82%, transparent); }
+}
+.front[href="/news/20th-anniversary"] img { object-fit: contain; object-position: left center; }
+.front[href="/news/20th-anniversary"] .splash { left: 58%; }
+@media (max-width: 960px) {
+  .front[href="/news/20th-anniversary"] img { object-position: center top; height: 74%; }
+  .front[href="/news/20th-anniversary"] .splash { inset: auto 5% 5%; }
+  .front[href="/news/20th-anniversary"] .splash span { font-size: 15px; line-height: 1.5; }
+}
 @media (max-width: 600px) {
   .reserve-story nav a:first-child { width: 100%; text-align: center; }
 }

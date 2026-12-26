@@ -88,5 +88,29 @@
         ]
       }
     }
+  },
+  "20th-anniversary": {
+    "cover": {
+      "src": "/news-media/authored/20th-anniversary/cover-f57f37151360a13288d21c42.jpg",
+      "alt": "ユナイテッドスタジオ株式会社 設立20周年 2006–2026",
+      "width": 1200,
+      "height": 900,
+      "r2": {
+        "key": "news/20th-anniversary/cover-b99b02658dc6d67ebe43698c-1600.webp",
+        "width": 1600,
+        "height": 1200,
+        "staticFallback": true,
+        "variants": [
+          {
+            "key": "news/20th-anniversary/cover-514f0c8ff7fbd1a5177b3200-240.webp",
+            "width": 240
+          },
+          {
+            "key": "news/20th-anniversary/cover-647babd151a2a80de32377ae-768.webp",
+            "width": 768
+          }
+        ]
+      }
+    }
   }
 }

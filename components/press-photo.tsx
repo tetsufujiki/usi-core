@@ -7,6 +7,7 @@ export type Story = Pick<
 >
 export const headlines: Record<string, string[]> = {
   "usi-reserve": ["USI RESERVE"],
+  "20th-anniversary": ["20th Anniversary"],
   "kokushimusou-akatsuki-budokan": ["AKATSUKI"],
   ウェブサイトを全面リニューアルしました: ["WEB SITE", "RENEWAL"],
   "korg-sv-2s-88": ["KORG", "SV-2S 88"],
