@@ -810,7 +810,13 @@ body { background: var(--background); color: var(--foreground); font-family: var
   .solar-story .articleHead figure { margin-inline: calc(50% - 50vw); }
   .solar-letter p.pledge { font-size: 1.35em; }
 }
-.front[href="/news/20th-anniversary"] { background: #410e22; }
+.front[href="/news/20th-anniversary"] {
+  background:
+    linear-gradient(119deg, transparent 68%, #ffd09525 68%, transparent 82%),
+    linear-gradient(139deg, transparent 84%, #ff974323 84%, transparent),
+    radial-gradient(ellipse 44% 115% at 49% 100%, #ffe59e, #ea5918 34%, transparent 72%),
+    linear-gradient(143deg, #340e22 16%, #fc8418 33%, #a02523 52%, #410e22 78%);
+}
 #signals #picture a[href="/news/20th-anniversary"] > span {
   display: grid;
   place-items: center;
@@ -871,11 +877,26 @@ body { background: var(--background); color: var(--foreground); font-family: var
 @media (max-aspect-ratio: 2/3) {
   #signals a[href="/news/usi-reserve"] > span img { mask-image: linear-gradient(transparent, black 18% 82%, transparent); }
 }
-.front[href="/news/20th-anniversary"] img { object-fit: contain; object-position: left center; }
-.front[href="/news/20th-anniversary"] .splash { left: 58%; }
+.front[href="/news/20th-anniversary"] img {
+  width: 54%; object-fit: fill;
+  mask-image: linear-gradient(90deg, black 85%, transparent);
+}
+.front[href="/news/20th-anniversary"] {
+  aspect-ratio: 2.47; max-height: none; min-height: 0;
+}
+.front[href="/news/20th-anniversary"] .splash {
+  inset: 0 3% 0 56%; align-content: center; justify-items: center; text-align: center;
+}
+.front[href="/news/20th-anniversary"] .splash span:first-of-type {
+  font-size: clamp(24px, 3vw, 55px); letter-spacing: .075em; font-weight: 500;
+}
+.front[href="/news/20th-anniversary"] .splash span:last-child {
+  font-size: clamp(13px, 1.1vw, 19px); white-space: pre-line; font-weight: 500;
+}
 @media (max-width: 960px) {
-  .front[href="/news/20th-anniversary"] img { object-position: center top; height: 74%; }
-  .front[href="/news/20th-anniversary"] .splash { inset: auto 5% 5%; }
+  .front[href="/news/20th-anniversary"] { aspect-ratio: auto; height: calc(66vw + 150px); background: linear-gradient(155deg,#fba42c,#8c211d 64%,#390e22); }
+  .front[href="/news/20th-anniversary"] img { width: 100%; height: auto; aspect-ratio: 4/3; mask-image: linear-gradient(black 84%, transparent); }
+  .front[href="/news/20th-anniversary"] .splash { inset: auto 3% 0; height: 155px; gap: 10px; }
   .front[href="/news/20th-anniversary"] .splash span { font-size: 15px; line-height: 1.5; }
 }
 @media (max-width: 600px) {

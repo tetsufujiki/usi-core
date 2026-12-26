@@ -133,7 +133,9 @@ export function NewsIndex({
                   </div>
                   <div className="splash">
                     <b style={{ "--n": label.length } as CSSProperties}>{label}</b>
-                    <span>{first.title}</span>
+                    {first.href === "/news/20th-anniversary"
+                      ? first.title.split("｜").map(part => <span key={part}>{part}</span>)
+                      : <span>{first.title}</span>}
                   </div>
                 </a>
                 <div className="legend micro">
