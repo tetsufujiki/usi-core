@@ -4619,7 +4619,7 @@ body:where(:has(#journey)).font-sans .site-header.finale::before {
 }
 
 #heart img {
-  filter: url(#orb-white) drop-shadow(0 2px 5px rgb(12 4 33 / 42%));
+  filter: drop-shadow(0 2px 5px rgb(12 4 33 / 42%));
 }
 
 /* Closing spread: the footer stock, catching the last light from the sleeves. */
