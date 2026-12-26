@@ -279,7 +279,7 @@ export function startPrism() {
   draw()
   const nav = $("header nav"),
     toggle = $("header button")
-  const mark = "/usi-mark.png"
+  const mark = $("#heart img").getAttribute("src")
   const orb = $("#instrument"),
     nodes = all(".starlink"),
     names = nodes.map((n) => n.querySelector("strong").textContent)

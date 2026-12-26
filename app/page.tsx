@@ -16,7 +16,7 @@ export default async function HomePage() {
   const works = getFeaturedWorks(4)
   return (
     <>
-      <link rel="stylesheet" href="/prism-home.css" precedence="prism" />
+      <link rel="stylesheet" href="/prism-home.css?v=orb-alpha" precedence="prism" />
       <SiteHeader />
       <main id="main-content" className="home-shell flex flex-col">
         <SiteJsonLd />
@@ -49,18 +49,8 @@ export default async function HomePage() {
                     <nav id="instrument" aria-label="Creative Core — 8つの入口">
                       <div className="dial" />
                       <div className="dial inner" />
-                      <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
-                        <defs>
-                          <filter id="orb-white" colorInterpolationFilters="sRGB">
-                            <feColorMatrix
-                              type="matrix"
-                              values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.04 0 0 0 -.04"
-                            />
-                          </filter>
-                        </defs>
-                      </svg>
                       <a id="heart" aria-live="polite">
-                        <img src="/usi-mark.png" alt="USI" />
+                        <img src="/usi-orb-white.png" alt="USI" />
                         <span>CREATIVE CORE</span>
                       </a>
                       <canvas width="1000" height="1000" id="tails" aria-hidden="true" />
