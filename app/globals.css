@@ -810,13 +810,32 @@ body { background: var(--background); color: var(--foreground); font-family: var
   .solar-story .articleHead figure { margin-inline: calc(50% - 50vw); }
   .solar-letter p.pledge { font-size: 1.35em; }
 }
-#signals #picture a[href="/news/20th-anniversary"] > span,
 .front[href="/news/20th-anniversary"] { background: #410e22; }
+#signals #picture a[href="/news/20th-anniversary"] > span {
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(165deg, #240b20 2%, transparent 43%),
+    linear-gradient(350deg, #461020 1%, transparent 33%),
+    linear-gradient(118deg, #410e22 18%, #aa2725 53%, #ff952c 73%, #ffe4a2 86%);
+}
 #signals #picture a[href="/news/20th-anniversary"] img {
-  background: #410e22;
-  object-fit: contain;
+  background: none;
+  object-fit: cover;
+  max-width: 148svh;
+  max-height: 96vw;
   object-position: center;
   transform-origin: center;
+}
+@media (max-aspect-ratio: 25/24) {
+  #signals #picture a[href="/news/20th-anniversary"] img {
+    mask-image: linear-gradient(transparent, black 17% 83%, transparent);
+  }
+}
+@media (min-aspect-ratio: 148/100) {
+  #signals #picture a[href="/news/20th-anniversary"] img {
+    mask-image: linear-gradient(90deg, transparent, black 15% 86%, transparent);
+  }
 }
 #signals #picture a[href="/news/20th-anniversary"] .poster { background: none; }
 #signals #picture a[href="/news/20th-anniversary"] :is(.slate,.title-mask),
