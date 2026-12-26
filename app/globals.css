@@ -695,6 +695,72 @@ body { background: var(--background); color: var(--foreground); font-family: var
 
 /* ---------- News detail ---------- */
 .news-content { display: flow-root; overflow-wrap: anywhere; }
+
+/* PRISM cover contains its own wordmark. Keep the live headline clear of it. */
+#signals a[href="/news/usi-reserve"] img,
+.front[href="/news/usi-reserve"] img,
+.headline[href="/news/usi-reserve"] .thumb img {
+  object-position: left center;
+}
+#signals #picture a[href="/news/usi-reserve"] img {
+  transform-origin: left center;
+  max-height: 152vw;
+  margin-block: auto;
+  position: absolute;
+  inset: 0;
+}
+#signals #picture a[href="/news/usi-reserve"] > span { background: linear-gradient(#271077, #2167ad 65%, #0098b6); }
+@media (max-aspect-ratio: 2/3) {
+  #signals #picture a[href="/news/usi-reserve"] img {
+    mask-image: linear-gradient(transparent, black 18% 82%, transparent);
+  }
+}
+#signals #picture a[href="/news/usi-reserve"] .cast { margin-top: 1.2rem; }
+#signals a[href="/news/usi-reserve"] :is(.title-mask,.cover-type b),
+.front[href="/news/usi-reserve"] .splash b { display: none; }
+#signals a[href="/news/usi-reserve"] .phrase { display: inline; white-space: normal; }
+#signals #picture a[href="/news/usi-reserve"] h3 {
+  font-size: clamp(16px, 1.8vw, 32px);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.front[href="/news/usi-reserve"] .splash {
+  left: 48%;
+  right: 4%;
+}
+@media (max-width: 767px) {
+  .front[href="/news/usi-reserve"] .splash { left: 5%; bottom: 5%; }
+  .front[href="/news/usi-reserve"] .splash span { font-size: 15px; line-height: 1.5; }
+}
+.reserve-story h2 { color: inherit; text-wrap: balance; }
+.reserve-story .reserve-notices {
+  list-style: none;
+  padding: 0;
+  margin-block: 2em;
+}
+.reserve-story .reserve-notices li {
+  display: grid;
+  grid-template-columns: 54% 1fr;
+  align-items: center;
+  gap: 5%;
+  margin: 0;
+  padding-block: 1em;
+  border-top: 1px solid #23365030;
+  font-size: .9em;
+  line-height: 1.65;
+}
+.reserve-notices li:last-child { border-bottom: 1px solid #23365030; }
+.reserve-story .reserve-notices img { width: 100%; margin: 0; border-radius: 0; }
+@media (max-width: 640px) {
+  .reserve-story .reserve-notices li { grid-template-columns: 1fr; gap: .75em; }
+}
+.reserve-story nav { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-top: 3rem; }
+.reserve-story nav a { color: inherit; font-size: .9em; border-bottom: 1px solid; }
+.reserve-story nav a:first-child { background: #203054; color: white; padding: .7em 1.6em; }
+.reserve-story nav a:hover { opacity: .8; }
+@media (max-width: 600px) {
+  .reserve-story nav a:first-child { width: 100%; text-align: center; }
+}
 .news-content > * + * { margin-top: 1.25rem; }
 .news-content h2,
 .news-content h3,

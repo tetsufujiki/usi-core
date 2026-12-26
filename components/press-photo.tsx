@@ -6,6 +6,7 @@ export type Story = Pick<
   "href" | "slug" | "category" | "title" | "date" | "featuredImage" | "external"
 >
 export const headlines: Record<string, string[]> = {
+  "usi-reserve": ["USI RESERVE"],
   "kokushimusou-akatsuki-budokan": ["AKATSUKI"],
   ウェブサイトを全面リニューアルしました: ["WEB SITE", "RENEWAL"],
   "korg-sv-2s-88": ["KORG", "SV-2S 88"],

@@ -1,1 +1,92 @@
-{}
+{
+  "usi-reserve": {
+    "cover": {
+      "src": "/news-media/authored/usi-reserve/cover-acae5f06da4135c9cdffa399.jpg",
+      "alt": "USI RESERVE｜音楽に集中できる、その前と、その後まで。",
+      "width": 1200,
+      "height": 900,
+      "r2": {
+        "key": "news/usi-reserve/cover-b01b9276fca26c2de99906e2-1440.webp",
+        "width": 1440,
+        "height": 1080,
+        "staticFallback": true,
+        "variants": [
+          {
+            "key": "news/usi-reserve/cover-b3bb4027c75ddfb5fa11d6b5-240.webp",
+            "width": 240
+          },
+          {
+            "key": "news/usi-reserve/cover-a64ff2b0635b107e6ccab36c-768.webp",
+            "width": 768
+          }
+        ]
+      }
+    },
+    "body-1": {
+      "src": "/news-media/authored/usi-reserve/body-1-49b93864fe473c0c7065c619.webp",
+      "alt": "RESERVED",
+      "width": 1200,
+      "height": 400,
+      "r2": {
+        "key": "news/usi-reserve/body-1-1ffb9a3233f3c9cb5350264b-1200.webp",
+        "width": 1200,
+        "height": 400,
+        "staticFallback": true,
+        "variants": [
+          {
+            "key": "news/usi-reserve/body-1-a462a1ab3fbd4f1ed9f9224b-480.webp",
+            "width": 480
+          },
+          {
+            "key": "news/usi-reserve/body-1-240ea39b0250fc1599bb73be-768.webp",
+            "width": 768
+          }
+        ]
+      }
+    },
+    "body-2": {
+      "src": "/news-media/authored/usi-reserve/body-2-ae55bb04fbb29f0d8ebbd546.webp",
+      "alt": "TOMORROW",
+      "width": 1200,
+      "height": 400,
+      "r2": {
+        "key": "news/usi-reserve/body-2-ee25730896ff797fbb3f6d46-1200.webp",
+        "width": 1200,
+        "height": 400,
+        "staticFallback": true,
+        "variants": [
+          {
+            "key": "news/usi-reserve/body-2-27669339973e52e4739bcd57-480.webp",
+            "width": 480
+          },
+          {
+            "key": "news/usi-reserve/body-2-75bd2fc883078383dc2194e4-768.webp",
+            "width": 768
+          }
+        ]
+      }
+    },
+    "body-3": {
+      "src": "/news-media/authored/usi-reserve/body-3-b770d25521c008ec8665c6c4.webp",
+      "alt": "READY",
+      "width": 1200,
+      "height": 400,
+      "r2": {
+        "key": "news/usi-reserve/body-3-510a0a41b266f7fa785c7031-1200.webp",
+        "width": 1200,
+        "height": 400,
+        "staticFallback": true,
+        "variants": [
+          {
+            "key": "news/usi-reserve/body-3-85619557884a6455b7d9f525-480.webp",
+            "width": 480
+          },
+          {
+            "key": "news/usi-reserve/body-3-17d370cc1e4bc09d3a0c5d0f-768.webp",
+            "width": 768
+          }
+        ]
+      }
+    }
+  }
+}
