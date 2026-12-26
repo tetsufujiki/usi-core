@@ -95,6 +95,7 @@ export function NewsArticleJsonLd({ item }: { item: NewsItem }) {
     "@id": pageUrl + "#article",
     url: pageUrl,
     headline: item.title,
+    ...(item.slug === "20th-anniversary" ? { author: { "@type": "Person", name: "藤木 哲", jobTitle: "代表取締役" } } : {}),
     ...(image ? { image: [image.url] } : {}),
     datePublished: item.date,
     ...(item.modifiedAt ? { dateModified: item.modifiedAt.slice(0, 10) } : {}),
