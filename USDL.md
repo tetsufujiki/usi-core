@@ -59,6 +59,11 @@
 ### CONTACT モバイル（PR #59）
 幅800px以下は光の面を上部 clamp(340px, 102vw, 560px) に集め、ミント・アクア・ベージュの連続したグラデーションをフォーム直前まで残す。屈折光のマスクは移動枠でなく光自体に適用する。開始位置はランダム、加速とPC表示は維持。
 
+### NEWS・CONTACT（PR #66）
+
+2026-12-26 JST｜[公開実装 58eb376](https://github.com/tetsufujiki/usi-core/tree/58eb37639550b115eb6829b89267e8ebc5842437)。NEWS一覧先頭の20周年のみ、SOLARの光を右へ続け、主題と副題を分離。CONTACTは旧プリズムに代え、白地に各9本の線を3組、7・9・13秒の往復片道と48秒の単色遷移。干渉を抑え、中央の発光なし。動き軽減時は静止。フォーム処理は変更なし。
+Cloudflare b3cff921 100%。TOP・NEWS・20周年・CONTACT・CSSの公開応答が本番ビルドと一致。Chrome・WebKitで375/390/430/1440pxを確認。実送信は対象外。
+
 ## 変更履歴
 2026-12-21 JST｜[CONTACT e33fbc3](https://github.com/tetsufujiki/usi-core/tree/e33fbc32505372fc356c24911e5e59624286f702)（PR #59）。縦長画面での色の分断を軽減。Cloudflare 525ecd53、初回9件差異後955件一致を2回確認。WebKit幅390で光398px、Chromium幅1280で870px、主要5ページ確認。実機・実送信は対象外。
 2026-12-21 JST｜[CONTACT ec5b0c1](https://github.com/tetsufujiki/usi-core/tree/ec5b0c1c0d8e27e30e00d9bca670e25b4e0406b7)（PR #57）。Cloudflare 850917ee、955件一致。PC Chromium・スマホ幅WebKitで加速・フォーム境界と主要5ページ確認。実機の体感・実送信は未検証。
