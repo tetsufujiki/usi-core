@@ -1,6 +1,7 @@
 "use client"
 
-import { useCallback, useRef, useState, type FormEvent } from "react"
+import { confirmContact } from "@/lib/contact-receipt"
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import { TurnstileWidget } from "@/components/turnstile-widget"
 import { ContactSuccessDialog } from "@/components/contact-success-dialog"
 
@@ -15,7 +16,11 @@ export function ContactForm() {
   const [error, setError] = useState("")
   const [turnstileToken, setTurnstileToken] = useState("")
   const [turnstileResetSignal, setTurnstileResetSignal] = useState(0)
+  const startedTimer = useRef(0)
   const formStartedAt = useRef(Date.now())
+  useEffect(() => {
+    startedTimer.current = performance.now()
+  }, [])
   const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
   const handleTurnstileToken = useCallback((token: string) => {
     setTurnstileToken(token)
@@ -23,7 +28,7 @@ export function ContactForm() {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (isSubmitting || submitted) return
+    if (isSubmitting || submitted || !turnstileSiteKey || !turnstileToken) return
     const form = e.currentTarget
     const formData = new FormData(form)
 
@@ -32,6 +37,7 @@ export function ContactForm() {
 
     try {
       const response = await fetch("/api/contact", {
+        signal: AbortSignal.timeout?.(30000),
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -41,26 +47,28 @@ export function ContactForm() {
           message: formData.get("message"),
           website: formData.get("website"),
           formStartedAt: formStartedAt.current,
+          elapsedMs: Math.floor(performance.now() - startedTimer.current),
           turnstileToken,
         }),
       })
       const result = await response.json().catch(() => null)
 
-      if (!response.ok || result?.ok !== true) {
-        throw new Error(result?.error ?? "メール送信に失敗しました。")
+      if (!confirmContact(response, result)) {
+        setError(typeof result?.error === "string" ? result.error : "受付を確認できませんでした。入力内容は残っています。時間をおいてもう一度お試しください。")
+        return
       }
 
       form.reset()
       setSubmitted(true)
       setSuccessDialogOpen(true)
-    } catch (submissionError) {
-      setTurnstileResetSignal((signal) => signal + 1)
-      setError(
-        submissionError instanceof Error
-          ? submissionError.message
-          : "メール送信に失敗しました。時間をおいて再度お試しください。",
-      )
+    } catch {
+      setError("通信が途切れたため、受付結果を確認できませんでした。入力内容は残っています。時間をおいてもう一度お試しください。")
     } finally {
+      // Clear only the hidden field if autofill populated it.
+      const trap = form.elements.namedItem("website")
+      if (trap instanceof HTMLInputElement) trap.value = ""
+      setTurnstileToken("")
+      setTurnstileResetSignal((signal) => signal + 1)
       setIsSubmitting(false)
     }
   }
@@ -83,6 +91,7 @@ export function ContactForm() {
           <button
             type="button"
             onClick={() => {
+              startedTimer.current = performance.now()
               formStartedAt.current = Date.now()
               setTurnstileToken("")
               setSubmitted(false)

@@ -7,6 +7,7 @@ type ContactPayload = {
   message?: unknown
   website?: unknown
   formStartedAt?: unknown
+  elapsedMs?: unknown
   turnstileToken?: unknown
 }
 
@@ -20,9 +21,6 @@ const MAX_REQUEST_LENGTH = 20_000
 const MIN_SUBMISSION_TIME_MS = 3_000
 const TURNSTILE_TIMEOUT_MS = 8_000
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-function successResponse() {
-  return Response.json({ ok: true })
-}
 
 function getRequiredText(value: unknown, maxLength: number) {
   if (typeof value !== "string") return null
@@ -99,7 +97,7 @@ export async function handleContact(request: Request, env: Record<string,string|
 
   if (typeof payload.website === "string" && payload.website.trim()) {
     console.info("contact blocked: honeypot")
-    return successResponse()
+    return Response.json({ ok: false, error: "送信できませんでした。入力内容をご確認のうえ、もう一度お試しください。" }, { status: 400 })
   }
 
   if (!name || !email || organization === null || !message || website === null) {
@@ -114,14 +112,20 @@ export async function handleContact(request: Request, env: Record<string,string|
     typeof payload.formStartedAt === "number" && Number.isFinite(payload.formStartedAt)
       ? payload.formStartedAt
       : null
-  if (!formStartedAt || Date.now() - formStartedAt < MIN_SUBMISSION_TIME_MS) {
+  // Use elapsed time for current clients, retaining the original check for open tabs.
+  const elapsed = payload.elapsedMs === undefined ? Date.now() - (formStartedAt ?? 0) : payload.elapsedMs
+  if (!formStartedAt || formStartedAt <= 0 || typeof elapsed !== "number" ||
+      !Number.isFinite(elapsed) || elapsed < MIN_SUBMISSION_TIME_MS) {
     console.info("contact blocked: too-fast")
-    return successResponse()
+    return Response.json({ ok: false, error: "入力内容は残っています。数秒待ってからもう一度送信してください。" }, { status: 400 })
   }
 
   if (await limited()) {
     console.info("contact blocked: rate-limit")
-    return successResponse()
+    return Response.json(
+      { ok: false, error: "送信が一時的に制限されています。この画面のまま10分ほど待ってから、もう一度送信してください。" },
+      { status: 429, headers: { "Retry-After": "600" } },
+    )
   }
 
   const turnstileSecret = env.TURNSTILE_SECRET_KEY
@@ -168,7 +172,7 @@ export async function handleContact(request: Request, env: Record<string,string|
       site: "core", email, content: [organization, message].join("\n"),
       subject: "【United Studio お問い合わせ】", text,
     })
-    if (subject === null) return successResponse()
+    if (subject === null) return Response.json({ ok: false }, { status: 503 })
 
     const resendResponse = await transport("https://api.resend.com/emails", {
       method: "POST", redirect: "manual",
@@ -187,20 +191,21 @@ export async function handleContact(request: Request, env: Record<string,string|
       }),
     })
 
-    if (!resendResponse.ok) {
+    const receipt = resendResponse.ok ? await resendResponse.json().catch(() => null) : null
+    if (typeof receipt?.id !== "string" || !receipt.id.trim()) {
       console.error("Resend contact email failed", { status: resendResponse.status })
       return Response.json(
-        { error: "メール送信に失敗しました。時間をおいて再度お試しください。" },
+        { error: "受付を確認できませんでした。入力内容は残っています。時間をおいてもう一度お試しください。" },
         { status: 502 },
       )
     }
   } catch {
     console.error("Resend contact email request failed")
     return Response.json(
-      { error: "メール送信に失敗しました。時間をおいて再度お試しください。" },
+      { error: "受付を確認できませんでした。入力内容は残っています。時間をおいてもう一度お試しください。" },
       { status: 502 },
     )
   }
 
-  return successResponse()
+  return Response.json({ ok: true })
 }
