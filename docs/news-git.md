@@ -17,9 +17,12 @@
 
 1. 画像の権利・位置情報・シリアル等を確認。新規・authored記事は [READMEの画像登録手順](../README.md#新規記事の画像をr2へ登録する) で cover、body-1 等を指定。WebP生成とHTTPS照合を経て news/<slug>/ に配置。認証情報・未処理の原本はコミット禁止。旧記事には authored-media.json が自動適用されないため、旧記事の画像変更は別途レビューし、実際の表示先を確認する。
 2. 原稿、lib/news/authored-media.json と public/news-media/authored/ の必要な差分だけを確認。pnpm typecheck、node --test scripts/news/*.test.mjs、pnpm build、git diff --check。同期コマンドは実行しない。
-3. ブランチをpush、main向け下書きPRに変更URLと画像の有無を記載。Vercel PreviewでPC・スマホのTOP新着、NEWS一覧、詳細、前後記事を確認。新着は日付順。R2のsrcset、alt、画像失敗時の静的代替を確認。
+3. ブランチをpush、main向け下書きPRに変更URLと画像の有無を記載。同じコミットから `USI_STAGE=validation node edge/build.mjs` で検証版を生成。`work/edge-validation.json` の out をローカルまたは閲覧制限を確認した環境で開き、PC・スマホのTOP新着、NEWS一覧、詳細、前後記事を確認。新着は日付順。R2のsrcset、alt、画像失敗時の静的代替を確認。
 4. app/news/[slug]/page.tsx のメタデータ、components/json-ld.tsx のBlogPosting、app/sitemap.ts を確認。公開URLのcanonical、タイトル、要約、画像付きならOG画像・画像サイトマップを生成HTMLと /sitemap.xml で照合。
-5. 承認後のみマージ。Vercel本番成功後、公開URLのHTTP 200、同じ項目、CMS通信なしを再確認。問題時は該当PRをrevertし、旧R2キーを残す。
+5. 検査成功後、承認された差分のみマージ。[通常運用基準](https://github.com/tetsufujiki/usi-infrastructure/blob/main/maintenance.md)・[配信台帳](https://github.com/tetsufujiki/usi-infrastructure/blob/main/README.md) で対象と復旧先を照合し、現在の配信版を実測する。最新 main で公開対象以外の変更があればいったん止める。
+6. 本番用の NEXT_PUBLIC_TURNSTILE_SITE_KEY を設定した専用環境で `USI_STAGE=production node edge/build.mjs` → `node edge/candidate.mjs`。`work/edge-production.json` のハッシュ、`work/core.jsonc` の対象、既存設定を照合。検証版と delivery/ は本番に使用しない。
+7. 公開承認後、Cloudflare の `usi-core-static` のみ候補版を登録・照合して配信。www 担当の `usi-core-www` は維持。main 統合だけで完了扱いにしない。記事・一覧・トップの 200、www の 308、手順3〜4、CMS 通信なしを確認し、SHA・配信版・直前版を台帳に残す。
+8. 障害時は非公開記事の再掲がないことを確認し、対象 Worker の直前正常版へ復旧して再照合。記事修正は個別の PR で反映する。旧 R2 キーと旧 Vercel は保全し、旧環境の利用は別承認。
 
 ## 旧同期と復旧
 

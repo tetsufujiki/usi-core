@@ -29,11 +29,11 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## 正式公開と復旧
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+正式配信は Cloudflare Workers の `usi-core-static`。[通常運用基準](https://github.com/tetsufujiki/usi-infrastructure/blob/main/maintenance.md)・[配信台帳](https://github.com/tetsufujiki/usi-infrastructure/blob/main/README.md) と照合する。Actions は検査用。承認された main の本番成果物と設定を確認し、対象 Worker のみ切り替える。公開応答と配信版を照合して台帳に記録する。通常の復旧先は直前の正常な Cloudflare 版。旧 Vercel は保全し、[例外復旧](https://github.com/tetsufujiki/usi-infrastructure/blob/main/handoff09.md) は別承認。通常の公開・復旧で DNS・メール・他ホストの設定を変更しない。
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+www の 308 転送は `usi-core-www` が担当。通常の記事変更はルート用の `edge/` を使う。`delivery/` は模擬検証専用。ビルドと公開後の照合は [NEWS Git 運用手順](docs/news-git.md) を参照。
 
 ## GitHubでNEWSを作成する
 
@@ -61,6 +61,6 @@ pnpm news:media example-news body-1 /path/to/flyer.png "チラシ画像の説明
 - 認証情報を設定できない場合は、同じコマンドに `--prepare` を付けてファイルを生成し、Cloudflareダッシュボードから表示されたキーでアップロードしてください。その後、同じファイル・引数で `--register` を付けると、公開確認後に登録できます。
 - 原稿・生成された画像情報・対応する静的フォールバックを同じPRに含め、プレビューでトップ・NEWS一覧・記事詳細を確認してから公開します。個別の差し替えを取り消すときは、対象記事の生成データとフォールバックを前の版に戻します。既存のWordPress記事とR2試験記事の配信経路は変わりません。
 
-公開後は、Vercel Usage → Image Optimization → Image Transformations を `usi-core` に絞り、同じ曜日・期間で比較します。Observability → Edge Requests では Production の `/_next/image` をリクエストパスで絞ります（利用可能な期間・フィルターの範囲）。
+公開後はトップ・NEWS一覧・詳細で画像の選択先と応答を確認し、必要に応じて Cloudflare の対象ホストと R2 の使用量を同じ期間で比較する。旧配信側の利用量は現行の配信実績に含めない。
 
 新規・既存記事の編集、公開、復旧は [NEWS Git 運用手順](docs/news-git.md) を参照してください。WordPress同期は終了し、旧記事のデータもGitで管理します。
