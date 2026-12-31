@@ -204,6 +204,17 @@ export function ContactForm() {
       <p className="text-xs leading-relaxed text-muted-foreground">
         営業・勧誘・広告宣伝を目的とした本フォームのご利用は固くお断りいたします。
       </p>
+      <p className="text-sm leading-6 text-muted-foreground">
+        ご入力いただいた情報は、ご相談への回答と必要なご連絡に使用します。
+        <a
+          href="/privacy"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-1 block w-fit font-medium text-foreground underline underline-offset-4"
+        >
+          プライバシーポリシー（新しいタブで開きます）
+        </a>
+      </p>
       <button
         type="submit"
         disabled={isSubmitting || !turnstileSiteKey || !turnstileToken}

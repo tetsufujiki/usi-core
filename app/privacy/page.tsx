@@ -20,6 +20,11 @@ export default function PrivacyPage() {
             ユナイテッドスタジオ株式会社（以下「当社」）は、当ウェブサイトおよび当社サービスにおいて取得する個人情報を、以下のとおり適切に取り扱います。
           </p>
 
+          <p>
+            この方針は、公式サイト、USI新河岸音楽工務所のスタジオサイト、よさこい楽曲制作サイトのお問い合わせフォームに適用されます。会員登録やスタジオ予約については、
+            <a href="https://reserve.united-studio.com/privacy">予約サイトのプライバシーポリシー</a>をご確認ください。
+          </p>
+
           <PrivacySection title="取得する情報">
             <p>
               当社は、お問い合わせ、予約、各種サービスのご利用にあたり、以下の情報を取得することがあります。
@@ -29,7 +34,9 @@ export default function PrivacyPage() {
                 "お名前",
                 "メールアドレス",
                 "電話番号",
-                "お問い合わせ内容",
+                "会社名・団体名、チーム名、所在地、役割など",
+                "お問い合わせ内容、制作のご希望、参考音源や資料の共有URL",
+                "迷惑送信の防止に必要なIPアドレスなどの通信情報",
                 "サービスのご利用に関する情報",
                 "アクセス解析により取得される閲覧情報",
               ]}
@@ -40,7 +47,8 @@ export default function PrivacyPage() {
             <p>取得した情報は、以下の目的のために利用します。</p>
             <PrivacyList
               items={[
-                "お問い合わせへの回答",
+                "お問い合わせへの回答と必要なご連絡",
+                "迷惑送信の防止とフォームの安全な運用",
                 "サービスのご案内およびご連絡",
                 "予約・制作・各種依頼に関する確認",
                 "当社サービスの提供、改善および品質向上",
@@ -77,7 +85,8 @@ export default function PrivacyPage() {
               items={[
                 "Google Tag Manager / Google Analytics",
                 "Microsoft Clarity",
-                "メール送信サービス",
+                "Cloudflare Turnstile（迷惑送信の防止）",
+                "Resend（お問い合わせ内容のメール送信）",
                 "予約管理・データ管理サービス",
               ]}
             />
@@ -101,7 +110,7 @@ export default function PrivacyPage() {
 
           <PrivacySection title="お問い合わせ">
             <p>
-              個人情報の取り扱いに関するお問い合わせは、当ウェブサイトのお問い合わせフォーム、または当社指定の連絡先よりご連絡ください。
+              個人情報の取り扱いに関するお問い合わせは、<a href="/contact#business-form">公式サイトのお問い合わせフォーム</a>、または当社指定の連絡先よりご連絡ください。
             </p>
           </PrivacySection>
 
