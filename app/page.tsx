@@ -15,7 +15,7 @@ export default async function HomePage() {
   const works = getFeaturedWorks(4)
   return (
     <>
-      <link rel="stylesheet" href="/prism-home.css?v=orb-traces" precedence="prism" />
+      <link rel="stylesheet" href="/prism-home.css?v=orb-dawn" precedence="prism" />
       <SiteHeader />
       <main id="main-content" className="home-shell flex flex-col">
         <SiteJsonLd />
