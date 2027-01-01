@@ -77,12 +77,13 @@ Cloudflare b3cff921 100%。TOP・NEWS・20周年・CONTACT・CSSの公開応答�
 
 2027-01-01 JST｜[初期位置](components/edition.tsx)・[波形](public/prism-edition.css)。ページを開く前から流れているように見せるため、旧プリズムの読み込み待ち・加速処理を撤去。7秒の波のみ往路・復路それぞれの25〜75%から始め、折り返しを避ける。ほかの波と色の開始位置は従来どおりランダム。3組の形・速度、48秒の単色遷移、動き軽減時の静止を維持。本番でChrome 1440px・WebKit 375/390/430px、フォント遅延時の動き、静止設定を確認。
 
-## 公開確認待ち｜モバイルヘッダー
+## 正式採用・公開確認済み｜モバイルヘッダー
 
 2027-01-01 JST｜[共通寸法](app/globals.css)・[TOP](public/prism-home.css)・[下層](public/prism-edition.css)。モバイルで主見出しとの強弱をつけるため、幅767px以下はヘッダーの英文社名を12px、高さをclamp(56px, 12svh - 17px, 106px)に統一。縮小時は46px（高さ550px以下のTOPは従来の44px）。従来の字間比率・ウェイト・光点・44pxのメニューボタンと、768px以上およびフッターの社名は維持。
 
 ## 変更履歴
 
+2027-01-01 20:18 JST｜[公開実装 4fb4e6a](https://github.com/tetsufujiki/usi-core/tree/4fb4e6adcc1070e548a7c15983eec488d1bf10eb)（PR #75）。モバイルの英文社名とヘッダー高を調整。Cloudflare 6393f1d1 100%、195記事を含む255件一致。WebKit 360/375/393/430/767/768px、Chrome 390/1440px。393×695のTOPで12px・高さ約67px、メニュー開閉・縮小時も確認。実機Safariは未確認。
 2027-01-01 17:48 JST｜[公開実装 5420257](https://github.com/tetsufujiki/usi-core/tree/54202573ee38afa8a00e672a21d90510eb9ebb10)（PR #73）。TOPの外周光と背景の緩急、CONTACTの初動を改善。Cloudflare bb01b348 100%、195記事を含む255件一致。Chrome 1440px・WebKit 390pxで初動・動き軽減、CONTACTは375/430pxやフォント遅延時も確認。実機Safari・フォーム実送信は対象外。
 2027-01-01 JST｜[公開実装 edc6213](https://github.com/tetsufujiki/usi-core/tree/edc621324c8c75344e404781c6e2732158cad8b4)（PR #71）。目的に合った入口を選びやすくし、制作実績から相談へ直接つなぐ。Cloudflare 4e117141 100%。195記事を含む255件一致。Chrome 1440px・WebKit 390pxで右回りの2本の光、4作品、全139冊、相談4窓口を確認。実機Safari・実メール送信・GA4での自然発生分は未確認。
 2026-12-21 JST｜[CONTACT e33fbc3](https://github.com/tetsufujiki/usi-core/tree/e33fbc32505372fc356c24911e5e59624286f702)（PR #59）。縦長画面での色の分断を軽減。Cloudflare 525ecd53、初回9件差異後955件一致を2回確認。WebKit幅390で光398px、Chromium幅1280で870px、主要5ページ確認。実機・実送信は対象外。
