@@ -328,6 +328,14 @@ body { background: var(--background); color: var(--foreground); font-family: var
   backdrop-filter: blur(18px);
 }
 .site-header > div > a { letter-spacing: .23em; }
+@media (max-width: 767px) {
+  :root {
+    --mobile-mast: clamp(56px, 12svh - 17px, 106px);
+    --mobile-mast-compact: 46px;
+  }
+  .site-header > div > a,
+  .edition-shell header .brand { font-size: 12px; }
+}
 .site-footer {
   border-top: 1px solid rgba(255, 255, 255, .12);
   background: var(--foreground);
