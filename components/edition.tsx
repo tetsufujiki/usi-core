@@ -1,37 +1,17 @@
 import { EditionNav } from "./edition-nav"
 import { PrismFooter } from "./prism-footer"
 
-// Seed before first paint, once per visit. Both halves of the ray share a clock.
+// Seed before first paint. Keep CONTACT's fastest wave in the middle half
+// of either direction, away from the slow turnarounds of ease-in-out.
 const foldPhase = `(() => {
-  const style = document.currentScript.parentElement.style;
   const fold = document.currentScript.parentElement;
   for (const name of ["travel", "spread", "fan", "ray"]) {
-    style.setProperty("--" + name + "-phase", String(-2 * Math.random()));
+    let phase = 2 * Math.random();
+    if (name === "ray" && fold.closest(".contact")) {
+      phase = Math.floor(phase) + .25 + (phase % 1) * .5;
+    }
+    fold.style.setProperty("--" + name + "-phase", String(-phase));
   }
-  if (!fold.closest(".contact")) return;
-  // Hold the seeded frame while fonts and page layout settle.
-  fold.dataset.warming = "";
-  const start = () => requestAnimationFrame(() => requestAnimationFrame(() => {
-    if (!fold.hasAttribute("data-warming")) return;
-    const layers = fold.getAnimations({subtree: true});
-    const ramp = (rate) => layers.forEach(layer => layer.updatePlaybackRate(rate));
-    ramp(.025);
-    delete fold.dataset.warming;
-    const begin = performance.now();
-    const accelerate = now => {
-      const t = Math.max(0, Math.min(1, (now - begin) / 1500));
-      ramp(.025 + .975 * t * t * (3 - 2 * t));
-      if (t < 1 && fold.isConnected) requestAnimationFrame(accelerate);
-    };
-    requestAnimationFrame(accelerate);
-  }));
-  const deadline = setTimeout(start, 900);
-  const ready = () => document.fonts.ready.then(() => {
-    clearTimeout(deadline);
-    if (fold.hasAttribute("data-warming")) start();
-  });
-  if (document.readyState === "complete") ready();
-  else window.addEventListener("load", ready, { once: true });
 })()`
 
 export function Edition({

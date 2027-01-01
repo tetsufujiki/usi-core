@@ -709,8 +709,9 @@ export function startPrism() {
           // Avoid a visible jump on the outer highlight after a missed frame.
           const travel = Math.min(dt, 1 / 30) * drift * tempo
           orbit += travel
-          // Only the highlight surges; the links keep their readable pace.
-          const pulse = (0.5 + 0.5 * sin(orbit * 0.79 - 0.75)) ** 7
+          // Start at the crest of the existing sweep, then coast as the prism brightens.
+          // Orbit stays continuous across hover, pause and scroll; links keep their pace.
+          const pulse = (0.5 + 0.5 * cos(orbit * 0.79)) ** 7
           sweep += travel * (0.11 + 0.78 * pulse)
           tickOrb()
         }

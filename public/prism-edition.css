@@ -2637,11 +2637,6 @@ header.small {
   clip-path: polygon(-100% 100%, -100% 0, 100% 0, 62% 100%);
   animation: edge-width var(--spread);
 }
-.contact .fold[data-warming] :is(i, b, .glass-edge, .glass-light),
-.contact .fold[data-warming]::before,
-.contact .fold[data-warming] .glass-light::before {
-  animation-play-state: paused;
-}
 .contact .glass-light {
   position: absolute;
   inset: 0;
@@ -2664,34 +2659,6 @@ header.small {
 @keyframes edge-width {
   from { translate: 0; }
   to { translate: 42%; }
-}
-/* One continuous soft band of light; glass displaces the brightest part
-   by less than the width of its white core. */
-.contact .fold {
-  --ray: linear-gradient(158deg, transparent 31%, #ffe1b24d 37%, #fffdf994 42%,
-    white 44%, #ffffffbc 45%, #d8ffff80 47%, transparent 54%);
-}
-.contact .fold::before,
-.contact .glass-light::before {
-  content: "";
-  position: absolute;
-  inset: -6% 0 42%;
-  background: var(--ray);
-  animation: light-pass 15s calc(15s * var(--ray-phase, -.2)) ease-in-out alternate infinite;
-}
-.contact .fold::before {
-  mask-image: linear-gradient(90deg, #0002, black 48%, #000c 85%, transparent);
-}
-.contact .glass-light::before {
-  translate: 0 -.85%;
-  background:
-    var(--ray),
-    linear-gradient(158deg, transparent 31%, #ff998477 37%, #ffde89 42%,
-      #c2fffe 46%, #58e4f3a6 49%, #84a5ff66 52%, transparent 58%);
-}
-@keyframes light-pass {
-  from { transform: translateY(-7%); }
-  to { transform: translateY(11%); }
 }
 .contact .fold:after {
   display: none;
@@ -2804,29 +2771,18 @@ header.small {
   .contact .glass-light {
     mask-image: linear-gradient(black 55%, transparent 100%);
   }
-  .contact .fold::before,
-  .contact .glass-light::before {
-    inset: 0 0 auto;
-    height: var(--sky);
-    opacity: .68;
-  }
-  .contact .glass-light::before {
-    opacity: .58;
-  }
 }
 .company .fold i {
   clip-path: polygon(14% 100%, 45% 0%, 102% 0%, 102% 100%);
   animation-name: company-fan;
 }
 
-/* Only the glass edges move apart. Stretching the whole layer would
-   pull its refracted light out of alignment with the background. */
+/* CONTACT: three waves in continuous motion, sharing a single color. */
 .edition-shell.contact .fold {
   color: #079eac;
   background: white;
   mask-image: linear-gradient(transparent, black 19% 53%, transparent 89%);
 }
-.edition-shell.contact .fold::before { display: none; }
 .edition-shell.contact .fold::after {
   all: unset;
   content: ""; display: block; position: absolute; inset: 0;
@@ -2849,13 +2805,11 @@ header.small {
   .edition-shell.contact .fold {
     animation: resonance-color 48s linear calc(48s * var(--spread-phase, 0)) infinite;
   }
-  .edition-shell.contact .fold[data-warming] { animation-play-state: paused; }
   .contact .fold svg {
     animation: resonance 9s ease-in-out calc(9s * var(--fan-phase, 0)) infinite alternate;
   }
   .contact .fold svg:nth-of-type(2) { animation-duration: 13s; animation-direction: alternate-reverse; }
-  .contact .fold svg:nth-of-type(3) { animation-duration: 7s; animation-delay: calc(7s * var(--ray-phase, 0)); }
-  .contact .fold[data-warming] svg { animation-play-state: paused; }
+  .contact .fold svg:nth-of-type(3) { animation-duration: 7s; animation-delay: calc(7s * var(--ray-phase, -.5)); }
 }
 @keyframes resonance-color {
   0%, 100% { color: #079eac; }

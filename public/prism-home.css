@@ -1729,12 +1729,12 @@ body:where(:has(#journey)).font-sans #field canvas {
   transform-origin: 50% 57%;
 }
 @keyframes prism-dawn {
-  from { filter: saturate(0.32) brightness(0.72); }
+  from { filter: saturate(0.18) brightness(0.72); }
   to { filter: saturate(1) brightness(1); }
 }
 @media (prefers-reduced-motion: no-preference) {
   body:where(:has(#journey)).font-sans #field canvas {
-    animation: prism-dawn 3.4s cubic-bezier(0.42, 0, 0.22, 1) backwards;
+    animation: prism-dawn 4s cubic-bezier(0.4, 0, 0.69, 1) backwards;
     filter: var(--prism-light, none);
   }
 }
