@@ -69,16 +69,17 @@ Cloudflare b3cff921 100%。TOP・NEWS・20周年・CONTACT・CSSの公開応答�
 - [TOP](app/page.tsx)・[動き](components/prism-motion.js)・[外周](components/prism-traces.js)：プリズムを映す白抜きUSIを中心に、8つの入口を維持。常時発光と補助コピーを抑え、光点に近づくと減速、選択時は反射で応答。固定楕円の光は2本とも右回りで、線幅と長さを保ちながら外側だけ加速する。一時停止・動きの軽減・NEWS表示中の休止を維持。
 - [入口の文言](lib/site.ts)を上下で統一。TOPのジャケットは[該当作品](components/archive-index.tsx)に直接つなぎ、制作内容別の相談先と朗読者・書名で探せる作品リンクを用意。[CONTACT](app/contact/page.tsx)は録音・制作と予約を含む4窓口。NEWSは既存の構成を維持して画像の重複取得を軽減。
 
-## 公開待ち｜TOP の光とプリズム
+## 正式採用・公開確認済み｜TOP の光とプリズム
 
-2027-01-01 JST｜[外周の光](components/prism-motion.js)の速さのピークを表示直後に移し、約2秒で落ち着く頃に[背景](public/prism-home.css)の色が広がるよう調整。彩度は18%から約2秒で55%、4秒で100%まで。通常の色の変化、右回り、軌跡の長さ・太さ、メニューの速さは維持。検証版のChrome 1440px・WebKit 390pxで初動と動き軽減を確認。公開未実施。
+2027-01-01 JST｜[外周の光](components/prism-motion.js)の速さのピークを表示直後に移し、約2秒で落ち着く頃に[背景](public/prism-home.css)の色が広がるよう調整。彩度は18%から約2秒で55%、4秒で100%まで。通常の色の変化、右回り、軌跡の長さ・太さ、メニューの速さは維持。本番のChrome 1440px・WebKit 390pxで初動と動き軽減を確認。
 
-## 公開待ち｜CONTACT の波の初動
+## 正式採用・公開確認済み｜CONTACT の波の初動
 
-2027-01-01 JST｜[初期位置](components/edition.tsx)・[波形](public/prism-edition.css)。ページを開く前から流れているように見せるため、旧プリズムの読み込み待ち・加速処理を撤去。7秒の波のみ往路・復路それぞれの25〜75%から始め、折り返しを避ける。ほかの波と色の開始位置は従来どおりランダム。3組の形・速度、48秒の単色遷移、動き軽減時の静止を維持。ローカル検証版でChrome 1440px・WebKit 375/390/430px、フォント遅延時の動き、静止設定を確認。本番の採用記録は公開確認後に追記。
+2027-01-01 JST｜[初期位置](components/edition.tsx)・[波形](public/prism-edition.css)。ページを開く前から流れているように見せるため、旧プリズムの読み込み待ち・加速処理を撤去。7秒の波のみ往路・復路それぞれの25〜75%から始め、折り返しを避ける。ほかの波と色の開始位置は従来どおりランダム。3組の形・速度、48秒の単色遷移、動き軽減時の静止を維持。本番でChrome 1440px・WebKit 375/390/430px、フォント遅延時の動き、静止設定を確認。
 
 ## 変更履歴
 
+2027-01-01 17:48 JST｜[公開実装 5420257](https://github.com/tetsufujiki/usi-core/tree/54202573ee38afa8a00e672a21d90510eb9ebb10)（PR #73）。TOPの外周光と背景の緩急、CONTACTの初動を改善。Cloudflare bb01b348 100%、195記事を含む255件一致。Chrome 1440px・WebKit 390pxで初動・動き軽減、CONTACTは375/430pxやフォント遅延時も確認。実機Safari・フォーム実送信は対象外。
 2027-01-01 JST｜[公開実装 edc6213](https://github.com/tetsufujiki/usi-core/tree/edc621324c8c75344e404781c6e2732158cad8b4)（PR #71）。目的に合った入口を選びやすくし、制作実績から相談へ直接つなぐ。Cloudflare 4e117141 100%。195記事を含む255件一致。Chrome 1440px・WebKit 390pxで右回りの2本の光、4作品、全139冊、相談4窓口を確認。実機Safari・実メール送信・GA4での自然発生分は未確認。
 2026-12-21 JST｜[CONTACT e33fbc3](https://github.com/tetsufujiki/usi-core/tree/e33fbc32505372fc356c24911e5e59624286f702)（PR #59）。縦長画面での色の分断を軽減。Cloudflare 525ecd53、初回9件差異後955件一致を2回確認。WebKit幅390で光398px、Chromium幅1280で870px、主要5ページ確認。実機・実送信は対象外。
 2026-12-21 JST｜[CONTACT ec5b0c1](https://github.com/tetsufujiki/usi-core/tree/ec5b0c1c0d8e27e30e00d9bca670e25b4e0406b7)（PR #57）。Cloudflare 850917ee、955件一致。PC Chromium・スマホ幅WebKitで加速・フォーム境界と主要5ページ確認。実機の体感・実送信は未検証。
