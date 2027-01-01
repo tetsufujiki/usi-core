@@ -3037,7 +3037,7 @@ body:where(:has(#journey)).font-sans .site-header a:hover {
 }
 @media (max-width: 767px) {
   body:where(:has(#journey)).font-sans .site-header {
-    --compact-height: 48px;
+    --compact-height: var(--mobile-mast-compact);
   }
   #beacon {
     right: 76px;
@@ -3215,7 +3215,7 @@ body:where(:has(#journey)).font-sans .site-header:not(.compact):not(.expanded)::
 }
 @media (max-width: 767px) {
   body:where(:has(#journey)).font-sans {
-    --mast-room: clamp(60px, calc(13svh - 16px), 124px);
+    --mast-room: var(--mobile-mast);
     --mast-gutter: 6vw;
   }
   body:where(:has(#journey)).font-sans .site-header:not(.compact) > div {

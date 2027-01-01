@@ -77,6 +77,10 @@ Cloudflare b3cff921 100%。TOP・NEWS・20周年・CONTACT・CSSの公開応答�
 
 2027-01-01 JST｜[初期位置](components/edition.tsx)・[波形](public/prism-edition.css)。ページを開く前から流れているように見せるため、旧プリズムの読み込み待ち・加速処理を撤去。7秒の波のみ往路・復路それぞれの25〜75%から始め、折り返しを避ける。ほかの波と色の開始位置は従来どおりランダム。3組の形・速度、48秒の単色遷移、動き軽減時の静止を維持。本番でChrome 1440px・WebKit 375/390/430px、フォント遅延時の動き、静止設定を確認。
 
+## 公開確認待ち｜モバイルヘッダー
+
+2027-01-01 JST｜[共通寸法](app/globals.css)・[TOP](public/prism-home.css)・[下層](public/prism-edition.css)。モバイルで主見出しとの強弱をつけるため、幅767px以下はヘッダーの英文社名を12px、高さをclamp(56px, 12svh - 17px, 106px)に統一。縮小時は46px（高さ550px以下のTOPは従来の44px）。従来の字間比率・ウェイト・光点・44pxのメニューボタンと、768px以上およびフッターの社名は維持。
+
 ## 変更履歴
 
 2027-01-01 17:48 JST｜[公開実装 5420257](https://github.com/tetsufujiki/usi-core/tree/54202573ee38afa8a00e672a21d90510eb9ebb10)（PR #73）。TOPの外周光と背景の緩急、CONTACTの初動を改善。Cloudflare bb01b348 100%、195記事を含む255件一致。Chrome 1440px・WebKit 390pxで初動・動き軽減、CONTACTは375/430pxやフォント遅延時も確認。実機Safari・フォーム実送信は対象外。

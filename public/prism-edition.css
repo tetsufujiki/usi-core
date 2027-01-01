@@ -3005,8 +3005,11 @@ header:not(.small) .brand i {
 }
 @media (max-width: 767px) {
   .edition-shell {
-    --mast: clamp(60px, 13svh - 16px, 124px);
+    --mast: var(--mobile-mast);
     --edge: 6vw;
+  }
+  header.small .inner {
+    height: var(--mobile-mast-compact);
   }
 }
 @media (max-width: 360px) {
@@ -3014,7 +3017,6 @@ header:not(.small) .brand i {
   .edition-shell header:not(.small) .brand {
     letter-spacing: 0.2em;
     gap: 10px;
-    font-size: 13px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
