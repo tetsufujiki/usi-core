@@ -36,10 +36,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const page = getPageNumber((await searchParams).page)
   const { path, name, description } = newsPageInfo(page ?? 1)
-  const title = `${name}｜${SITE_NAME_JA}`
+  const title = `${name.replace("News", "ニュース・お知らせ")}｜${SITE_NAME_JA}`
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: path },
     ...shareMetadata({ title, description, url: path }),

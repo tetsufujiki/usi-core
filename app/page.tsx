@@ -6,17 +6,16 @@ import { ArchiveCard } from "@/components/archive-card"
 import { SiteJsonLd } from "@/components/json-ld"
 import { getLatestNews } from "@/lib/news"
 import { getFeaturedWorks } from "@/lib/archive"
-import { gateways, SITE_NAME_JA, SITE_TAGLINE } from "@/lib/site"
+import { gateways, SITE_NAME_JA } from "@/lib/site"
 import type { CSSProperties } from "react"
 
-const names = ["UTATTEMITA", "STUDIO", "YOSAKOI", "WORKS", "REC", "RESERVE", "CONTACT", "COMPANY"]
-const labels = ["歌ってみた制作サポート", "レコーディング・楽曲制作", "よさこい楽曲制作"]
+const names = gateways.map(({ id }) => id === "archive" ? "WORKS" : id.toUpperCase())
 export default async function HomePage() {
   const latest = await getLatestNews(4)
   const works = getFeaturedWorks(4)
   return (
     <>
-      <link rel="stylesheet" href="/prism-home.css?v=orb-alpha" precedence="prism" />
+      <link rel="stylesheet" href="/prism-home.css?v=orb-traces" precedence="prism" />
       <SiteHeader />
       <main id="main-content" className="home-shell flex flex-col">
         <SiteJsonLd />
@@ -28,7 +27,7 @@ export default async function HomePage() {
                 <div className="orbital-wrap hero-layout">
                   <div className="hero-copy flex flex-col items-start gap-5">
                     <p className="font-mono text-[10px] tracking-[0.28em] text-accent">
-                      {SITE_TAGLINE.toUpperCase()}
+                      MUSIC × TECHNOLOGY × DESIGN.
                     </p>
                     <p className="hero-company font-bold tracking-[0.06em] text-foreground/85">
                       {SITE_NAME_JA}
@@ -41,17 +40,18 @@ export default async function HomePage() {
                       <span className="block whitespace-nowrap">ここから。</span>
                     </h1>
                     <p className="hero-description text-sm leading-relaxed text-muted-foreground md:text-base">
-                      歌、音、祭り、作品、予約、相談。United
-                      Studioは、異なる創作活動をひとつのシステムとしてつなぐ会社です。光の軌道から、あなたの入口を選んでください。
+                      歌を録る。曲をつくる。作品を届ける。
+                      <br />
+                      ユナイテッドスタジオは、<span className="inline-block">音楽制作の現場から、</span>
+                      <span className="inline-block">さまざまな表現を支えています。</span>
                     </p>
                   </div>
                   <div className="orbital-stage">
-                    <nav id="instrument" aria-label="Creative Core — 8つの入口">
+                    <nav id="instrument" aria-label="創作の入口（8項目）">
                       <div className="dial" />
                       <div className="dial inner" />
-                      <a id="heart" aria-live="polite">
+                      <a id="heart" aria-live="polite" data-booking-position="hero">
                         <img src="/usi-orb-white.png" alt="USI" />
-                        <span>CREATIVE CORE</span>
                       </a>
                       <canvas width="1000" height="1000" id="tails" aria-hidden="true" />
                       {gateways.map((g, i) => {
@@ -63,7 +63,8 @@ export default async function HomePage() {
                             href={g.href}
                             target={g.external ? "_blank" : undefined}
                             rel={g.external ? "noopener noreferrer" : undefined}
-                            aria-label={names[i] + " — " + g.title + "：" + g.tagline}
+                            aria-label={names[i] + " — " + g.tagline}
+                            data-booking-position="hero"
                             style={
                               {
                                 "--ink": g.color,
@@ -204,10 +205,8 @@ export default async function HomePage() {
             <h2 id="identity-heading">{SITE_NAME_JA}</h2>
           </div>
           <nav className="track-list" aria-label="創作の入口">
-            {["studio", "rec", "utattemita", "reserve", "yosakoi", "archive", "contact", "company"].map(
-              (id) => {
-                const i = gateways.findIndex((g) => g.id === id)
-                const g = gateways[i]
+            {gateways.map(
+              (g, i) => {
                 return (
                   <div className="channel" key={g.id}>
                     <a
@@ -218,9 +217,9 @@ export default async function HomePage() {
                     >
                       <i aria-hidden="true" />
                       <strong>{names[i]}</strong>
-                      <span>{labels[i] || g.tagline}</span>
+                      <span>{g.tagline}</span>
                     </a>
-                    {i === 1 && (
+                    {g.id === "studio" && (
                       <div className="studio-lines">
                         <a
                           href="https://studio.united-studio.com/vocal-recording"

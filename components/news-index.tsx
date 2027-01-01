@@ -125,7 +125,13 @@ export function NewsIndex({
                     } as CSSProperties
                   }
                 >
-                  <PressPhoto item={first} priority />
+                  <PressPhoto
+                    item={first}
+                    priority
+                    sizes={first.slug === "20th-anniversary"
+                      ? "(max-width: 960px) 88vw, min(48vw, 827px)"
+                      : "min(88vw, 1530px)"}
+                  />
                   <div className="print" />
                   <div className="marking micro">
                     <span>UNITED STUDIO</span>
@@ -154,7 +160,7 @@ export function NewsIndex({
                   <span className="thumb">
                     <PressPhoto
                       item={n}
-                      sizes={grid ? "(max-width:800px) 44vw, 30vw" : "(max-width:800px) 25vw, 17vw"}
+                      sizes={grid ? "(max-width:800px) 44vw, min(30vw, 510px)" : "(max-width:800px) 24vw, min(15vw, 261px)"}
                     />
                   </span>
                   <div>

@@ -153,6 +153,32 @@ test("only confirmed receipts count, independently of analytics availability", a
   }
 })
 
+test("ORB preview taps never count or suppress the following booking link click", async () => {
+  const { runInNewContext } = await import("node:vm")
+  const { journeyScript } = await import("../lib/analytics-journey.ts")
+  let click
+  const window = { location: new URL(origin), dataLayer: [] }
+  const document = { cookie: "", readyState: "loading", addEventListener(type, handler, capture) {
+    if (type === "click") {
+      assert.ok(!capture)
+      click = handler
+    }
+  } }
+  class Element {
+    href = "https://reserve.united-studio.com/"
+    closest() { return this }
+    getAttribute() { return "hero" }
+  }
+  runInNewContext(journeyScript(host, site, true), { window, document, URL, URLSearchParams, Element })
+  const target = new Element()
+  click({ target, defaultPrevented: true })
+  assert.equal(window.dataLayer.length, 0)
+  click({ target, defaultPrevented: false })
+  assert.equal(window.dataLayer.length, 1)
+  assert.equal(window.dataLayer[0][1], "booking_link_click")
+  assert.equal(window.dataLayer[0][2].link_position, "hero")
+})
+
 test("journey policy excludes staff, preview and test traffic from accepted contacts", async () => {
   const { runInNewContext } = await import("node:vm")
   const { journeyScript } = await import("../lib/analytics-journey.ts")

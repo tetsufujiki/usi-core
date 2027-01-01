@@ -778,6 +778,59 @@ summary .credit {
 details[open] .plus:after {
   transform: none;
 }
+#records details {
+  scroll-margin-top: clamp(90px, 10vw, 160px);
+}
+.book-list {
+  margin-top: 2.5rem;
+  font-size: 15px;
+}
+.book-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block: 16px;
+  font-size: 12px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.book-search .search {
+  min-width: 0;
+  flex: 1;
+  border-bottom: 1px solid var(--rule);
+}
+.book-search .search input {
+  min-width: 0;
+  font-size: 16px;
+}
+.book-list ul {
+  max-height: min(48svh, 26rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.book-list li + li {
+  border-top: 1px solid var(--rule);
+}
+.book-list li a {
+  display: block;
+  padding: 14px 8px;
+  line-height: 1.65;
+}
+.book-list li a:is(:hover, :focus-visible) {
+  background: #ffffff12;
+  outline-offset: -2px;
+}
+.expandedWork .book-list small {
+  display: block;
+  margin-top: 5px;
+  font-family: inherit;
+}
+#otobank-audiobook-audio .expandedWork {
+  align-items: start;
+}
+#otobank-audiobook-audio .expandedWork > div {
+  min-width: 0;
+}
 .expandedWork {
   display: grid;
   grid-template-columns: 42% 1fr;
@@ -1485,8 +1538,8 @@ dd > span {
 }
 .contact .static ul {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4vw;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 2vw, 40px) 4vw;
   margin-top: 40px;
 }
 .contact .static li {
@@ -1507,7 +1560,7 @@ dd > span {
   color: var(--dim);
   text-wrap: balance;
 }
-.contact .uta-details {
+.contact .purpose-details {
   display: inline-block;
   padding-block: 9px;
   margin-block: -9px;

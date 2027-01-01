@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: NewsDetailPageProps): Promise
   return {
     title: slug === "20th-anniversary"
       ? { absolute: `音楽の、その先へ。設立20周年のご挨拶｜${SITE_NAME_JA}` }
-      : `${slug === "usi-reserve" ? "自社開発のスタジオ予約システム「USI RESERVE」" : pageTitle}｜${SITE_NAME_JA}`,
+      : { absolute: `${slug === "usi-reserve" ? "自社開発のスタジオ予約システム「USI RESERVE」" : pageTitle}｜${SITE_NAME_JA}` },
     description,
     alternates: { canonical: url },
     ...shareMetadata({
@@ -84,7 +84,13 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
             ) : item.title}</h1>
           </div>
           <figure>
-            <PressPhoto item={item} priority />
+            <PressPhoto
+              item={item}
+              priority
+              sizes={item.slug === "20th-anniversary"
+                ? "(max-width: 640px) 100vw, (max-width: 800px) 88vw, min(52vw, 903px)"
+                : "(max-width: 800px) 88vw, min(48vw, 827px)"}
+            />
           </figure>
         </div>
         <div className="articleBody">
@@ -120,7 +126,7 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
                           asset={photo.r2}
                           alt={photo.alt}
                           sizes="(max-width: 880px) 90vw, 780px"
-                          fallback={<img src={photo.src} alt={photo.alt} width={photo.r2.width} height={photo.r2.height} loading="lazy" />}
+                          fallback={photo.src}
                         />
                       </figure>
                     )
@@ -155,16 +161,7 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
                       asset={r2}
                       alt={alt}
                       sizes="(min-width: 816px) 768px, (min-width: 768px) calc(100vw - 48px), calc(100vw - 32px)"
-                      fallback={
-                        <img
-                          src={src}
-                          alt={alt}
-                          width={r2.width}
-                          height={r2.height}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      }
+                      fallback={src}
                     />
                   </figure>
                 ))}

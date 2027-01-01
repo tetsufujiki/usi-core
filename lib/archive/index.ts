@@ -708,15 +708,8 @@ export const archiveItems: ArchiveItem[] = [
     workType: "audiobook",
     categories: ["corporate"],
     roles: ["サウンド開発", "音源制作"],
-    summary: "オーディオブック向けの音源制作。",
+    summary: "オトバンクのオーディオブック音源制作を担当しました。制作作品の一部を、朗読者とともにご紹介します。",
     format: "Corporate",
-    links: [
-      {
-        platform: "official",
-        label: "audiobook.jp ブックリスト",
-        href: "https://audiobook.jp/search?q=",
-      },
-    ],
   },
 ]
 

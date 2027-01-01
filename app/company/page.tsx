@@ -7,11 +7,11 @@ import { companyProfile, relatedServices, type CompanyField } from "@/lib/compan
 import { SITE_URL } from "@/lib/site"
 
 export const metadata: Metadata = {
-  title: "Company",
+  title: { absolute: "会社概要・事業内容｜ユナイテッドスタジオ株式会社" },
   description: "ユナイテッドスタジオ株式会社の会社概要。事業内容、主要サイト、関連サービスをご案内します。",
   alternates: { canonical: "/company" },
   ...shareMetadata({
-    title: "Company | United Studio Inc",
+    title: "会社概要・事業内容｜ユナイテッドスタジオ株式会社",
     description: "ユナイテッドスタジオ株式会社の会社概要。",
     url: "/company",
   }),

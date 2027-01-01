@@ -457,18 +457,17 @@ body:where(:has(#journey)).font-sans #heart {
 #heart:after {
   content: "";
   position: absolute;
-  inset: -6%;
+  inset: -0.55%;
   border-radius: 50%;
-  background: conic-gradient(
-    transparent 4%,
-    white 11%,
-    transparent 13%,
-    transparent 51%,
-    #fff 64%,
-    transparent 65%
-  );
-  mask: radial-gradient(closest-side, transparent 97%, #000 98%);
-  transform: rotate(var(--spin));
+  pointer-events: none;
+  z-index: 3;
+  background: conic-gradient(from -49deg,
+    white, #fff9 23deg, transparent 63deg, #8be5ff70 95deg,
+    transparent 120deg, #fff3 149deg, #fffdf0ed 164deg,
+    #ffb58366 181deg, transparent 208deg 241deg,
+    #c7f7ff70 302deg, white 355deg);
+  mask: radial-gradient(closest-side, transparent 94%, #0004 97%, #000 99%, transparent 100%);
+  transform: rotate(var(--glint, 0deg));
 }
 .pin {
   font-size: 12px;
@@ -1987,24 +1986,35 @@ body:where(:has(#journey)).font-sans #journey #map {
   margin-bottom: max(0px, calc(var(--h) - 100svh));
 }
 body:where(:has(#journey)).font-sans #instrument {
-  background: transparent;
+  background: radial-gradient(ellipse closest-side, transparent 99%, #ffffff1c 99.45%, transparent 100%);
   box-shadow: none;
-  border: 1px solid #ffffff54;
+  border: 1px solid transparent;
   backdrop-filter: none;
 }
 body:where(:has(#journey)).font-sans #instrument .dial {
   inset: 9.3%;
+  opacity: 0.65;
   outline: none;
   border: 1px solid #ffffff68;
+  mask-image: conic-gradient(from 14deg, #0001, #000a 22%, #0002 34%, #0001 58%, #0009 76%, #0001);
 }
 body:where(:has(#journey)).font-sans #instrument .dial.inner {
   inset: 23%;
   outline: none;
-  opacity: 0.6;
+  opacity: 0.38;
+  mask-image: linear-gradient(135deg, transparent 10%, #000 45%, transparent 89%);
 }
+/* The bright sections are now drawn with the wakes, not two full CSS rings. */
 body:where(:has(#journey)).font-sans #instrument:before,
 body:where(:has(#journey)).font-sans #instrument:after {
-  border-color: #ffffff85;
+  content: none;
+}
+@media (min-width: 601px) {
+  body:where(:has(#journey)).font-sans #instrument {
+    background-size: 100% 92%;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
 }
 body:where(:has(#journey)).font-sans #map .hero-copy {
   transform-origin: 50% 71%;
@@ -2033,8 +2043,8 @@ body:where(:has(#journey)).font-sans #map .hero-copy {
   aspect-ratio: 1;
   border-radius: 50%;
   background: white;
-  box-shadow: var(--orb-light);
-  transition: transform 0.3s;
+  box-shadow: 0 0 5px #ffffff80;
+  transition: transform 0.32s, box-shadow 0.32s;
 }
 .starlink strong {
   position: relative;
@@ -2733,24 +2743,45 @@ body:where(:has(#journey)).font-sans #map .orbital-stage {
   min-height: 44px;
 }
 #instrument .starlink i {
-  position: static;
+  position: relative;
+  inset: auto;
   flex: none;
   width: var(--dot);
   height: var(--dot);
-  transform: none;
+  transform: scale(0.74);
 }
-#instrument .starlink:is(.active, :focus-visible) i {
+#instrument .starlink:is(.near, .active, :focus-visible) i {
+  box-shadow: var(--orb-light);
   transform: scale(1.48);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #instrument .starlink.glint i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 4px 1px white, 0 0 13px 3px #fffa;
+    animation: prism-crossing 1.15s ease-out both;
+  }
+}
+@keyframes prism-crossing {
+  0%, 100% { opacity: 0; }
+  26% { opacity: 0.82; }
 }
 #instrument .starlink strong {
   top: 0;
-  font:
-    400 clamp(10px, 2.36cqw, 23px) / 1.1 var(--font-mono),
-    monospace;
-  letter-spacing: 0.14em;
+  font-family: inherit;
+  font-size: clamp(10.5px, 2.36cqw, 23px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.075em;
   text-shadow:
     0 1px 2px #060a288c,
     0 0 7px #0b0d3945;
+  transition: text-shadow 0.32s;
+}
+#instrument .starlink.on-light strong {
+  text-shadow: 0 1px 2px #0b0c25ed, 0 0 5px #070924b8, 0 0 10px #06092866;
 }
 @media (max-aspect-ratio: 4/5) {
   body:where(:has(#journey)).font-sans #map .orbital-stage {
@@ -2758,8 +2789,7 @@ body:where(:has(#journey)).font-sans #map .orbital-stage {
     max-height: 84vw;
   }
   #instrument .starlink strong {
-    font-size: clamp(9.5px, 2.66cqw, 20px);
-    letter-spacing: 0.1em;
+    font-size: clamp(10.5px, 2.66cqw, 20px);
   }
 }
 #picture a {
@@ -3214,12 +3244,28 @@ body:where(:has(#journey)).font-sans .site-header:not(.compact):not(.expanded)::
   }
 }
 /* Reflex — the central glass only. */
+body:where(:has(#journey)).font-sans #heart {
+  border: none;
+  backdrop-filter: none;
+  box-shadow: 0 4px 14px #0a062328, 0 16px 44px -12px #0a06234d;
+}
+#heart canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.83;
+  mask-image: radial-gradient(closest-side, #0004 6%, #0007 39%, #000 81%, #0006 98%);
+}
 body:where(:has(#journey)).font-sans #heart:not([href]) {
   isolation: isolate;
   background:
-    radial-gradient(ellipse 34% 35% at 22% 6%, #fff 0%, #ffffff85 40%, transparent 100%),
-    radial-gradient(ellipse 76% 64% at 75% 98%, var(--glow), transparent 85%),
-    radial-gradient(ellipse at 46% 45%, #080725eb 16%, #131038bf 54%, #ffffffbd 73%);
+    radial-gradient(ellipse 37% 28% at 25% 8%, #fff9, transparent),
+    radial-gradient(ellipse 66% 49% at 76% 98%, var(--glow), transparent),
+    radial-gradient(closest-side, #08071ef5 16%, #131038ce 61%, #10102c68 89%, #fff5);
+  box-shadow: inset 0 -2px 6px #130b3345, 0 10px 30px -9px #0a06234d;
 }
 #heart::before {
   --glass-arc: radial-gradient(
@@ -3241,10 +3287,13 @@ body:where(:has(#journey)).font-sans #heart:not([href]) {
   transform: rotate(var(--glint, 0deg));
   mix-blend-mode: screen;
   background:
-    var(--glass-arc), radial-gradient(ellipse 37% 41% at 89% 78%, var(--sun), transparent 78%),
-    radial-gradient(ellipse 61% 56% at 96% 63%, var(--edge), transparent 86%),
-    radial-gradient(ellipse 55% 68% at 66% 91%, var(--glow), transparent 92%),
-    radial-gradient(ellipse 57% 43% at 9% 20%, var(--spectrum), transparent 94%);
+    var(--glass-arc),
+    radial-gradient(ellipse 24% 17% at 22% 12%, #fffe, #fff3 46%, transparent),
+    radial-gradient(ellipse 33% 29% at 86% 86%, var(--sun), transparent 82%),
+    radial-gradient(ellipse 48% 48% at 99% 69%, var(--edge), transparent 82%),
+    radial-gradient(ellipse 51% 53% at 59% 100%, var(--glow), transparent 95%),
+    radial-gradient(ellipse 44% 50% at 6% 18%, var(--spectrum), transparent 95%),
+    radial-gradient(closest-side, transparent 75%, #fff1 89%, #ffffff52 97%, transparent 100%);
 }
 /* One continuous ray, attenuated behind the menu copy. */
 body:where(:has(#journey)).font-sans #heart[href] {
@@ -3277,12 +3326,28 @@ body:where(:has(#journey)).font-sans #heart[href] {
   max-width: 100%;
   vertical-align: top;
 }
-#heart:not([href]) span {
-  position: relative;
-  z-index: 2;
-  text-shadow:
-    0 1px 3px #06031a,
-    0 0 5px #06031a;
+#heart[href].long-label strong {
+  font-size: clamp(10px, 2.78cqw, 23px);
+  line-height: 1.48;
+}
+#heart[href] .response {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at var(--response-x) var(--response-y), white, transparent 28%);
+  opacity: 0.35;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #heart[href] .response {
+    animation: glass-response 1.45s ease-out both;
+  }
+}
+@keyframes glass-response {
+  0% { opacity: 0; }
+  22% { opacity: 0.9; }
+  100% { opacity: 0.2; }
 }
 
 /* Coda — the last photograph is the end of the NEWS sequence. */
@@ -4556,8 +4621,7 @@ body:where(:has(#journey)).font-sans .site-header.finale .header-logo-dot {
 }
 
 @media (max-width: 600px) {
-  #instrument .starlink:first-of-type strong,
-  #instrument #tails + .starlink strong {
+  #instrument .starlink:nth-of-type(4) strong {
     letter-spacing: 0.035em;
   }
   #resolve .channel:nth-child(3) .track strong {
@@ -4619,7 +4683,10 @@ body:where(:has(#journey)).font-sans .site-header.finale::before {
 }
 
 #heart img {
-  filter: drop-shadow(0 2px 5px rgb(12 4 33 / 42%));
+  position: relative;
+  z-index: 2;
+  transform: scale(0.93);
+  filter: drop-shadow(0 1px 3px rgb(12 4 33 / 32%));
 }
 
 /* Closing spread: the footer stock, catching the last light from the sleeves. */

@@ -1,4 +1,46 @@
 import { gateways as gates } from "@/lib/site"
+import { createTraces } from "./prism-traces"
+
+// Project the same moving planes into a small, inverted glass image. Work in
+// lens radii: the centre magnifies slightly, the edge admits a wider field.
+// Curving the boundary of each face avoids sampling the main canvas pixels.
+function refract(glass, lens, palette, x, y, nx, ny, span, stops, alpha, base = false) {
+  const dx = nx * lens.sx
+  const dy = ny * lens.sy
+  const scale = Math.hypot(dx, dy)
+  const distance = ((x - lens.x) * nx + (y - lens.y) * ny) / scale
+  const bend = 0.76
+  const edge = distance * (1 - bend)
+  if (!base && edge >= 1) return
+
+  // In coordinates aligned to the plane, x / (1 - bend * r²) = distance.
+  // Fit a quadratic through the two rim crossings and the axial intercept.
+  const project = (d) => (2 * d) / (1 + Math.sqrt(1 + 4 * bend * d * d))
+  const middle = project(distance)
+  glass.save()
+  glass.rotate(Math.atan2(dy, dx))
+  glass.globalAlpha = alpha
+  if (!base && edge > -1) {
+    const h = Math.sqrt(1 - edge * edge)
+    glass.beginPath()
+    glass.moveTo(edge, -h)
+    glass.quadraticCurveTo(2 * middle - edge, 0, edge, h)
+    glass.lineWidth = 0.015
+    glass.strokeStyle = "#89e7ff64"
+    glass.stroke()
+    const angle = Math.acos(edge)
+    glass.arc(0, 0, 1, angle, -angle, true)
+    glass.clip()
+    glass.lineWidth = 0.009
+    glass.strokeStyle = "#ffe0aaa3"
+    glass.stroke()
+  }
+  const gradient = glass.createLinearGradient(middle, 0, project(distance + span / scale), 0)
+  for (const [at, color] of stops) gradient.addColorStop(at, palette[color] || color)
+  glass.fillStyle = gradient
+  glass.fillRect(-1, -1, 2, 2)
+  glass.restore()
+}
 
 // Only loaded on the home document. Navigation uses full document requests
 // so that history restores the active chapter and native scroll position.
@@ -84,6 +126,15 @@ export function startPrism() {
       0.93,
     )
   }
+  // The light bands follow the gradient stops of each prism face.
+  function brightBand(i, offset) {
+    return (
+      (i === 0 && offset > 0.54) ||
+      (i === 1 && offset > 0.23 && offset < 0.55) ||
+      (i === 2 && offset < 0.16) ||
+      (i === 3 && offset < 0.08)
+    )
+  }
   // Vary the starting position on each existing trajectory, not the beat.
   function opening() {
     // Test the visible parts of the folds, back to front, once before paint.
@@ -106,12 +157,7 @@ export function startPrism() {
             const [cx, cy, nx, ny] = lines[i]
             const offset = (x - cx) * nx + (y - cy) * ny
             if (offset < 0) continue
-            const light =
-              (i === 0 && offset > 0.54) ||
-              (i === 1 && offset > 0.23 && offset < 0.55) ||
-              (i === 2 && offset < 0.16) ||
-              (i === 3 && offset < 0.08)
-            if (light) {
+            if (brightBand(i, offset)) {
               const u = mirrored ? 1 - x : x
               if (y < 0.36 && (innerWidth <= 800 ? u < 0.89 : Math.abs(x - 0.5) < 0.31)) bright++
               if (y > 0.38 && Math.abs(x - 0.5) < (innerWidth <= 800 ? 0.43 : 0.24)) glare++
@@ -186,29 +232,52 @@ export function startPrism() {
   }
   g.putImageData(im, 0, 0)
   const pattern = ctx.createPattern(grain, "repeat")
+  const heart = $("#heart")
+  const glass = surface(heart, 384, 384)
+  const lens = { x: 0, y: 0, sx: 0, sy: 0 }
+  let lensMoved = false
+  glass.canvas.setAttribute("aria-hidden", "true")
+
+  function locateGlass(box = orb.getBoundingClientRect()) {
+    const field = ctx.canvas.getBoundingClientRect()
+    const ball = heart.getBoundingClientRect()
+    if (!field.width || !field.height || !ball.width) return
+    traces.measure(box)
+    const radius = ball.width / 2
+    const u = (ball.left + radius - field.left) / field.width
+    lens.x = mirrored ? 1 - u : u
+    lens.y = (ball.top + radius - field.top) / field.height
+    lens.sx = ((mirrored ? 0.88 : -0.88) * radius) / field.width
+    lens.sy = (-0.88 * radius) / field.height
+    const size = Math.min(640, Math.ceil(ball.width * Math.max(1.5, devicePixelRatio)))
+    if (glass.canvas.width !== size) glass.canvas.width = glass.canvas.height = size
+    glass.setTransform(size / 2, 0, 0, size / 2, size / 2, size / 2)
+    lensMoved = false
+  }
   function draw() {
     const f = fade ? Math.min(1, (clock - start) / fade) : 1,
       k = f * 0.55 + 0.45 * f * f * (3 - 2 * f)
     current = from.map((rgb, i) => rgb.map((v, j) => Math.round(v + (colors[tone][i][j] - v) * k)))
     const p = current.map((ch) => "rgb(" + ch.join(",") + ")")
-    document.body.style.setProperty("--glow", p[3])
-    stage.style.setProperty("--spectrum", p[2])
-    stage.style.setProperty("--edge", p[4])
-    stage.style.setProperty("--sun", p[5])
+    heart.style.setProperty("--glow", p[3])
+    heart.style.setProperty("--spectrum", p[2])
+    heart.style.setProperty("--edge", p[4])
+    heart.style.setProperty("--sun", p[5])
     // Let the inner highlight drift independently of the colour reflection.
     const tilt = 17 * sin(clock * 0.32) + 8 * sin(clock * 0.17)
-    stage.style.setProperty("--glint", tilt + "deg")
+    heart.style.setProperty("--glint", tilt + "deg")
     const heading = -2.25 + (clock * 2 * PI) / 23 + 0.32 * sin(clock * 0.48) - (tilt * PI) / 180
     const breath = sin((clock * 2 * PI) / 8.8 + 0.48 * sin(clock * 0.34))
     const offset = 51 + 3 * cos(clock * 0.58)
-    const lens = 74 + 27 * breath
+    const arc = 74 + 27 * breath
     // Hold the wide reflection across the upper arc and ease into the original thin edge.
     const spread = Math.min(1, Math.max(0, (breath + 0.72) / 1.54))
-    stage.style.setProperty("--bloom", spread * spread * (3 - 2 * spread) + "%")
-    stage.style.setProperty("--ray-x", 50 + offset * cos(heading) + "%")
-    stage.style.setProperty("--ray-y", 50 + offset * sin(heading) + "%")
-    stage.style.setProperty("--lens-x", lens - 7 * sin(clock * 0.67) + "%")
-    stage.style.setProperty("--lens-y", lens + 7 * sin(clock * 0.67) + "%")
+    heart.style.setProperty("--bloom", spread * spread * (3 - 2 * spread) + "%")
+    heart.style.setProperty("--ray-x", 50 + offset * cos(heading) + "%")
+    heart.style.setProperty("--ray-y", 50 + offset * sin(heading) + "%")
+    heart.style.setProperty("--lens-x", arc - 7 * sin(clock * 0.67) + "%")
+    heart.style.setProperty("--lens-y", arc + 7 * sin(clock * 0.67) + "%")
+    const throughGlass = sel < 0 && !stage.inert && lens.sx !== 0
     const t = clock * 0.29
     function layer(x, y, a, b, stops) {
       const l = ctx.createLinearGradient(x, y, a, b)
@@ -217,6 +286,8 @@ export function startPrism() {
       ctx.fillRect(-3, -3, 7, 7)
     }
     function fold(x, y, r, stops, alpha = 1) {
+      const nx = cos(r), ny = sin(r)
+      if (throughGlass) refract(glass, lens, p, x, y, nx, ny, 0.68, stops, alpha)
       ctx.save()
       ctx.translate(x, y)
       ctx.rotate(r)
@@ -231,12 +302,18 @@ export function startPrism() {
       ctx.restore()
     }
     ctx.setTransform(mirrored ? -1200 : 1200, 0, 0, 800, mirrored ? 1200 : 0, 0)
-    layer(0.07, 0.16, 0.78 + 0.12 * sin(t), 0.67, [
+    const base = [
       [0, 0],
       [0.37, 1],
       [0.74, 2],
       [1, 3],
-    ])
+    ]
+    const end = 0.78 + 0.12 * sin(t)
+    layer(0.07, 0.16, end, 0.67, base)
+    if (throughGlass) {
+      const span = Math.hypot(end - 0.07, 0.51)
+      refract(glass, lens, p, 0.07, 0.16, (end - 0.07) / span, 0.51 / span, span, base, 1, true)
+    }
     const a = [
       [0, 0],
       [0.13, 1],
@@ -276,19 +353,53 @@ export function startPrism() {
   fade = auto ? interval : 0
 
   tone = auto ? sequence[(Math.floor(seed) + 1) % sequence.length] : initial
-  draw()
   const nav = $("header nav"),
     toggle = $("header button")
   const mark = $("#heart img").getAttribute("src")
   const orb = $("#instrument"),
     nodes = all(".starlink"),
     names = nodes.map((n) => n.querySelector("strong").textContent)
-  const heart = $("#heart"),
-    trail = $("#tails").getContext("2d")
+  const traces = createTraces($("#tails").getContext("2d"))
+  let sweep = 0, wakeOpacity = 0
+
+  const spots = nodes.map(() => ({ x: 0, y: 0, lit: null }))
+  let near = null,
+    pointer = null
+  function approach(node) {
+    if (node === near) return
+    near?.classList.remove("near")
+    near = node
+    near?.classList.add("near")
+  }
+  function highlightNearest(box) {
+    if (!pointer || sel >= 0) return
+    let distance = Math.min(60, box.width * 0.12)
+    let nearest = null
+    spots.forEach(({ x, y }, i) => {
+      const d = Math.hypot(pointer.x - box.left - x * box.width, pointer.y - box.top - y * box.height)
+      if (d < distance) {
+        distance = d
+        nearest = nodes[i]
+      }
+    })
+    approach(nearest)
+  }
+  orb.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || sel >= 0) return
+    pointer = { x: e.clientX, y: e.clientY }
+    highlightNearest(orb.getBoundingClientRect())
+  })
+  orb.addEventListener("pointerleave", () => {
+    pointer = null
+    approach(null)
+  })
 
   let locked = false,
     pressed = false
   function select(i) {
+    if (i === sel) return
+    pointer = null
+    approach(null)
     sel = i
     const g = gates[i]
     nodes.forEach((a, n) => a.classList.toggle("active", n === i))
@@ -297,17 +408,19 @@ export function startPrism() {
       heart.target = nodes[i].target || "_self"
       heart.rel = "noopener noreferrer"
       heart.innerHTML =
-        "<span>" +
+        '<i class="response" aria-hidden="true"></i><span>' +
         g.index +
         " / " +
         names[i] +
         "</span><strong>" +
-        g.title +
-        "</strong><em>" +
         g.tagline +
-        "</em>"
-      for (const label of heart.querySelectorAll("strong,em")) {
-        const parts = label.textContent.match(/歌ってみたの|[^・]+・?/g)
+        "</strong>"
+      heart.classList.toggle("long-label", g.tagline.length > 8)
+      const angle = Math.atan2(spots[i].y - 0.5, spots[i].x - 0.5)
+      heart.style.setProperty("--response-x", 50 + 44 * cos(angle) + "%")
+      heart.style.setProperty("--response-y", 50 + 44 * sin(angle) + "%")
+      for (const label of heart.querySelectorAll("strong")) {
+        const parts = label.textContent.match(/レコーディング|歌ってみた|[^・]+・?/g)
         if (parts?.length > 1)
           label.replaceChildren(
             ...parts.map((text) => {
@@ -320,10 +433,11 @@ export function startPrism() {
       }
     } else {
       heart.removeAttribute("href")
-      heart.innerHTML = '<img src="' + mark + '" alt="USI"><span>CREATIVE CORE</span>'
+      heart.innerHTML = '<img src="' + mark + '" alt="USI">'
+      heart.prepend(glass.canvas)
+      if (paused) draw()
     }
   }
-  select(-1)
   let timer
   function leave() {
     clearTimeout(timer)
@@ -379,30 +493,88 @@ export function startPrism() {
   document.addEventListener("pointerdown", (e) => {
     if (!orb.contains(e.target)) select(-1)
   })
+  // Sample the foremost fold at each dot without reading canvas pixels.
+  // A glint is triggered on entry only, never on first paint or while resting.
+  let lastSample = -1
+  function sampleLight(force = false) {
+    if (!force && clock - lastSample < 0.08) return
+    const box = orb.getBoundingClientRect()
+    const field = ctx.canvas.getBoundingClientRect()
+    if (!field.width || !field.height || !box.width) return
+    highlightNearest(box)
+    const lines = []
+    place(times, (x, y, r) => lines.push([x, y, cos(r), sin(r)]))
+    function inLight(spot, shift) {
+      const u = (box.left - field.left + spot.x * box.width + shift) / field.width
+      const x = mirrored ? 1 - u : u
+      const y = (box.top - field.top + spot.y * box.height) / field.height
+      for (let j = lines.length - 1; j >= 0; j--) {
+        const [cx, cy, nx, ny] = lines[j]
+        const offset = (x - cx) * nx + (y - cy) * ny
+        if (offset < 0) continue
+        return brightBand(j, offset)
+      }
+      return false
+    }
+    spots.forEach((spot, i) => {
+      const bright = inLight(spot, spot.labelCenter)
+      if (bright !== spot.bright) nodes[i].classList.toggle("on-light", bright)
+      spot.bright = bright
+      const lit = inLight(spot, 0)
+      if (!force && !locked && sel < 0 && lit && spot.lit === false && clock - lastSample < 0.2)
+        nodes[i].classList.add("glint")
+      spot.lit = lit
+    })
+    lastSample = clock
+  }
+  for (const node of nodes) {
+    node.addEventListener("animationend", () => node.classList.remove("glint"))
+  }
+  // Ease long labels away from the right edge and the left side of the
+  // lens. Keep the labels upright and measure them only on resize.
+  let r = 407
+  function sizeOrb(initial = false) {
+    const box = orb.getBoundingClientRect()
+    if (!box.width) return
+    locateGlass(box)
+    r = box.width < 290 ? 426 : 407
+    const gutter = Math.min(20, innerWidth * 0.046)
+    const leftClearance = box.width * (0.5 - r / 1000)
+    const minX = gutter - box.left
+    const lensEdge = (box.width - heart.offsetWidth) / 2
+    nodes.forEach((node, i) => {
+      const label = node.querySelector("strong").getBoundingClientRect()
+      const dot = node.querySelector("i").getBoundingClientRect()
+      const extent = label.right - dot.left - dot.width / 2
+      spots[i].labelCenter = extent - label.width / 2
+      spots[i].limit = (1000 * (innerWidth - box.left - extent - gutter)) / box.width
+      const room = Math.max(minX, lensEdge - extent - 12)
+      spots[i].west = (1000 * Math.max(0, leftClearance - room)) / box.width
+    })
+    tickOrb()
+    sampleLight(true)
+    if (initial === true || paused || locked) {
+      draw()
+      traces.paint(orbit, sweep, wakeOpacity, spots, r)
+    }
+  }
   function tickOrb() {
-    // Read once before positioning the eight links, not after each layout change.
-    const width = orb.clientWidth
-    const r = width < 290 ? 426 : 407
-    orb.style.setProperty("--axis", -32 + 49 * sin(0.18 * orbit) + "deg")
-    orb.style.setProperty("--spin", orbit * 14 + "deg")
-    trail.clearRect(0, 0, 1000, 1000)
     // The eight link lenses are the only orbiting bodies. Never rotate the lettering.
     nodes.forEach((el, i) => {
       const b = ((i * 45 - 112.5) * PI) / 180 + orbit * 0.107
-      const shift = i === 0 ? Math.max(0, Math.min(84, (435 - width) * 0.58)) * cos(b) ** 6 : 0
-      const x = 500 + r * cos(b) - shift,
+      const natural = 500 + r * cos(b)
+      const excess = natural - spots[i].limit + 36
+      const shift = excess > 0
+        ? excess - 36 * (1 - Math.exp(-excess / 36))
+        : spots[i].west * Math.max(0, -cos(b)) ** 2
+      const x = natural - shift,
         y = 500 + r * sin(b)
+      spots[i].x = x / 1000
+      spots[i].y = y / 1000
       el.style.left = x / 10 + "%"
       el.style.top = y / 10 + "%"
-      const grad = trail.createLinearGradient(500 + r * cos(b - 0.56), 500 + r * sin(b - 0.56), x, y)
-      grad.addColorStop(0, "#ffffff00")
-      grad.addColorStop(0.54, "#fffb")
-      grad.addColorStop(1, "white")
-      trail.strokeStyle = grad
-      trail.lineWidth = 2.5
-      trail.beginPath()
-      trail.arc(500 - shift, 500, r, b - 0.56, b)
-      trail.stroke()
+      spots[i].angle = b
+      spots[i].center = 500 - shift
     })
   }
   const paper = $("#signals"),
@@ -489,6 +661,9 @@ export function startPrism() {
     cue.style.opacity = stop.style.opacity = 1 - close
     cue.style.visibility = stop.style.visibility = close === 1 ? "hidden" : "visible"
     art.firstChild.style.transform = "scale(" + (1 + zoom * 3.7) + ")"
+    // On history restoration the first layout can be under a NEWS poster.
+    // Remap the lens once the hero is visible, before the next frame's writes.
+    lensMoved = true
     paper.style.setProperty("--paper", ease(1.39, 1.84, travel))
     paper.style.setProperty("--text", ease(1.58, 1.92, travel))
     showStage(p, land, open, travel, box)
@@ -508,10 +683,12 @@ export function startPrism() {
 
   reveal()
 
+  let drift = 1
   function step(ms) {
     frame = 0
     if (!visible || covered || paused || document.hidden) return
     if (ms - last >= 16) {
+      if (lensMoved && !stage.inert) locateGlass()
       const dt = Math.min(0.08, (ms - last) / 1000)
       last = ms
       clock += dt
@@ -520,11 +697,31 @@ export function startPrism() {
         current = colors[tone]
         target(nextColor())
       }
-      if (!locked && sel < 0 && !pressed && !stage.inert) {
-        orbit += dt * 0.7
-        tickOrb()
+      if (!stage.inert) sampleLight()
+      const tempo = 0.92 + 0.13 * sin(clock * 0.47)
+      if (!locked && !stage.inert) {
+        // Coast into a hover, then ease back into the phrase on release.
+        const resting = near || sel >= 0 || pressed
+        const targetSpeed = resting ? 0 : 1
+        drift += (targetSpeed - drift) * (1 - Math.exp(-dt / (resting ? 0.13 : 0.55)))
+        if (pressed || drift < 0.005) drift = 0
+        if (drift > 0) {
+          // Avoid a visible jump on the outer highlight after a missed frame.
+          const travel = Math.min(dt, 1 / 30) * drift * tempo
+          orbit += travel
+          // Only the highlight surges; the links keep their readable pace.
+          const pulse = (0.5 + 0.5 * sin(orbit * 0.79 - 0.75)) ** 7
+          sweep += travel * (0.11 + 0.78 * pulse)
+          tickOrb()
+        }
       }
       draw()
+      if (!stage.inert && (!locked || wakeOpacity > 0)) {
+        const opacity = locked ? 0 : drift
+        wakeOpacity += (opacity - wakeOpacity) * (1 - Math.exp(-dt / 0.18))
+        if (wakeOpacity < 0.01 && opacity === 0) wakeOpacity = 0
+        traces.paint(orbit, sweep, wakeOpacity, spots, r)
+      }
     }
     frame = requestAnimationFrame(step)
   }
@@ -539,13 +736,19 @@ export function startPrism() {
   function syncMotion() {
     paused = media.matches
     auto = !paused
+    if (paused && wakeOpacity > 0) {
+      wakeOpacity = 0
+      traces.paint(orbit, sweep, 0, spots, r)
+    }
     document.body.classList.toggle("still", paused)
     stop.hidden = paused
     wake()
   }
   media.addEventListener("change", syncMotion)
   syncMotion()
-  tickOrb()
+  sizeOrb(true)
+  window.addEventListener("resize", sizeOrb)
+  document.fonts.ready.then(sizeOrb)
   function turnSleeves() {
     const disc = document.querySelector(".mini-vinyl")
     if (disc) {

@@ -16,6 +16,11 @@ export const newsItems: NewsItem[] = [
       alt: "日本武道館での「暁」の共演。大旗が舞う舞台で演舞するよさこい國士舞双と吟詠家・林 煌彩",
       width: 2200,
       height: 1262,
+      localVariants: [
+        { src: "/news-media/authored/kokushimusou-akatsuki-budokan/cover-884219ed5bc1ad608ddbefa9-240.webp", width: 240 },
+        { src: "/news-media/authored/kokushimusou-akatsuki-budokan/cover-22c9a03c048ee825ea32cbdd-768.webp", width: 768 },
+        { src: "/news-media/authored/kokushimusou-akatsuki-budokan/cover-8caf34422f4e78d4fe787019-1600.webp", width: 1600 },
+      ],
     },
     bodyImages: [{
       src: "/news-media/kokushimusou-akatsuki.jpg",
