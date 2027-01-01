@@ -58,7 +58,7 @@ export function journeyScript(host: string, site: string, production: boolean): 
     var last='',lastTime=0;
     d.addEventListener('click',function(e){
       try{
-        if(!allowed() || !(e.target instanceof Element))return;
+        if(e.defaultPrevented || !allowed() || !(e.target instanceof Element))return;
         var a=e.target.closest('a[href]');if(!a)return;
         var to=new URL(a.href,w.location.href);
         if(to.hostname!=='reserve.united-studio.com'||to.protocol!=='https:'||!/^\/(?:book|auth\/(?:login|sign-up))?\/?$/.test(to.pathname))return;
@@ -72,6 +72,6 @@ export function journeyScript(host: string, site: string, production: boolean): 
           source_site:site,source_page:page,link_position:pos
         });
       }catch(e){}
-    },true);
+    },false); // Bubble after the ORB has decided whether this tap only selects a menu item.
   })(window,document);`
 }

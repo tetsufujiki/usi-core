@@ -5,14 +5,15 @@ import { Edition } from "@/components/edition"
 import { ArchiveIndex } from "@/components/archive-index"
 import { getArchiveItems } from "@/lib/archive"
 
+const title = "音楽制作実績｜作曲・編曲・レコーディング｜ユナイテッドスタジオ株式会社"
+const description = "アーティストの楽曲から企業向けの音源まで、ユナイテッドスタジオの制作実績をご紹介します。作曲・編曲、レコーディング、ミックス、マスタリングなどの担当工程から作品を探せます。"
 export const metadata: Metadata = {
-  title: "Archive｜ユナイテッドスタジオ株式会社",
-  description:
-    "ユナイテッドスタジオ株式会社が関わるアーティスト作品、楽曲提供、作編曲、ミックス・マスタリング、自社レーベル、企業向けサウンド開発などの制作アーカイブです。",
+  title: { absolute: title },
+  description,
   alternates: { canonical: "/archive" },
   ...shareMetadata({
-    title: "Archive | United Studio Inc",
-    description: "アーティスト、作品、配信リンク、担当範囲からたどるUnited Studioの制作アーカイブ。",
+    title,
+    description,
     url: "/archive",
   }),
 }
@@ -23,13 +24,20 @@ export default async function ArchivePage({
   searchParams: Promise<{ category?: string }>
 }) {
   const { category } = await searchParams
+  const works = getArchiveItems()
 
   return (
     <Edition page="archive">
       <div className="archive-page">
-        <ArchiveIndex initial={category} works={getArchiveItems()} />
+        <ArchiveIndex initial={category} works={works} />
       </div>
-      <SectionJsonLd type="CollectionPage" name="Archive" path="/archive" />
+      <SectionJsonLd
+        type="CollectionPage"
+        name="音楽制作実績"
+        path="/archive"
+        description={description}
+        works={category ? works.filter((work) => work.categories.some((c) => c === category)) : works}
+      />
     </Edition>
   )
 }

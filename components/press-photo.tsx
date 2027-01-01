@@ -24,10 +24,20 @@ export function PressPhoto({
 }) {
   const pic = item.featuredImage
   const alt = pic?.alt || item.title
-  const fallback = <img src={pic?.src || "/og-image.jpg"} loading={priority ? "eager" : "lazy"} alt={alt} />
-  return pic?.r2 ? (
-    <NewsR2Image asset={pic.r2} sizes={sizes} priority={priority} alt={alt} fallback={fallback} />
-  ) : (
-    fallback
+  if (pic?.r2) {
+    return <NewsR2Image asset={pic.r2} sizes={sizes} priority={priority} alt={alt} fallback={pic.src} />
+  }
+  const srcSet = pic?.localVariants && pic.width
+    ? [...pic.localVariants, pic].map(({ src, width }) => `${src} ${width}w`).join(", ")
+    : undefined
+  return (
+    <img
+      alt={alt}
+      sizes={srcSet ? sizes : undefined}
+      srcSet={srcSet}
+      src={pic?.src || "/og-image.jpg"}
+      loading={priority ? "eager" : "lazy"}
+      decoding="async"
+    />
   )
 }

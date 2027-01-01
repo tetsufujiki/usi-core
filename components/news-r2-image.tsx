@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useState, type ImgHTMLAttributes, type ReactNode } from "react"
+import { useCallback, useState, type ImgHTMLAttributes, type ReactElement } from "react"
 import { preload } from "react-dom"
 import type { NewsR2Image as R2Asset } from "@/lib/news/types"
 
@@ -11,7 +11,7 @@ type Props = Pick<ImgHTMLAttributes<HTMLImageElement>, "alt" | "className"> & {
   asset: R2Asset
   sizes: string
   priority?: boolean
-  fallback: ReactNode
+  fallback: string | ReactElement
 }
 
 export function NewsR2Image({ asset, sizes, priority, fallback, ...props }: Props) {
@@ -20,7 +20,18 @@ export function NewsR2Image({ asset, sizes, priority, fallback, ...props }: Prop
   const imageRef = useCallback((image: HTMLImageElement | null) => {
     if (image?.complete && !image.naturalWidth) setFailed(true)
   }, [])
-  if (failed) return fallback
+  // Passing an eager <img> through the server boundary preloads it even
+  // when R2 succeeds. Only construct the native fallback after an error.
+  if (failed) return typeof fallback === "string" ? (
+    <img
+      {...props}
+      src={fallback}
+      width={asset.width}
+      height={asset.height}
+      loading={priority ? "eager" : "lazy"}
+      decoding="async"
+    />
+  ) : fallback
 
   const src = assetUrl(asset.key)
   const srcSet = [...(asset.variants ?? []), asset]

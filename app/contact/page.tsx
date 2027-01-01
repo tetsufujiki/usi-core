@@ -7,12 +7,12 @@ import { ExternalLink } from "@/components/external-link"
 import { externalLinks } from "@/lib/site"
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: { absolute: "お問い合わせ・スタジオ予約｜ユナイテッドスタジオ株式会社" },
   description:
-    "ユナイテッドスタジオ株式会社へのお問い合わせ。歌ってみた、よさこい制作、会社・業務のご相談窓口をご案内します。",
+    "ユナイテッドスタジオ株式会社へのお問い合わせ。録音・楽曲制作、スタジオ予約、歌ってみた、よさこい制作、会社・業務の窓口をご案内します。",
   alternates: { canonical: "/contact" },
   ...shareMetadata({
-    title: "Contact | United Studio Inc",
+    title: "お問い合わせ・スタジオ予約｜ユナイテッドスタジオ株式会社",
     description: "ユナイテッドスタジオ株式会社へのお問い合わせ。",
     url: "/contact",
   }),
@@ -20,9 +20,22 @@ export const metadata: Metadata = {
 
 const purposeCards = [
   {
+    title: "録音・楽曲制作",
+    description: (
+      <ExternalLink showIcon={false} href={externalLinks.reserve} className="purpose-details">
+        スタジオの空き状況・予約
+      </ExternalLink>
+    ),
+    action: (
+      <ExternalLink showIcon={false} href={`${externalLinks.studio}/contact`}>
+        録音・制作を相談する
+      </ExternalLink>
+    ),
+  },
+  {
     title: "歌ってみた",
     description: (
-      <ExternalLink showIcon={false} href={externalLinks.utattemita} className="uta-details">
+      <ExternalLink showIcon={false} href={externalLinks.utattemita} className="purpose-details">
         Utattemitaで料金・内容を見る
       </ExternalLink>
     ),
@@ -34,19 +47,23 @@ const purposeCards = [
   },
   {
     title: "よさこい制作",
-    description: "楽曲・演舞制作のご相談は、Yosakoiサイトへ。",
-    action: <ExternalLink showIcon={false} href={externalLinks.yosakoi}>Yosakoiサイトへ</ExternalLink>,
+    description: "チームの演舞に合わせた楽曲制作について。",
+    action: (
+      <ExternalLink showIcon={false} href={`${externalLinks.yosakoi}/contact`}>
+        よさこい制作を相談する
+      </ExternalLink>
+    ),
   },
   {
     title: "会社・業務",
-    description: "会社・業務に関するご相談は、このページのフォームで受け付けています。",
-    action: <a href="#business-form">BUSINESS FORM</a>,
+    description: "取材のご依頼や当社の事業・活動について。",
+    action: <a href="#business-form">お問い合わせフォームへ</a>,
   },
 ]
 
 export default function ContactPage() {
   return (
-    <Edition page="contact" title="相談する　 /　用途に合わせた窓口をご案内します。">
+    <Edition page="contact" title="ご相談の内容に合わせて、窓口をお選びください。">
       <div className="inner static">
         {/* Purpose selection */}
         <section aria-labelledby="purpose-heading">

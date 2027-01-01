@@ -25,8 +25,8 @@ export function ArchiveCard({
           <p>WORKS MEMORY</p>
           <h2 id={position === 1 ? "archive-heading" : undefined}>制作の記録</h2>
         </div>
-        <a className="system-link" href="/archive">
-          OPEN ARCHIVE
+        <a className="system-link" href={"/archive#" + work.id} aria-label={work.title + "の制作詳細を見る"}>
+          VIEW WORK
         </a>
       </div>
       <div className="pressing">
@@ -58,7 +58,7 @@ export function ArchiveCard({
           ))}
         </div>
         <div className="nameplate">
-          <h3 className="font-bold">{work.title}</h3>
+          <h3 className="font-bold"><a href={"/archive#" + work.id}>{work.title}</a></h3>
           <p className="font-mono">{work.artist || work.client}</p>
           {(work.format || work.collectionTitle) && (
             <p>{[work.format, work.collectionTitle].filter(Boolean).join(" · ")}</p>

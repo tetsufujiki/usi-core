@@ -1,6 +1,7 @@
 import { articleImage } from "@/lib/news/article-image"
 import { SITE_DESCRIPTION, SITE_NAME, SITE_NAME_JA, SITE_TITLE, SITE_URL } from "@/lib/site"
 import type { NewsItem } from "@/lib/news/types"
+import type { ArchiveItem } from "@/lib/archive"
 
 const organizationId = SITE_URL + "/#organization"
 const websiteId = SITE_URL + "/#website"
@@ -63,10 +64,12 @@ export function SiteJsonLd() {
   return <JsonLd data={siteSchema} />
 }
 
-export function SectionJsonLd({ type, name, path }: {
+export function SectionJsonLd({ type, name, path, description, works }: {
   type: "AboutPage" | "ContactPage" | "CollectionPage"
   name: string
   path: string
+  description?: string
+  works?: ArchiveItem[]
 }) {
   const url = SITE_URL + path
   return (
@@ -77,6 +80,24 @@ export function SectionJsonLd({ type, name, path }: {
         "@id": url + "#webpage",
         url,
         name,
+        description,
+        publisher: { "@type": "Organization", "@id": organizationId, name: SITE_NAME_JA, url: SITE_URL },
+        mainEntity: works && {
+          "@type": "ItemList",
+          name,
+          numberOfItems: works.length,
+          itemListElement: works.map((work, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            item: {
+              "@type": "CreativeWork",
+              url: url + "#" + work.id,
+              name: work.title,
+              description: [work.artist || work.client, work.summary, work.roles.join("・")].filter(Boolean).join(" / "),
+              contributor: { "@id": organizationId },
+            },
+          })),
+        },
         inLanguage: "ja",
         isPartOf: { "@id": websiteId },
         ...(type === "AboutPage" ? { about: { "@id": organizationId } } : {}),

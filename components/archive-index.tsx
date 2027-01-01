@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { archiveCategoryLabels, type ArchiveItem } from "@/lib/archive"
 import { getYouTubeVideoId } from "@/lib/archive/youtube"
+import { externalLinks } from "@/lib/site"
+import { audiobooks } from "@/lib/archive/audiobooks"
 import { Search, clean, useFilters } from "./edition-filter"
 
 const tones = [
@@ -26,6 +28,46 @@ function image(w: ArchiveItem) {
     (id ? "https://img.youtube.com/vi/" + id + "/hqdefault.jpg" : undefined)
   )
 }
+function BookList() {
+  const [filter, setFilter] = useState("")
+  const query = clean(filter)
+  const matches = audiobooks.filter(({ title, narrator }) => clean(title + narrator).includes(query))
+  return (
+    <section className="book-list" aria-label="オーディオブック制作作品">
+      <h3>audiobook.jp で聴く</h3>
+      <div className="book-search">
+        <Search placeholder="書名・ナレーター名" value={filter} onChange={setFilter} />
+        <span role="status">{matches.length} / {audiobooks.length} 作品</span>
+      </div>
+      <ul key={query}>
+        {matches.map(({ id, title, narrator }) => (
+          <li key={id}>
+            <a href={"https://audiobook.jp/product/" + id} target="_blank" rel="noopener noreferrer">
+              {title}
+              <small>朗読　{narrator}</small>
+            </a>
+          </li>
+        ))}
+        {!matches.length && <li>該当する作品がありません。</li>}
+      </ul>
+    </section>
+  )
+}
+
+function Consultation({ work }: { work: ArchiveItem }) {
+  const has = (key: ArchiveItem["categories"][number]) => work.categories.includes(key)
+  if (has("licensing") || has("corporate")) {
+    const label = has("licensing") ? "音楽の利用" : work.workType === "audiobook" ? "音声制作" : "企業向けの音楽制作"
+    return <a className="lit" href="/contact#business-form">{label}を相談する</a>
+  }
+  const label = has("composition") || has("arrangement") ? "楽曲制作・編曲"
+    : has("recording") ? "レコーディング" : "ミックス・マスタリング"
+  return (
+    <a className="lit" href={externalLinks.studio + "/contact"} target="_blank" rel="noopener noreferrer">
+      {label}を相談する
+    </a>
+  )
+}
 function Links({ work }: { work: ArchiveItem }) {
   return (
     <div className="destinations">
@@ -45,6 +87,7 @@ function Links({ work }: { work: ArchiveItem }) {
           関連サイト
         </a>
       )}
+      <Consultation work={work} />
     </div>
   )
 }
@@ -174,6 +217,18 @@ function Featured({ works, total }: { works: ArchiveItem[]; total: number }) {
 }
 
 export function ArchiveIndex({ works, initial }: { works: ArchiveItem[]; initial?: string }) {
+  useEffect(() => {
+    const reveal = () => {
+      const entry = document.getElementById(location.hash.slice(1))
+      if (!(entry instanceof HTMLDetailsElement) || entry.parentElement?.id !== "records") return
+      entry.open = true
+      entry.querySelector("summary")?.focus({ preventScroll: true })
+      entry.scrollIntoView({ block: "start", behavior: "instant" })
+    }
+    reveal()
+    window.addEventListener("hashchange", reveal)
+    return () => window.removeEventListener("hashchange", reveal)
+  }, [])
   const { params, q, change } = useFilters(initial ? { category: initial } : {})
   const value = params.get("category") || "",
     cat = Object.hasOwn(archiveCategoryLabels, value) ? value : ""
@@ -222,6 +277,7 @@ export function ArchiveIndex({ works, initial }: { works: ArchiveItem[]; initial
             const badge = mark ? <span className={"thumb client-mark " + mark} aria-hidden="true" /> : null
             return (
               <details
+                id={w.id}
                 key={w.id}
                 name="work"
                 onToggle={(e) => {
@@ -265,6 +321,7 @@ export function ArchiveIndex({ works, initial }: { works: ArchiveItem[]; initial
                     <p>{w.summary}</p>
                     <p>{w.roles.join("・")}</p>
                     <Links work={w} />
+                    {w.id === "otobank-audiobook-audio" && <BookList />}
                   </div>
                 </div>
               </details>

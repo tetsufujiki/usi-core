@@ -45,6 +45,8 @@ export type NewsItem = {
     alt: string
     width?: number
     height?: number
+    /** Smaller, uncropped static variants for covers not published to R2. */
+    localVariants?: { src: string; width: number }[]
     r2?: NewsR2Image
   }
   bodyImages?: { src: string; alt: string; r2: NewsR2Image }[]
