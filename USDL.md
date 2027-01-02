@@ -81,7 +81,15 @@ Cloudflare b3cff921 100%。TOP・NEWS・20周年・CONTACT・CSSの公開応答�
 
 2027-01-01 JST｜[共通寸法](app/globals.css)・[TOP](public/prism-home.css)・[下層](public/prism-edition.css)。モバイルで主見出しとの強弱をつけるため、幅767px以下はヘッダーの英文社名を12px、高さをclamp(56px, 12svh - 17px, 106px)に統一。縮小時は46px（高さ550px以下のTOPは従来の44px）。従来の字間比率・ウェイト・光点・44pxのメニューボタンと、768px以上およびフッターの社名は維持。
 
+## 正式採用・公開確認済み｜NEWS記事とオーディオブック
+
+[記事](app/news/[slug]/page.tsx)の冒頭と本文から前後へ進めるよう、PCは左の欄、スマホはヘッダー直下にナビを配置。#594eb5で区別し、記事ナビのALL NEWSの点はぼかさない。[横スワイプ](components/news-reader.tsx)は左でOLDER、右でNEWER。画面端・縦移動・リンク操作・テキスト選択を優先。末尾の記事名付きリンクを維持。
+
+[月別41記事](lib/news/audiobook-issues.ts)の見出しは制作＋代表書名＋年月。原著出版の新しい順、未確認は末尾。配信確認済みの作品はPC左、スマホ右に書影を置き、[Archive](components/archive-index.tsx)の月別制作記事リンクから該当作品へ。
+
 ## 変更履歴
+
+2027-01-02 JST｜[PR #77](https://github.com/tetsufujiki/usi-core/pull/77)・[公開実装 f696832](https://github.com/tetsufujiki/usi-core/tree/f696832d6e5b286c0e178eb6641eb5aea8ef091d)。本番100%配信を確認。全195記事を含む247件一致。Chrome 1360・WebKit 375/390/430で書影と幅、1360/390で作品アンカーを確認。ジェスチャーは隔離環境、実機Safari未確認。
 
 2027-01-01 20:18 JST｜[公開実装 4fb4e6a](https://github.com/tetsufujiki/usi-core/tree/4fb4e6adcc1070e548a7c15983eec488d1bf10eb)（PR #75）。モバイルの英文社名とヘッダー高を調整。Cloudflare 6393f1d1 100%、195記事を含む255件一致。WebKit 360/375/393/430/767/768px、Chrome 390/1440px。393×695のTOPで12px・高さ約67px、メニュー開閉・縮小時も確認。実機Safariは未確認。
 2027-01-01 17:48 JST｜[公開実装 5420257](https://github.com/tetsufujiki/usi-core/tree/54202573ee38afa8a00e672a21d90510eb9ebb10)（PR #73）。TOPの外周光と背景の緩急、CONTACTの初動を改善。Cloudflare bb01b348 100%、195記事を含む255件一致。Chrome 1440px・WebKit 390pxで初動・動き軽減、CONTACTは375/430pxやフォント遅延時も確認。実機Safari・フォーム実送信は対象外。
