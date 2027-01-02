@@ -814,8 +814,7 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .solar-letter .solar-seal img { width: 100%; aspect-ratio: 4/3; margin: 0; border-radius: 0; }
 @media (max-width: 640px) {
   .solar-story .articleHead h1 { font-size: 7.1vw; }
-  .solar-story .articleHead { gap: 2rem; margin-bottom: 2.75rem; }
-  .solar-story .articleHead figure { margin-inline: calc(50% - 50vw); }
+  .solar-story .articleHead figure { margin: 2rem calc(50% - 50vw) 2.75rem; }
   .solar-letter p.pledge { font-size: 1.35em; }
 }
 .front[href="/news/20th-anniversary"] {
