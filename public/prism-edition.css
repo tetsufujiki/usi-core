@@ -1265,6 +1265,20 @@ details[open] .plus:after {
   gap: 6%;
   margin-bottom: clamp(65px, 7vw, 128px);
 }
+@media (width > 800px) {
+  /* Keep navigation at the top while centering the date and headline below it. */
+  .articleHead > div {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+  .articleHead .metadata {
+    margin-top: auto;
+  }
+  .articleHead h1 {
+    margin-bottom: auto;
+  }
+}
 .readingNav,
 .articleBody aside a,
 .adjacent .micro,
