@@ -4,6 +4,7 @@ import { migrateCmsFeaturedImage } from "./cms-media"
 import authoredMedia from "./authored-media.json"
 import generatedRedirects from "./generated/redirects.json"
 import generatedPosts from "./generated/posts.json"
+import { audiobookIssues } from "./audiobook-issues"
 import { newsItems } from "./mock-data"
 import type { ImportedNewsItem, NewsItem, NewsSource } from "./types"
 
@@ -163,7 +164,19 @@ const manualOnlyNews = newsItems.filter(
 )
 const legacyNewsItems = [...mergedGeneratedNews, ...manualOnlyNews].filter(
   (item) => !EXCLUDED_NEWS_SLUGS.has(item.slug),
-)
+).map((item): NewsItem => {
+  const issue = audiobookIssues.get(item.wpId ?? -1)
+  if (!issue) return item
+  return {
+    ...item,
+    title: issue.title,
+    modifiedAt: "2027-01-02",
+    excerpt: issue.description,
+    contentHtml: undefined,
+    body: issue.books.map(book => [book.title, book.author, book.narrator, book.summary].join(" ")),
+    featuredImage: item.featuredImage && { ...item.featuredImage, alt: issue.title },
+  }
+})
 const reservedSlugs = new Set([
   ...legacyNewsItems.map((item) => item.slug),
   ...EXCLUDED_NEWS_SLUGS,

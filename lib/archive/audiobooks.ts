@@ -1,3 +1,5 @@
+export const audiobookUrl = (id: string) => "https://audiobook.jp/product/" + id
+
 // Matched against USI's 2008–2011 production notices. Display current audiobook.jp
 // credits. See README.md for title and credit checks; the ID alone is not enough.
 export const audiobooks = [

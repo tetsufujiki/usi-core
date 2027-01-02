@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { archiveCategoryLabels, type ArchiveItem } from "@/lib/archive"
 import { getYouTubeVideoId } from "@/lib/archive/youtube"
 import { externalLinks } from "@/lib/site"
-import { audiobooks } from "@/lib/archive/audiobooks"
+import { audiobooks, audiobookUrl } from "@/lib/archive/audiobooks"
 import { Search, clean, useFilters } from "./edition-filter"
 
 const tones = [
@@ -28,7 +28,8 @@ function image(w: ArchiveItem) {
     (id ? "https://img.youtube.com/vi/" + id + "/hqdefault.jpg" : undefined)
   )
 }
-function BookList() {
+type Reports = Record<string, { label: string; href: string }>
+function BookList({ reports }: { reports: Reports }) {
   const [filter, setFilter] = useState("")
   const query = clean(filter)
   const matches = audiobooks.filter(({ title, narrator }) => clean(title + narrator).includes(query))
@@ -42,10 +43,15 @@ function BookList() {
       <ul key={query}>
         {matches.map(({ id, title, narrator }) => (
           <li key={id}>
-            <a href={"https://audiobook.jp/product/" + id} target="_blank" rel="noopener noreferrer">
+            <a href={audiobookUrl(id)} target="_blank" rel="noopener noreferrer">
               {title}
               <small>朗読　{narrator}</small>
             </a>
+            {reports[id] && (
+              <a className="book-report-link" href={reports[id].href} aria-label={title + "｜" + reports[id].label + "の制作記事"}>
+                {reports[id].label}の制作記事
+              </a>
+            )}
           </li>
         ))}
         {!matches.length && <li>該当する作品がありません。</li>}
@@ -216,7 +222,7 @@ function Featured({ works, total }: { works: ArchiveItem[]; total: number }) {
   )
 }
 
-export function ArchiveIndex({ works, initial }: { works: ArchiveItem[]; initial?: string }) {
+export function ArchiveIndex({ works, initial, reports }: { works: ArchiveItem[]; initial?: string; reports: Reports }) {
   useEffect(() => {
     const reveal = () => {
       const entry = document.getElementById(location.hash.slice(1))
@@ -321,7 +327,7 @@ export function ArchiveIndex({ works, initial }: { works: ArchiveItem[]; initial
                     <p>{w.summary}</p>
                     <p>{w.roles.join("・")}</p>
                     <Links work={w} />
-                    {w.id === "otobank-audiobook-audio" && <BookList />}
+                    {w.id === "otobank-audiobook-audio" && <BookList reports={reports} />}
                   </div>
                 </div>
               </details>

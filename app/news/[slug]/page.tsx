@@ -1,11 +1,14 @@
 import { anniversaryMessage, reserveBlocks } from "@/lib/news/authored"
 import { articleImage } from "@/lib/news/article-image"
+import { audiobookIssues } from "@/lib/news/audiobook-issues"
+import { AudiobookReport } from "@/components/audiobook-report"
 import { shareMetadata } from "@/lib/share-metadata"
 import type { Metadata } from "next"
 import { Edition } from "@/components/edition"
 import { notFound } from "next/navigation"
 import { PressPhoto } from "@/components/press-photo"
 import { NewsR2Image } from "@/components/news-r2-image"
+import { NewsReader } from "@/components/news-reader"
 import { CmsNewsBody } from "@/components/cms-news-body"
 import { BreadcrumbJsonLd, NewsArticleJsonLd } from "@/components/json-ld"
 import { getNewsItemBySlug, getNewsList } from "@/lib/news"
@@ -57,7 +60,14 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
   const currentIndex = news.findIndex((newsItem) => newsItem.id === item.id)
   const newerItem = currentIndex > 0 ? news[currentIndex - 1] : undefined
   const olderItem = currentIndex >= 0 ? news[currentIndex + 1] : undefined
+  const newer = newerItem && (
+    <a className="newer" href={newerItem.href} title={newerItem.title} aria-label={`NEWER：${newerItem.title}`}>NEWER</a>
+  )
+  const older = olderItem && (
+    <a className="older" href={olderItem.href} title={olderItem.title} aria-label={`OLDER：${olderItem.title}`}>OLDER</a>
+  )
   const body = item.contentHtml && migrateCmsBody(item.contentHtml)
+  const issue = audiobookIssues.get(item.wpId ?? -1)
   const bodyClass = "news-content"
 
   return (
@@ -69,12 +79,18 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
           { name: item.title, path: "/news/" + encodeURIComponent(item.slug) },
         ]}
       />
-      <div className={item.slug === "20th-anniversary" ? "inner story solar-story" : "inner story"}>
+      <NewsReader
+        className={item.slug === "20th-anniversary" ? "inner story solar-story" : "inner story"}
+        newer={newerItem?.href}
+        older={olderItem?.href}
+      >
         <div className="articleHead">
           <div>
-            <a className="lit" href="/news">
-              ALL NEWS
-            </a>
+            <nav className="readingNav micro" aria-label="記事の移動">
+              {newer}
+              <a className="lit" href="/news">ALL NEWS</a>
+              {older}
+            </nav>
             <div className="metadata micro">
               <time dateTime={item.date}>{item.date.replaceAll("-", ".")}</time>
               <span>{item.category.toUpperCase()}</span>
@@ -98,9 +114,13 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
             <a href="/news">NEWS</a>
             <i />
             {item.date.replaceAll("-", ".")}
+            <nav className="readingSteps" aria-label="本文から前後の記事へ">
+              {newer}
+              {older}
+            </nav>
           </aside>
           <article>
-            {item.slug === "20th-anniversary" ? (
+            {issue ? <AudiobookReport issue={issue} /> : item.slug === "20th-anniversary" ? (
               <div className="news-content solar-letter">
                 {anniversaryMessage.map(({ text, tone }) => (
                   <p className={tone} key={text}>
@@ -169,6 +189,8 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
             ) : null}
           </article>
         </div>
+      </NewsReader>
+      <div className="inner">
         <nav className="adjacent" aria-label="前後のNews記事">
           {newerItem && (
             <a href={newerItem.href}>
@@ -177,7 +199,7 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
             </a>
           )}
           {olderItem && (
-            <a href={olderItem.href}>
+            <a className="older" href={olderItem.href}>
               <span className="micro">OLDER</span>
               <b>{olderItem.title}</b>
             </a>

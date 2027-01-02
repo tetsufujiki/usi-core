@@ -808,6 +808,21 @@ details[open] .plus:after {
   overflow-y: auto;
   scrollbar-width: thin;
 }
+.book-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.book-list li a:first-child {
+  flex: 1 1 15em;
+}
+.book-list li .book-report-link {
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-left: auto;
+}
 .book-list li + li {
   border-top: 1px solid var(--rule);
 }
@@ -1250,10 +1265,49 @@ details[open] .plus:after {
   gap: 6%;
   margin-bottom: clamp(65px, 7vw, 128px);
 }
-.articleHead .lit {
+.readingNav,
+.articleBody aside a,
+.adjacent .micro,
+.adjacent + .back {
+  color: #594eb5;
+}
+.readingNav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: min(100%, 23em);
   border-bottom: 1px solid var(--rule);
-  padding: 8px 0;
   margin-bottom: clamp(40px, 5vw, 100px);
+}
+.readingNav .lit {
+  grid-area: 1 / 2;
+  gap: 10px;
+  font: inherit;
+}
+.readingNav .lit::before,
+.adjacent + .back::before {
+  box-shadow: none;
+}
+.readingNav .older {
+  grid-area: 1 / 3;
+  justify-content: flex-end;
+}
+.readingNav a,
+.readingSteps a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.readingSteps {
+  width: min(8em, 85%);
+  border-bottom: 1px solid var(--rule);
+}
+.readingSteps a {
+  border-top: 1px solid var(--rule);
+}
+:is(.readingNav, .readingSteps) a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
 }
 .articleHead h1 {
   font-size: clamp(30px, 3.05vw, 64px);
@@ -1304,6 +1358,62 @@ details[open] .plus:after {
   width: 1px;
   background: currentColor;
   opacity: 0.5;
+}
+.book-report section {
+  display: flex;
+  align-items: start;
+  gap: clamp(14px, 3vw, 36px);
+  border-top: 1px solid var(--rule);
+  padding-block: 2em;
+  scroll-margin-top: 145px;
+}
+.book-report > p {
+  margin-bottom: 2em;
+}
+.book-report section:last-of-type {
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 2em;
+}
+.book-report section img {
+  margin: 0;
+  flex: none;
+  width: 24%;
+  aspect-ratio: 1;
+  object-position: left top;
+}
+.book-report h2 {
+  font-size: 1.15em;
+  margin: .25em 0 .7em;
+  overflow-wrap: anywhere;
+}
+.book-report .credits,
+.book-report time {
+  font-size: max(13px, .75em);
+  color: var(--dim);
+  line-height: 1.8;
+}
+.book-report section p {
+  margin-top: 1em;
+  line-height: 1.9;
+}
+.book-report section a {
+  display: inline-block;
+  font-size: .85em;
+  padding-block: .65em;
+}
+@media (max-width: 600px) {
+  .book-report section {
+    display: flow-root;
+  }
+  .book-report section img {
+    float: right;
+    margin: .25rem 0 .8rem 1rem;
+    width: 29%;
+    object-position: right top;
+  }
+  .book-report section p {
+    clear: both;
+  }
 }
 .articleBody article,
 .static article {
@@ -1373,7 +1483,7 @@ article > * {
 .adjacent a:hover {
   text-decoration: underline;
 }
-.adjacent a:last-child {
+.adjacent a.older {
   margin-left: auto;
   text-align: right;
 }
@@ -1854,17 +1964,44 @@ header.small {
     width: 26%;
     padding-left: 14px;
   }
-  .articleHead {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-    align-items: stretch;
+  /* Let the navigation stick for the whole story, not just the cover. */
+  .articleHead,
+  .articleHead > div {
+    display: contents;
+  }
+  .news:has(.readingNav) header.small {
+    background: var(--paper);
+    backdrop-filter: none;
+  }
+  .readingNav {
+    position: sticky;
+    top: var(--mast);
+    z-index: 5;
+    width: auto;
+    padding-top: 12px;
+    margin-bottom: 26px;
+    font-size: 12px;
+    transition: top 0.58s var(--shift);
+  }
+  .readingNav::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(-1 * var(--g)) -12px;
+    background: linear-gradient(var(--paper) calc(100% - 10px), transparent);
+    pointer-events: none;
+    z-index: -1;
+  }
+  header.small + main .readingNav {
+    top: var(--mobile-mast-compact, 54px);
+  }
+  .story article :focus {
+    scroll-margin-top: calc(var(--mast) + 68px);
   }
   .articleHead h1 {
     font-size: clamp(25px, 5.1vw, 40px);
   }
-  .articleHead .lit {
-    margin-bottom: 26px;
+  .articleHead figure {
+    margin-block: 28px 65px;
   }
   .articleHead img {
     object-position: center;
@@ -1876,7 +2013,7 @@ header.small {
     display: none;
   }
   .story {
-    padding-top: 24px;
+    padding-top: 0;
   }
   .adjacent {
     font-size: 14px;
