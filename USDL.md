@@ -89,6 +89,8 @@ Cloudflare b3cff921 100%。TOP・NEWS・20周年・CONTACT・CSSの公開応答�
 
 ## 変更履歴
 
+2027-01-02 JST｜[PR #79](https://github.com/tetsufujiki/usi-core/pull/79)・[公開実装 563bcb4](https://github.com/tetsufujiki/usi-core/tree/563bcb43de0303f90e909ac0aae89c7e6f79c6e5)。前後の記事で操作位置を変えずに済むよう、[記事冒頭](public/prism-edition.css)で幅800px超のナビを左欄の上端に揃えた。本番Chrome・WebKitの幅1751/1280/801/800/390pxで4記事を確認。1751pxで149px差が0px。見出し・日付・画像位置とモバイルの追従は維持。実機Safari未確認。
+
 2027-01-02 JST｜[PR #77](https://github.com/tetsufujiki/usi-core/pull/77)・[公開実装 f696832](https://github.com/tetsufujiki/usi-core/tree/f696832d6e5b286c0e178eb6641eb5aea8ef091d)。本番100%配信を確認。全195記事を含む247件一致。Chrome 1360・WebKit 375/390/430で書影と幅、1360/390で作品アンカーを確認。ジェスチャーは隔離環境、実機Safari未確認。
 
 2027-01-01 20:18 JST｜[公開実装 4fb4e6a](https://github.com/tetsufujiki/usi-core/tree/4fb4e6adcc1070e548a7c15983eec488d1bf10eb)（PR #75）。モバイルの英文社名とヘッダー高を調整。Cloudflare 6393f1d1 100%、195記事を含む255件一致。WebKit 360/375/393/430/767/768px、Chrome 390/1440px。393×695のTOPで12px・高さ約67px、メニュー開閉・縮小時も確認。実機Safariは未確認。
